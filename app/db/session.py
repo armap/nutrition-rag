@@ -24,3 +24,20 @@ def get_db() -> Generator[Session, None, None]:
         yield session
     finally:
         session.close()
+
+
+def get_optional_db() -> Generator[Session | None, None, None]:
+    """Yield a DB session when DATABASE_URL is configured, else None.
+
+    This keeps local/tests runnable without a database while allowing the API
+    to use DB-backed retrieval when configured.
+    """
+    settings = get_settings()
+    if not settings.database_url:
+        yield None
+        return
+    session = get_sessionmaker()()
+    try:
+        yield session
+    finally:
+        session.close()

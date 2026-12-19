@@ -47,3 +47,38 @@ def test_chat_rejects_empty_question():
     response = client.post("/api/chat", json={"question": ""})
 
     assert response.status_code == 422
+
+def test_chat_returns_framework_citations_when_chunks_found():
+    from app.api.routes import get_optional_db
+    from app.db.models import Chunk
+
+    class FakeSession:
+        def scalars(self, _query):
+            return [
+                Chunk(
+                    document_id="google-doc:1",
+                    source_id="google-doc:1",
+                    chunk_index=0,
+                    text="Protein supports muscle repair.",
+                    metadata_json={
+                        "title": "Owner Nutrition Framework",
+                        "url": "https://docs.google.com/document/d/1/edit",
+                        "reference": "google-doc:1#chunk-0",
+                        "kind": "framework",
+                    },
+                )
+            ]
+
+    app.dependency_overrides[get_optional_db] = lambda: FakeSession()
+    try:
+        response = client.post("/api/chat", json={"question": "How much protein?"})
+    finally:
+        app.dependency_overrides.clear()
+
+    assert response.status_code == 200
+    data = response.json()
+    assert "protein supports muscle repair" in data["answer"].lower()
+    assert data["evidence_kinds"] == ["framework"]
+    assert data["citations"][0]["kind"] == "framework"
+    assert data["citations"][0]["reference"] == "google-doc:1#chunk-0"
+    assert "not medical advice" in data["disclaimer"].lower()
