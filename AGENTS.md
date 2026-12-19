@@ -2,7 +2,7 @@
 
 ## Project Purpose
 
-Build a web application that answers nutrition-related questions using uploaded reference documents and relevant external scientific research.
+Build a web application that answers nutrition-related questions using the owner's nutrition framework document (Google Doc) and relevant external scientific research.
 
 ## Technology
 
@@ -13,21 +13,21 @@ Build a web application that answers nutrition-related questions using uploaded 
 
 ## Core Requirements
 
-- Support nutritional document ingestion.
-- Index document content for retrieval-augmented generation (RAG).
-- Suggest questions based on uploaded documents.
-- Allow users to ask their own questions.
+- Ingest the owner's nutrition framework from the configured Google Doc (no user document uploads).
+- Index framework content for retrieval-augmented generation (RAG).
+- Suggest questions based on the framework and common nutrition topics.
+- Allow users to ask their own questions and follow-ups.
 - Ground answers in retrieved evidence.
-- Distinguish document claims from external research.
-- Provide references for scientific claims.
+- Distinguish framework claims, external research, and clearly labeled expert/social sources.
+- Provide references for scientific claims (e.g., PubMed PMID/URL) and never fabricate references.
 
 ## Engineering Constraints
 
 - Prioritize reliable and reproducible results.
-- Never fabricate scientific references.
+- Never fabricate scientific references or citations; only cite retrieved sources.
 - Clearly communicate uncertainty and conflicting evidence.
 - Do not present research findings as medical advice.
-- Keep secrets and API keys out of Git.
+- Keep secrets and API keys out of Git (use `.env`, never commit secrets).
 
 ## Working Agreements
 
