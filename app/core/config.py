@@ -18,6 +18,11 @@ class Settings:
         self.database_url = getenv("DATABASE_URL")
         self.embedding_provider = getenv("EMBEDDING_PROVIDER")  # e.g. "hash" (local), "openai"
         self.embedding_dim = int(getenv("EMBEDDING_DIM", "1536"))
+        self.ncbi_api_key = getenv("NCBI_API_KEY")
+        self.ncbi_email = getenv("NCBI_EMAIL")
+        self.ncbi_tool = getenv("NCBI_TOOL", "nutrition-research-assistant")
+        self.pubmed_max_results = int(getenv("PUBMED_MAX_RESULTS", "3"))
+        self.pubmed_enabled = getenv("PUBMED_ENABLED", "false").lower() == "true"
 
 
 @lru_cache(maxsize=1)

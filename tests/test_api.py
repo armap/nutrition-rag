@@ -37,7 +37,7 @@ def test_chat_stub_returns_safe_no_evidence_response():
     assert response.status_code == 200
     data = response.json()
     answer = data["answer"].lower().replace("’", "'")
-    assert "can't answer from evidence yet" in answer
+    assert "no relevant framework excerpts" in answer
     assert data["citations"] == []
     assert data["evidence_kinds"] == []
     assert "not medical advice" in data["disclaimer"].lower()
@@ -164,3 +164,65 @@ def test_get_conversation_404_when_missing():
         app.dependency_overrides.clear()
 
     assert response.status_code == 404
+
+
+def test_chat_includes_pubmed_citations_when_enabled(monkeypatch):
+    from app.api.routes import get_optional_db
+    from app.research.pubmed import PubMedArticle
+    from app.core.config import get_settings
+
+    class FakeSession:
+        def __init__(self):
+            self.added = []
+            self._counter = 0
+
+        def scalars(self, _query):
+            return []
+
+        def get(self, _model, _pk):
+            return None
+
+        def add(self, obj):
+            if getattr(obj, "id", None) is None:
+                self._counter += 1
+                obj.id = f"{obj.__class__.__name__.lower()}-{self._counter}"
+            self.added.append(obj)
+
+        def flush(self):
+            pass
+
+        def commit(self):
+            pass
+
+        def rollback(self):
+            pass
+
+    monkeypatch.setenv("PUBMED_ENABLED", "true")
+    get_settings.cache_clear()
+    monkeypatch.setattr(
+        "app.api.routes.search_pubmed_articles",
+        lambda query: [
+            PubMedArticle(
+                pmid="123",
+                title="Dietary fiber and health",
+                authors=["Smith A"],
+                journal="Nutrition Journal",
+                year="2024",
+                url="https://pubmed.ncbi.nlm.nih.gov/123/",
+            )
+        ],
+    )
+
+    app.dependency_overrides[get_optional_db] = lambda: FakeSession()
+    try:
+        response = client.post("/api/chat", json={"question": "fiber and gut health"})
+    finally:
+        app.dependency_overrides.clear()
+        get_settings.cache_clear()
+
+    assert response.status_code == 200
+    data = response.json()
+    assert data["evidence_kinds"] == ["pubmed"]
+    assert data["citations"][0]["kind"] == "pubmed"
+    assert data["citations"][0]["reference"] == "PMID:123"
+    assert "pmid:123" in data["answer"].lower()
