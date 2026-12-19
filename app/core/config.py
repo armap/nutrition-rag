@@ -15,6 +15,7 @@ class Settings:
             "GOOGLE_DOC_ID",
             "1sPBA09uHb5DSf7F4Up-R9COwRV6i4sOqlC0WhaSWasA",
         )
+        self.google_application_credentials = getenv("GOOGLE_APPLICATION_CREDENTIALS")
         self.database_url = getenv("DATABASE_URL")
         self.embedding_provider = getenv("EMBEDDING_PROVIDER")  # e.g. "hash" (local), "openai"
         self.embedding_dim = int(getenv("EMBEDDING_DIM", "1536"))

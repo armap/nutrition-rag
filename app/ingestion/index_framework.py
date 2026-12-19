@@ -10,17 +10,25 @@ from app.ingestion.indexer import index_source_document
 
 def index_owner_framework_text(
     *,
-    text: str,
+    text: str | None = None,
+    from_google: bool = False,
     database_url: str | None = None,
     init: bool = False,
     chunk_size: int = 800,
     chunk_overlap: int = 120,
 ) -> dict:
-    """Index owner framework text into Postgres/pgvector.
+    """Index owner framework content into Postgres/pgvector.
 
-    Google Doc fetch is not implemented yet; callers provide extracted text.
+    Provide `text` for local/manual indexing, or set `from_google=True` to
+    fetch the configured Google Doc using service-account credentials.
     """
-    document = load_owner_framework_document(text=text)
+    if from_google:
+        document = load_owner_framework_document()
+    else:
+        if text is None:
+            raise ValueError("text is required when from_google is False")
+        document = load_owner_framework_document(text=text)
+
     if init:
         init_db(database_url)
 
@@ -42,10 +50,15 @@ def index_owner_framework_text(
 
 
 def _parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Index owner framework text into the database.")
+    parser = argparse.ArgumentParser(description="Index owner framework content into the database.")
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--text", help="Framework text to index")
     source.add_argument("--text-file", type=Path, help="Path to a UTF-8 text file to index")
+    source.add_argument(
+        "--from-google",
+        action="store_true",
+        help="Fetch the configured owner Google Doc (requires GOOGLE_APPLICATION_CREDENTIALS)",
+    )
     parser.add_argument("--database-url", help="Override DATABASE_URL")
     parser.add_argument("--init", action="store_true", help="Create extension/tables before indexing")
     parser.add_argument("--chunk-size", type=int, default=800)
@@ -55,14 +68,23 @@ def _parse_args() -> argparse.Namespace:
 
 def main() -> None:
     args = _parse_args()
-    text = args.text_file.read_text(encoding="utf-8") if args.text_file else args.text
-    result = index_owner_framework_text(
-        text=text,
-        database_url=args.database_url,
-        init=args.init,
-        chunk_size=args.chunk_size,
-        chunk_overlap=args.chunk_overlap,
-    )
+    if args.from_google:
+        result = index_owner_framework_text(
+            from_google=True,
+            database_url=args.database_url,
+            init=args.init,
+            chunk_size=args.chunk_size,
+            chunk_overlap=args.chunk_overlap,
+        )
+    else:
+        text = args.text_file.read_text(encoding="utf-8") if args.text_file else args.text
+        result = index_owner_framework_text(
+            text=text,
+            database_url=args.database_url,
+            init=args.init,
+            chunk_size=args.chunk_size,
+            chunk_overlap=args.chunk_overlap,
+        )
     print(json.dumps(result, ensure_ascii=False))
 
 
