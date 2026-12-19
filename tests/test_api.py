@@ -48,6 +48,7 @@ def test_chat_rejects_empty_question():
 
     assert response.status_code == 422
 
+
 def test_chat_returns_framework_citations_when_chunks_found():
     from app.api.routes import get_optional_db
     from app.db.models import Chunk, Conversation, Message
@@ -113,3 +114,53 @@ def test_chat_returns_framework_citations_when_chunks_found():
     assert messages[1].citations_json[0]["reference"] == "google-doc:1#chunk-0"
     conversations = [o for o in session.added if isinstance(o, Conversation)]
     assert len(conversations) == 1
+
+
+def test_get_conversation_returns_messages():
+    from app.api.routes import get_optional_db
+    from app.db.models import Conversation, Message
+
+    class FakeSession:
+        def get(self, model, pk):
+            if model is Conversation and pk == "conv-1":
+                return Conversation(id="conv-1")
+            return None
+
+        def scalars(self, _query):
+            return [
+                Message(conversation_id="conv-1", role="user", content="Hi", citations_json=[]),
+                Message(
+                    conversation_id="conv-1",
+                    role="assistant",
+                    content="Hello",
+                    citations_json=[{"kind": "framework", "title": "Doc", "source": "s"}],
+                ),
+            ]
+
+    app.dependency_overrides[get_optional_db] = lambda: FakeSession()
+    try:
+        response = client.get("/api/conversations/conv-1")
+    finally:
+        app.dependency_overrides.clear()
+
+    assert response.status_code == 200
+    data = response.json()
+    assert data["conversation_id"] == "conv-1"
+    assert [m["role"] for m in data["messages"]] == ["user", "assistant"]
+    assert data["messages"][1]["citations"][0]["source"] == "s"
+
+
+def test_get_conversation_404_when_missing():
+    from app.api.routes import get_optional_db
+
+    class FakeSession:
+        def get(self, _model, _pk):
+            return None
+
+    app.dependency_overrides[get_optional_db] = lambda: FakeSession()
+    try:
+        response = client.get("/api/conversations/missing")
+    finally:
+        app.dependency_overrides.clear()
+
+    assert response.status_code == 404

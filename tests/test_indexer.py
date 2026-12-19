@@ -75,6 +75,8 @@ def test_index_source_document_persists_source_document_chunks_and_run():
     assert len(runs) == 1
     assert runs[0].status == "success"
     assert runs[0].detail["chunk_count"] == 2
+    # source must be flushed before ingestion run (FK constraint)
+    assert session.added.index(sources[0]) < session.added.index(runs[0])
 
 
 def test_index_source_document_skips_unchanged_document():

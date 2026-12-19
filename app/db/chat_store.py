@@ -1,3 +1,4 @@
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.api.schemas import ChatResponse
@@ -36,3 +37,26 @@ def save_chat_turn(
     )
     session.flush()
     return conversation.id
+
+
+def get_conversation_messages(session: Session, conversation_id: str) -> list[Message] | None:
+    conversation = session.get(Conversation, conversation_id)
+    if conversation is None:
+        return None
+    stmt = (
+        select(Message)
+        .where(Message.conversation_id == conversation_id)
+        .order_by(Message.created_at, Message.id)
+    )
+    return list(session.scalars(stmt))
+
+
+def get_recent_conversation_messages(
+    session: Session, conversation_id: str | None, *, limit: int = 6
+) -> list[Message]:
+    if not conversation_id:
+        return []
+    messages = get_conversation_messages(session, conversation_id)
+    if not messages:
+        return []
+    return messages[-limit:]

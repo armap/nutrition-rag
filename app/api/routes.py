@@ -1,8 +1,14 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
-from app.api.schemas import ChatRequest, ChatResponse, Citation
-from app.db.chat_store import save_chat_turn
+from app.api.schemas import (
+    ChatRequest,
+    ChatResponse,
+    Citation,
+    ConversationHistoryResponse,
+    ConversationMessage,
+)
+from app.db.chat_store import get_conversation_messages, get_recent_conversation_messages, save_chat_turn
 from app.db.session import get_optional_db
 from app.retrieval.service import retrieve_framework_chunks
 
@@ -37,6 +43,41 @@ def welcome_message():
     return {"message": "Welcome to the Nutrition Research Assistant."}
 
 
+@router.get("/api/conversations/{conversation_id}", response_model=ConversationHistoryResponse)
+def get_conversation(
+    conversation_id: str,
+    db: Session | None = Depends(get_optional_db),
+) -> ConversationHistoryResponse:
+    if db is None:
+        raise HTTPException(status_code=503, detail="Database is not configured")
+    messages = get_conversation_messages(db, conversation_id)
+    if messages is None:
+        raise HTTPException(status_code=404, detail="Conversation not found")
+    return ConversationHistoryResponse(
+        conversation_id=conversation_id,
+        messages=[
+            ConversationMessage(
+                role=m.role,
+                content=m.content,
+                citations=m.citations_json or [],
+                created_at=m.created_at.isoformat() if m.created_at else None,
+            )
+            for m in messages
+        ],
+    )
+
+
+def _retrieval_query(question: str, history: list) -> str:
+    # Minimal follow-up support: include recent user messages as context.
+    recent_user = [m.content for m in history if m.role == "user"]
+    if not recent_user:
+        return question
+    context = " ".join(recent_user[-2:])
+    if question.lower() in context.lower():
+        return context
+    return f"{context} {question}"
+
+
 @router.post("/api/chat", response_model=ChatResponse)
 def chat(
     request: ChatRequest,
@@ -45,7 +86,8 @@ def chat(
     if db is None:
         return _no_evidence_response()
 
-    chunks = retrieve_framework_chunks(db, request.question)
+    history = get_recent_conversation_messages(db, request.conversation_id)
+    chunks = retrieve_framework_chunks(db, _retrieval_query(request.question, history))
     if not chunks:
         response = _no_evidence_response()
     else:

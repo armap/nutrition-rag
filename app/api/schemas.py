@@ -26,3 +26,15 @@ class ChatResponse(BaseModel):
     evidence_kinds: list[EvidenceKind]
     disclaimer: str
     conversation_id: str | None = None
+
+
+class ConversationMessage(BaseModel):
+    role: str
+    content: str
+    citations: list[Citation] = Field(default_factory=list)
+    created_at: str | None = None
+
+
+class ConversationHistoryResponse(BaseModel):
+    conversation_id: str
+    messages: list[ConversationMessage]

@@ -7,7 +7,8 @@ from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 
-EMBEDDING_DIM = 1536  # default; adjust per embedding model
+# Keep in sync with embedding model dimension.
+EMBEDDING_DIM = 1536
 
 
 class Base(DeclarativeBase):
