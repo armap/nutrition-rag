@@ -15,6 +15,7 @@ class Settings:
             "GOOGLE_DOC_ID",
             "1sPBA09uHb5DSf7F4Up-R9COwRV6i4sOqlC0WhaSWasA",
         )
+        self.database_url = getenv("DATABASE_URL")
 
 
 @lru_cache(maxsize=1)
