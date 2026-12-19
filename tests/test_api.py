@@ -226,3 +226,51 @@ def test_chat_includes_pubmed_citations_when_enabled(monkeypatch):
     assert data["citations"][0]["kind"] == "pubmed"
     assert data["citations"][0]["reference"] == "PMID:123"
     assert "pmid:123" in data["answer"].lower()
+
+
+def test_sync_framework_requires_configured_token(monkeypatch):
+    from app.core.config import get_settings
+
+    monkeypatch.delenv("ADMIN_SYNC_TOKEN", raising=False)
+    get_settings.cache_clear()
+    try:
+        response = client.post("/api/admin/sync-framework")
+    finally:
+        get_settings.cache_clear()
+
+    assert response.status_code == 503
+
+
+def test_sync_framework_rejects_invalid_token(monkeypatch):
+    from app.core.config import get_settings
+
+    monkeypatch.setenv("ADMIN_SYNC_TOKEN", "secret")
+    get_settings.cache_clear()
+    try:
+        response = client.post("/api/admin/sync-framework", headers={"X-Admin-Token": "wrong"})
+    finally:
+        get_settings.cache_clear()
+
+    assert response.status_code == 401
+
+
+def test_sync_framework_runs_indexer_with_valid_token(monkeypatch):
+    from app.core.config import get_settings
+
+    called = {}
+
+    def fake_index_owner_framework_text(**kwargs):
+        called.update(kwargs)
+        return {"status": "indexed", "document_id": "google-doc:1", "chunks": 2}
+
+    monkeypatch.setenv("ADMIN_SYNC_TOKEN", "secret")
+    monkeypatch.setattr("app.api.routes.index_owner_framework_text", fake_index_owner_framework_text)
+    get_settings.cache_clear()
+    try:
+        response = client.post("/api/admin/sync-framework", headers={"X-Admin-Token": "secret"})
+    finally:
+        get_settings.cache_clear()
+
+    assert response.status_code == 200
+    assert response.json() == {"ok": True, "status": "indexed", "document_id": "google-doc:1", "chunks": 2}
+    assert called == {"from_google": True, "init": True}

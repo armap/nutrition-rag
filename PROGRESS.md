@@ -19,20 +19,25 @@
 - [x] Added automated tests for the API endpoints
 - [x] Agreed architecture direction: single FastAPI backend + Postgres/pgvector + Vercel frontend; LangChain in core code; n8n optional/local learning only
 - [x] Aligned AGENTS/requirements to owner Google Doc framework (no user uploads)
+- [x] Added citation-safe `/api/chat` stub and DB schema (sources/documents/chunks/ingestion_runs/conversations/messages)
+- [x] Implemented Google Doc service-account ingestion + local indexing CLI (`--from-google`)
+- [x] Implemented DB-backed retrieval with framework citations and conversation persistence
+- [x] Added PubMed E-utilities lookup behind `PUBMED_ENABLED` flag
+- [x] Added protected admin sync endpoint (`POST /api/admin/sync-framework`, `X-Admin-Token`)
+- [x] Added frontend chat UI with predefined questions, citations, and follow-up conversation ID
 
 ## In progress
 
-- [ ] Add config/env contract and core API schemas
-- [ ] Implement Google Doc ingestion (read-only)
-- [ ] Implement RAG retrieval + cited chat responses
-- [ ] Add PubMed evidence integration
+- [ ] Real LLM synthesis (LangChain) with evidence-grounded comparison
+- [ ] Real embedding provider wiring for pgvector semantic retrieval
+- [ ] Deployment (Vercel frontend + FastAPI host + managed Postgres/pgvector)
 
 ## Blocked
 
-- Google Doc access method/credentials not configured (doc is not publicly readable)
+- None currently (Google Doc sync verified locally; LLM provider/key/budget not selected)
 
 ## Next session
 
-- Add .env.example/config and chat API schema stub
-- Define Google Doc ingestion + change detection
-- Define DB schema (sources/chunks/conversations/messages)
+- Add real LLM synthesis and response grounding
+- Add PubMed/full-source caching and better follow-up retrieval
+- Prepare deployment config and smoke test

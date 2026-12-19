@@ -24,6 +24,7 @@ class Settings:
         self.ncbi_tool = getenv("NCBI_TOOL", "nutrition-research-assistant")
         self.pubmed_max_results = int(getenv("PUBMED_MAX_RESULTS", "3"))
         self.pubmed_enabled = getenv("PUBMED_ENABLED", "false").lower() == "true"
+        self.admin_sync_token = getenv("ADMIN_SYNC_TOKEN")
 
 
 @lru_cache(maxsize=1)

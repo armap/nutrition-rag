@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, Header, HTTPException
 from sqlalchemy.orm import Session
 
 from app.api.schemas import (
@@ -11,6 +11,7 @@ from app.api.schemas import (
 from app.core.config import get_settings
 from app.db.chat_store import get_conversation_messages, get_recent_conversation_messages, save_chat_turn
 from app.db.session import get_optional_db
+from app.ingestion.index_framework import index_owner_framework_text
 from app.research.pubmed import search_pubmed_articles
 from app.retrieval.service import retrieve_framework_chunks
 
@@ -43,6 +44,22 @@ def health_check():
 @router.get("/api/message")
 def welcome_message():
     return {"message": "Welcome to the Nutrition Research Assistant."}
+
+
+@router.post("/api/admin/sync-framework")
+def sync_framework(x_admin_token: str | None = Header(default=None, alias="X-Admin-Token")):
+    settings = get_settings()
+    if not settings.admin_sync_token:
+        raise HTTPException(status_code=503, detail="ADMIN_SYNC_TOKEN is not configured")
+    if x_admin_token != settings.admin_sync_token:
+        raise HTTPException(status_code=401, detail="Invalid admin token")
+    try:
+        result = index_owner_framework_text(from_google=True, init=True)
+    except RuntimeError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Sync failed: {exc}") from exc
+    return {"ok": True, **result}
 
 
 @router.get("/api/conversations/{conversation_id}", response_model=ConversationHistoryResponse)
