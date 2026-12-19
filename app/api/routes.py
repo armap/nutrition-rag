@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
 from app.api.schemas import ChatRequest, ChatResponse, Citation
+from app.db.chat_store import save_chat_turn
 from app.db.session import get_optional_db
 from app.retrieval.service import retrieve_framework_chunks
 
@@ -46,29 +47,42 @@ def chat(
 
     chunks = retrieve_framework_chunks(db, request.question)
     if not chunks:
-        return _no_evidence_response()
-
-    citations = [
-        Citation(
-            kind="framework",
-            title=(chunk.metadata_json or {}).get("title") or "Owner Nutrition Framework",
-            source=chunk.source_id,
-            url=(chunk.metadata_json or {}).get("url"),
-            reference=(chunk.metadata_json or {}).get("reference")
-            or f"{chunk.source_id}#chunk-{chunk.chunk_index}",
+        response = _no_evidence_response()
+    else:
+        citations = [
+            Citation(
+                kind="framework",
+                title=(chunk.metadata_json or {}).get("title") or "Owner Nutrition Framework",
+                source=chunk.source_id,
+                url=(chunk.metadata_json or {}).get("url"),
+                reference=(chunk.metadata_json or {}).get("reference")
+                or f"{chunk.source_id}#chunk-{chunk.chunk_index}",
+            )
+            for chunk in chunks
+        ]
+        excerpts = "\n".join(f"- {chunk.text}" for chunk in chunks)
+        answer = (
+            "Based on retrieved owner-framework excerpts (not medical advice), here is the "
+            "most relevant evidence I found:\n"
+            f"{excerpts}\n\n"
+            "This answer is limited to retrieved framework excerpts and may be incomplete."
         )
-        for chunk in chunks
-    ]
-    excerpts = "\n".join(f"- {chunk.text}" for chunk in chunks)
-    answer = (
-        "Based on retrieved owner-framework excerpts (not medical advice), here is the "
-        "most relevant evidence I found:\n"
-        f"{excerpts}\n\n"
-        "This answer is limited to retrieved framework excerpts and may be incomplete."
-    )
-    return ChatResponse(
-        answer=answer,
-        citations=citations,
-        evidence_kinds=["framework"],
-        disclaimer=DISCLAIMER,
-    )
+        response = ChatResponse(
+            answer=answer,
+            citations=citations,
+            evidence_kinds=["framework"],
+            disclaimer=DISCLAIMER,
+        )
+
+    try:
+        response.conversation_id = save_chat_turn(
+            db,
+            conversation_id=request.conversation_id,
+            question=request.question,
+            response=response,
+        )
+        db.commit()
+    except Exception:
+        db.rollback()
+        raise
+    return response

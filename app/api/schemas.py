@@ -25,3 +25,4 @@ class ChatResponse(BaseModel):
     citations: list[Citation]
     evidence_kinds: list[EvidenceKind]
     disclaimer: str
+    conversation_id: str | None = None

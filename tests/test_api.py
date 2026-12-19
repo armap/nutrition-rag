@@ -50,9 +50,14 @@ def test_chat_rejects_empty_question():
 
 def test_chat_returns_framework_citations_when_chunks_found():
     from app.api.routes import get_optional_db
-    from app.db.models import Chunk
+    from app.db.models import Chunk, Conversation, Message
 
     class FakeSession:
+        def __init__(self):
+            self.added = []
+            self.committed = False
+            self._counter = 0
+
         def scalars(self, _query):
             return [
                 Chunk(
@@ -69,7 +74,26 @@ def test_chat_returns_framework_citations_when_chunks_found():
                 )
             ]
 
-    app.dependency_overrides[get_optional_db] = lambda: FakeSession()
+        def get(self, _model, _pk):
+            return None
+
+        def add(self, obj):
+            if getattr(obj, "id", None) is None:
+                self._counter += 1
+                obj.id = f"{obj.__class__.__name__.lower()}-{self._counter}"
+            self.added.append(obj)
+
+        def flush(self):
+            pass
+
+        def commit(self):
+            self.committed = True
+
+        def rollback(self):
+            self.rolled_back = True
+
+    session = FakeSession()
+    app.dependency_overrides[get_optional_db] = lambda: session
     try:
         response = client.post("/api/chat", json={"question": "How much protein?"})
     finally:
@@ -82,3 +106,10 @@ def test_chat_returns_framework_citations_when_chunks_found():
     assert data["citations"][0]["kind"] == "framework"
     assert data["citations"][0]["reference"] == "google-doc:1#chunk-0"
     assert "not medical advice" in data["disclaimer"].lower()
+    assert data["conversation_id"] == "conversation-1"
+    assert session.committed is True
+    messages = [o for o in session.added if isinstance(o, Message)]
+    assert [m.role for m in messages] == ["user", "assistant"]
+    assert messages[1].citations_json[0]["reference"] == "google-doc:1#chunk-0"
+    conversations = [o for o in session.added if isinstance(o, Conversation)]
+    assert len(conversations) == 1
