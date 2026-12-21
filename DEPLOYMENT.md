@@ -1,31 +1,67 @@
-# Deployment notes
+# Deployment: Vercel + Render + Neon
 
-## Frontend (Vercel)
+This setup gives you a public frontend URL on Vercel, a FastAPI backend on Render,
+and Postgres/pgvector on Neon. Secrets are set in each host's dashboard and are
+never committed.
 
-- Root directory: `frontend`
-- Framework preset: Vite
-- Build command: `npm run build`
-- Output directory: `dist`
+## 1. Neon (Postgres + pgvector)
 
-Set either:
-- `BACKEND_URL` (Vercel rewrite target, e.g. `https://your-api.example.com`), or
-- `VITE_API_BASE_URL` in the Vite build env and call the API directly.
+1. Create a free Neon project.
+2. In the Neon SQL editor, run `CREATE EXTENSION IF NOT EXISTS vector;`
+   (the app also attempts this on first sync).
+3. Copy the connection string (`DATABASE_URL`) for the backend. Use the pooler
+   URL if available; keep it secret.
 
-## Backend (FastAPI)
+## 2. Render (FastAPI backend)
 
-- Install with `.venv/bin/pip install -e .` (or `pip install .` in a container).
-- Start with `uvicorn app.main:app --host 0.0.0.0 --port $PORT`.
-- Provision Postgres with `pgvector` installed.
-- Set environment variables (never commit real values):
-  - `DATABASE_URL`
-  - `GOOGLE_APPLICATION_CREDENTIALS` + `GOOGLE_DOC_ID`
-  - `LLM_PROVIDER=gemini`, `LLM_MODEL=gemini-3.5-flash-lite`, `GOOGLE_API_KEY`
-  - `ADMIN_SYNC_TOKEN`
-  - Optional: `PUBMED_ENABLED`, `NCBI_API_KEY`, `NCBI_EMAIL`
+1. Sign in to Render and choose **New → Blueprint**.
+2. Connect `https://github.com/armap/nutrition-rag.git` and select `render.yaml`
+   from the repo root.
+3. Fill the `sync: false` environment variables in Render's dashboard:
+   - `DATABASE_URL` — from Neon
+   - `GOOGLE_APPLICATION_CREDENTIALS_JSON` — the **entire contents** of the
+     service-account JSON key (not a path). The doc must still be shared with
+     that service account as Viewer.
+   - `GOOGLE_API_KEY` — free Gemini API key from Google AI Studio
+   - `ADMIN_SYNC_TOKEN` — a long random secret of your choice
+   - `CORS_ORIGINS` — your Vercel URL, e.g. `https://nutrition-rag.vercel.app`
+     (add more comma-separated origins if needed)
+   - Optional: `NCBI_API_KEY`, `NCBI_EMAIL` if enabling PubMed.
+4. Deploy. Render will run `pip install .` and start Uvicorn on `$PORT`.
+5. Check `https://<your-render-app>.onrender.com/health` returns `{"status":"ok"}`.
 
-Run the initial framework sync via:
-`POST /api/admin/sync-framework` with header `X-Admin-Token: $ADMIN_SYNC_TOKEN`.
+### First framework sync
 
-## CORS
+The sync creates tables and embeds the Google Doc chunks. Run it once after the
+backend is live:
 
-Set `CORS_ORIGINS` to your deployed frontend origin, comma-separated if multiple.
+```bash
+curl -X POST https://<your-render-app>.onrender.com/api/admin/sync-framework \
+  -H "X-Admin-Token: $ADMIN_SYNC_TOKEN"
+```
+
+Expected: `{"ok":true,"status":"indexed","document_id":"google-doc:...","chunks":94}`.
+If you use a different embedding model or vector dimension later, reindex with
+`--force` locally against the production `DATABASE_URL`.
+
+## 3. Vercel (React frontend)
+
+1. Choose **Add New → Project** and import the same GitHub repo.
+2. Set **Root Directory** to `frontend`. Framework preset: Vite.
+3. Build command `npm run build`, output directory `dist` (also in `frontend/vercel.json`).
+4. Add build-time environment variable:
+   `VITE_API_BASE_URL=https://<your-render-app>.onrender.com`
+   (no trailing slash).
+5. Deploy. Your public URL will be `https://<project>.vercel.app`.
+6. Make sure Render's `CORS_ORIGINS` includes that exact URL, then redeploy the
+   backend if you changed it.
+
+## Notes
+
+- Render's free web service can sleep when idle; the first request after a pause
+  may take longer. The UI shows a loading state.
+- Gemini embeddings use `gemini-embedding-001` with 1536 dimensions to match the
+  database schema. Changing the dimension requires a schema change/reindex.
+- PubMed is disabled by default (`PUBMED_ENABLED=false`). Set it to `true` in
+  Render and add NCBI credentials if you want external citations.
+- Never commit `.env`, API keys, or the service-account JSON.

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import json
+
 from google.oauth2 import service_account
 from googleapiclient.discovery import build
 
@@ -15,15 +17,23 @@ def google_doc_url(doc_id: str) -> str:
 
 def _build_docs_service():
     settings = get_settings()
-    if not settings.google_application_credentials:
-        raise RuntimeError(
-            "GOOGLE_APPLICATION_CREDENTIALS is not configured. "
-            "Provide a service-account JSON path with access to the owner Google Doc."
+    if settings.google_application_credentials:
+        credentials = service_account.Credentials.from_service_account_file(
+            settings.google_application_credentials,
+            scopes=GOOGLE_DOC_SCOPES,
         )
-    credentials = service_account.Credentials.from_service_account_file(
-        settings.google_application_credentials,
-        scopes=GOOGLE_DOC_SCOPES,
-    )
+    elif settings.google_application_credentials_json:
+        credentials = service_account.Credentials.from_service_account_info(
+            json.loads(settings.google_application_credentials_json),
+            scopes=GOOGLE_DOC_SCOPES,
+        )
+    else:
+        raise RuntimeError(
+            "Google service-account credentials are not configured. "
+            "Set GOOGLE_APPLICATION_CREDENTIALS (JSON path) or "
+            "GOOGLE_APPLICATION_CREDENTIALS_JSON (JSON contents) with access "
+            "to the owner Google Doc."
+        )
     return build("docs", "v1", credentials=credentials, cache_discovery=False)
 
 

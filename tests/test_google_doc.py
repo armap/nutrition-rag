@@ -63,11 +63,44 @@ def test_load_owner_framework_document_uses_explicit_text(monkeypatch):
 
 def test_fetch_requires_credentials(monkeypatch):
     monkeypatch.delenv("GOOGLE_APPLICATION_CREDENTIALS", raising=False)
+    monkeypatch.delenv("GOOGLE_APPLICATION_CREDENTIALS_JSON", raising=False)
     from app.core.config import get_settings
 
     get_settings.cache_clear()
     try:
-        with pytest.raises(RuntimeError, match="GOOGLE_APPLICATION_CREDENTIALS"):
+        with pytest.raises(RuntimeError, match="service-account credentials are not configured"):
             load_owner_framework_document()
     finally:
         get_settings.cache_clear()
+
+
+def test_build_docs_service_accepts_json_credentials(monkeypatch):
+    import json
+
+    from app.core.config import get_settings
+    from app.ingestion import google_doc
+
+    payload = {"type": "service_account", "client_email": "test@example.com"}
+    monkeypatch.delenv("GOOGLE_APPLICATION_CREDENTIALS", raising=False)
+    monkeypatch.setenv("GOOGLE_APPLICATION_CREDENTIALS_JSON", json.dumps(payload))
+    get_settings.cache_clear()
+    calls = {}
+
+    def fake_from_info(info, *, scopes):
+        calls["info"] = info
+        calls["scopes"] = scopes
+        return "credentials"
+
+    def fake_build(name, version, *, credentials, cache_discovery):
+        calls["service"] = (name, version, credentials, cache_discovery)
+        return "service"
+
+    monkeypatch.setattr(google_doc.service_account.Credentials, "from_service_account_info", fake_from_info)
+    monkeypatch.setattr(google_doc, "build", fake_build)
+    try:
+        assert google_doc._build_docs_service() == "service"
+    finally:
+        get_settings.cache_clear()
+
+    assert calls["info"] == payload
+    assert calls["service"][2] == "credentials"

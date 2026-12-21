@@ -1,0 +1,41 @@
+services:
+  - type: web
+    name: nutrition-rag-api
+    runtime: python
+    plan: free
+    healthCheckPath: /health
+    buildCommand: pip install .
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.14"
+      - key: APP_NAME
+        value: Nutrition Research Assistant
+      - key: APP_ENV
+        value: production
+      - key: CORS_ORIGINS
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: GOOGLE_DOC_ID
+        value: 1sPBA09uHb5DSf7F4Up-R9COwRV6i4sOqlC0WhaSWasA
+      - key: GOOGLE_APPLICATION_CREDENTIALS_JSON
+        sync: false
+      - key: LLM_PROVIDER
+        value: gemini
+      - key: LLM_MODEL
+        value: gemini-3.5-flash-lite
+      - key: LLM_TEMPERATURE
+        value: "0"
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: EMBEDDING_PROVIDER
+        value: gemini
+      - key: EMBEDDING_MODEL
+        value: gemini-embedding-001
+      - key: EMBEDDING_DIM
+        value: "1536"
+      - key: ADMIN_SYNC_TOKEN
+        sync: false
+      - key: PUBMED_ENABLED
+        value: "false"

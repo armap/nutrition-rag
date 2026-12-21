@@ -16,6 +16,7 @@ class Settings:
             "1sPBA09uHb5DSf7F4Up-R9COwRV6i4sOqlC0WhaSWasA",
         )
         self.google_application_credentials = getenv("GOOGLE_APPLICATION_CREDENTIALS")
+        self.google_application_credentials_json = getenv("GOOGLE_APPLICATION_CREDENTIALS_JSON")
         self.database_url = getenv("DATABASE_URL")
         self.embedding_provider = getenv("EMBEDDING_PROVIDER")  # e.g. "hash" (local), "gemini"
         self.embedding_model = getenv("EMBEDDING_MODEL")
