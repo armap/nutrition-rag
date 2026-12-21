@@ -8,6 +8,8 @@ dependencies = [
     "uvicorn[standard]",
     "langchain-core",
     "langchain-text-splitters",
+    "langchain-openai",
+    "langchain-google-genai",
     "sqlalchemy>=2",
     "psycopg[binary]>=3",
     "pgvector>=0.3",

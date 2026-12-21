@@ -19,6 +19,12 @@ class Settings:
         self.database_url = getenv("DATABASE_URL")
         self.embedding_provider = getenv("EMBEDDING_PROVIDER")  # e.g. "hash" (local), "openai"
         self.embedding_dim = int(getenv("EMBEDDING_DIM", "1536"))
+        self.llm_provider = getenv("LLM_PROVIDER")
+        self.llm_model = getenv("LLM_MODEL")
+        self.llm_temperature = float(getenv("LLM_TEMPERATURE", "0"))
+        self.llm_base_url = getenv("LLM_BASE_URL")
+        self.openai_api_key = getenv("OPENAI_API_KEY")
+        self.google_api_key = getenv("GOOGLE_API_KEY") or getenv("GEMINI_API_KEY")
         self.ncbi_api_key = getenv("NCBI_API_KEY")
         self.ncbi_email = getenv("NCBI_EMAIL")
         self.ncbi_tool = getenv("NCBI_TOOL", "nutrition-research-assistant")

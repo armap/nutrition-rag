@@ -1,0 +1,133 @@
+from __future__ import annotations
+
+from langchain_core.language_models.chat_models import BaseChatModel
+
+from app.api.schemas import ChatResponse, Citation
+from app.core.config import get_settings
+
+
+SYSTEM_PROMPT = """You are a nutrition research assistant.
+Answer using ONLY the evidence provided.
+
+Rules:
+- Do not fabricate references, studies, facts, or citations.
+- Separate claims by evidence type: Owner framework, PubMed/external research, Expert/social (if provided).
+- If evidence is missing or incomplete, say so clearly.
+- If evidence conflicts, explain the conflict.
+- Do not give medical advice. Include a brief non-medical-advice note in plain language.
+- Prefer concise, practical explanations grounded in the cited evidence."""
+
+
+def _format_evidence(chunks, pubmed_articles) -> str:
+    parts: list[str] = []
+    if chunks:
+        lines = []
+        for chunk in chunks:
+            ref = (chunk.metadata_json or {}).get("reference") or f"{chunk.source_id}#chunk-{chunk.chunk_index}"
+            title = (chunk.metadata_json or {}).get("title") or "Owner Nutrition Framework"
+            url = (chunk.metadata_json or {}).get("url") or ""
+            lines.append(f"[{ref}] {title} {url}\n{chunk.text}")
+        parts.append("OWNER FRAMEWORK EVIDENCE:\n" + "\n\n".join(lines))
+    if pubmed_articles:
+        lines = []
+        for a in pubmed_articles:
+            authors = ", ".join(a.authors[:3]) if a.authors else "Unknown authors"
+            lines.append(f"[{a.reference}] {a.title} | {authors} | {a.journal or ''} | {a.year or ''} | {a.url}")
+        parts.append("PUBMED EVIDENCE (metadata only):\n" + "\n".join(lines))
+    return "\n\n".join(parts) if parts else "NO EVIDENCE RETRIEVED."
+
+
+def get_chat_model() -> BaseChatModel | None:
+    settings = get_settings()
+    if not settings.llm_provider or not settings.llm_model:
+        return None
+    provider = settings.llm_provider.lower().strip()
+
+    # OpenAI-compatible providers. "ollama" uses Ollama's local OpenAI-compatible API (free, no key).
+    if provider in {"openai", "ollama", "openai_compatible"}:
+        from langchain_openai import ChatOpenAI
+
+        if provider == "ollama":
+            base_url = settings.llm_base_url or "http://localhost:11434/v1"
+            api_key = settings.openai_api_key or "ollama"
+        else:
+            base_url = settings.llm_base_url
+            api_key = settings.openai_api_key
+            if not api_key:
+                return None
+
+        kwargs = {
+            "model": settings.llm_model,
+            "temperature": settings.llm_temperature,
+            "api_key": api_key,
+        }
+        if base_url:
+            kwargs["base_url"] = base_url
+        return ChatOpenAI(**kwargs)
+
+    if provider in {"gemini", "google", "google_genai"}:
+        if not settings.google_api_key:
+            return None
+        from langchain_google_genai import ChatGoogleGenerativeAI
+
+        return ChatGoogleGenerativeAI(
+            model=settings.llm_model,
+            temperature=settings.llm_temperature,
+            google_api_key=settings.google_api_key,
+        )
+
+    return None
+
+
+def synthesize_answer(*, question: str, chunks, pubmed_articles, disclaimer: str) -> ChatResponse | None:
+    """Return an LLM-synthesized evidence-grounded answer, or None if LLM unavailable."""
+    model = get_chat_model()
+    if model is None:
+        return None
+
+    citations: list[Citation] = []
+    evidence_kinds: list[str] = []
+    if chunks:
+        evidence_kinds.append("framework")
+        for chunk in chunks:
+            citations.append(
+                Citation(
+                    kind="framework",
+                    title=(chunk.metadata_json or {}).get("title") or "Owner Nutrition Framework",
+                    source=chunk.source_id,
+                    url=(chunk.metadata_json or {}).get("url"),
+                    reference=(chunk.metadata_json or {}).get("reference")
+                    or f"{chunk.source_id}#chunk-{chunk.chunk_index}",
+                )
+            )
+    if pubmed_articles:
+        evidence_kinds.append("pubmed")
+        for article in pubmed_articles:
+            author = article.authors[0] + " et al." if article.authors else "Unknown authors"
+            details = ", ".join(part for part in [author, article.journal, article.year] if part)
+            citations.append(
+                Citation(
+                    kind="pubmed",
+                    title=article.title,
+                    source="PubMed",
+                    url=article.url,
+                    reference=article.reference,
+                    note=details or None,
+                )
+            )
+
+    evidence = _format_evidence(chunks, pubmed_articles)
+    messages = [
+        ("system", SYSTEM_PROMPT),
+        (
+            "human",
+            "Question:\n{question}\n\nEvidence:\n{evidence}\n\n"
+            "Write the answer. Cite evidence by reference labels like [PMID:...] or [google-doc:...#chunk-...]. "
+            "If there is no evidence, say you don't have enough evidence.",
+        ),
+    ]
+    # Avoid depending on init_chat_model; invoke with simple formatted messages.
+    prompt = messages[1][1].format(question=question, evidence=evidence)
+    result = model.invoke([("system", messages[0][1]), ("human", prompt)])
+    content = result.content if isinstance(result.content, str) else str(result.content)
+    return ChatResponse(answer=content.strip(), citations=citations, evidence_kinds=evidence_kinds, disclaimer=disclaimer)

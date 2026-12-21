@@ -13,6 +13,7 @@ from app.db.chat_store import get_conversation_messages, get_recent_conversation
 from app.db.session import get_optional_db
 from app.ingestion.index_framework import index_owner_framework_text
 from app.research.pubmed import search_pubmed_articles
+from app.retrieval.llm import synthesize_answer
 from app.retrieval.service import retrieve_framework_chunks
 
 router = APIRouter()
@@ -185,7 +186,19 @@ def chat(
         except Exception:
             pubmed_articles = []  # fail safe; never fabricate evidence
 
-    response = _build_answer(question=request.question, chunks=chunks, pubmed_articles=pubmed_articles)
+    response = None
+    if chunks or pubmed_articles:
+        try:
+            response = synthesize_answer(
+                question=request.question,
+                chunks=chunks,
+                pubmed_articles=pubmed_articles,
+                disclaimer=DISCLAIMER,
+            )
+        except Exception:
+            response = None
+    if response is None:
+        response = _build_answer(question=request.question, chunks=chunks, pubmed_articles=pubmed_articles)
 
     if db is not None:
         try:
