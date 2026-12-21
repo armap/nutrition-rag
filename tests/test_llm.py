@@ -1,5 +1,5 @@
 from app.db.models import Chunk
-from app.retrieval.llm import _format_evidence, get_chat_model, synthesize_answer
+from app.retrieval.llm import _extract_text, _format_evidence, get_chat_model, synthesize_answer
 from app.research.pubmed import PubMedArticle
 
 
@@ -50,3 +50,13 @@ def test_synthesize_answer_returns_none_when_model_unavailable(monkeypatch):
     finally:
         get_settings.cache_clear()
     assert result is None
+
+
+def test_extract_text_handles_string_and_content_blocks():
+    assert _extract_text("plain answer") == "plain answer"
+    blocks = [
+        {"type": "text", "text": "first "},
+        {"type": "thinking", "thought": "ignored"},
+        {"type": "text", "text": "second"},
+    ]
+    assert _extract_text(blocks) == "first second"

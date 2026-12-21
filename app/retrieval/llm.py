@@ -18,6 +18,30 @@ Rules:
 - Prefer concise, practical explanations grounded in the cited evidence."""
 
 
+def _extract_text(content) -> str:
+    """Normalize chat-model content into plain text across provider SDKs.
+
+    Some SDKs return a list of content blocks (text/thinking/etc.) instead of a
+    string; only text blocks belong in the answer.
+    """
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        parts: list[str] = []
+        for block in content:
+            if isinstance(block, str):
+                parts.append(block)
+            elif isinstance(block, dict):
+                if block.get("type") == "text" or "text" in block:
+                    parts.append(str(block.get("text", "")))
+            elif hasattr(block, "type") and getattr(block, "type") == "text":
+                parts.append(str(getattr(block, "text", "")))
+            elif hasattr(block, "text"):
+                parts.append(str(block.text))
+        return "".join(parts)
+    return str(content)
+
+
 def _format_evidence(chunks, pubmed_articles) -> str:
     parts: list[str] = []
     if chunks:
@@ -129,5 +153,5 @@ def synthesize_answer(*, question: str, chunks, pubmed_articles, disclaimer: str
     # Avoid depending on init_chat_model; invoke with simple formatted messages.
     prompt = messages[1][1].format(question=question, evidence=evidence)
     result = model.invoke([("system", messages[0][1]), ("human", prompt)])
-    content = result.content if isinstance(result.content, str) else str(result.content)
+    content = _extract_text(result.content)
     return ChatResponse(answer=content.strip(), citations=citations, evidence_kinds=evidence_kinds, disclaimer=disclaimer)
