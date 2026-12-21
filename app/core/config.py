@@ -17,7 +17,8 @@ class Settings:
         )
         self.google_application_credentials = getenv("GOOGLE_APPLICATION_CREDENTIALS")
         self.database_url = getenv("DATABASE_URL")
-        self.embedding_provider = getenv("EMBEDDING_PROVIDER")  # e.g. "hash" (local), "openai"
+        self.embedding_provider = getenv("EMBEDDING_PROVIDER")  # e.g. "hash" (local), "gemini"
+        self.embedding_model = getenv("EMBEDDING_MODEL")
         self.embedding_dim = int(getenv("EMBEDDING_DIM", "1536"))
         self.llm_provider = getenv("LLM_PROVIDER")
         self.llm_model = getenv("LLM_MODEL")

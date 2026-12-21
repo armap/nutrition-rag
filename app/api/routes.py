@@ -13,6 +13,7 @@ from app.db.chat_store import get_conversation_messages, get_recent_conversation
 from app.db.session import get_optional_db
 from app.ingestion.index_framework import index_owner_framework_text
 from app.research.pubmed import search_pubmed_articles
+from app.research.pubmed_cache import get_cached_articles, set_cached_articles
 from app.retrieval.llm import synthesize_answer
 from app.retrieval.service import retrieve_framework_chunks
 
@@ -182,7 +183,13 @@ def chat(
     pubmed_articles = []
     if settings.pubmed_enabled:
         try:
-            pubmed_articles = search_pubmed_articles(query)
+            pubmed_articles = None
+            if db is not None:
+                pubmed_articles = get_cached_articles(db, query, settings.pubmed_max_results)
+            if pubmed_articles is None:
+                pubmed_articles = search_pubmed_articles(query)
+                if db is not None:
+                    set_cached_articles(db, query, settings.pubmed_max_results, pubmed_articles)
         except Exception:
             pubmed_articles = []  # fail safe; never fabricate evidence
 
@@ -194,6 +201,7 @@ def chat(
                 chunks=chunks,
                 pubmed_articles=pubmed_articles,
                 disclaimer=DISCLAIMER,
+                history=history,
             )
         except Exception:
             response = None

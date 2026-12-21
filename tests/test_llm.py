@@ -1,5 +1,5 @@
 from app.db.models import Chunk
-from app.retrieval.llm import _extract_text, _format_evidence, get_chat_model, synthesize_answer
+from app.retrieval.llm import _extract_text, _format_evidence, _is_transient_llm_error, get_chat_model, synthesize_answer
 from app.research.pubmed import PubMedArticle
 
 
@@ -60,3 +60,51 @@ def test_extract_text_handles_string_and_content_blocks():
         {"type": "text", "text": "second"},
     ]
     assert _extract_text(blocks) == "first second"
+
+
+
+def test_transient_llm_error_detection():
+    class Unavailable(Exception):
+        pass
+
+    assert _is_transient_llm_error(Unavailable("503 high demand"))
+    assert not _is_transient_llm_error(ValueError("bad config"))
+
+
+def test_synthesize_answer_uses_injected_model_and_conversation_history(monkeypatch):
+    from app.api.schemas import ChatResponse, Citation
+    from app.db.models import Chunk
+    from app.retrieval import llm
+
+    chunk = Chunk(
+        document_id="d",
+        source_id="google-doc:1",
+        chunk_index=0,
+        text="Evidence text.",
+        metadata_json={"reference": "google-doc:1#chunk-0", "title": "Doc"},
+    )
+
+    class FakeMessage:
+        role = "user"
+        content = "Earlier question"
+
+    class FakeResult:
+        content = [{"type": "text", "text": "Grounded answer [google-doc:1#chunk-0]"}]
+
+    class FakeModel:
+        def invoke(self, messages):
+            assert "Earlier question" in messages[1][1]
+            return FakeResult()
+
+    monkeypatch.setattr(llm, "get_chat_model", lambda: FakeModel())
+    result = llm.synthesize_answer(
+        question="Follow-up?",
+        chunks=[chunk],
+        pubmed_articles=[],
+        disclaimer="d",
+        history=[FakeMessage()],
+    )
+
+    assert isinstance(result, ChatResponse)
+    assert result.answer.startswith("Grounded answer")
+    assert result.citations[0].reference == "google-doc:1#chunk-0"

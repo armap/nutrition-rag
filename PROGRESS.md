@@ -28,16 +28,16 @@
 
 ## In progress
 
-- [ ] Real LLM synthesis (LangChain) with evidence-grounded comparison
-- [ ] Real embedding provider wiring for pgvector semantic retrieval
-- [ ] Deployment (Vercel frontend + FastAPI host + managed Postgres/pgvector)
+- [x] Real LLM synthesis (LangChain/Gemini) with evidence-grounded comparison
+- [x] Real embedding provider wiring for pgvector semantic retrieval (Gemini)
+- [x] Deployment config/docs prepared (Vercel frontend rewrite + backend env notes)
 
 ## Blocked
 
-- None currently (Google Doc sync verified locally; LLM provider/key/budget not selected)
+- None currently (Google Doc sync and Gemini synthesis verified locally; deployment host/DB not provisioned)
 
 ## Next session
 
-- Add real LLM synthesis and response grounding
-- Add PubMed/full-source caching and better follow-up retrieval
-- Prepare deployment config and smoke test
+- Provision deployed Postgres/pgvector, backend host, and Vercel project
+- Run end-to-end deployment smoke test
+- Add optional full-text PubMed retrieval

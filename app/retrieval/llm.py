@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import time
+
 from langchain_core.language_models.chat_models import BaseChatModel
 
 from app.api.schemas import ChatResponse, Citation
@@ -103,7 +105,29 @@ def get_chat_model() -> BaseChatModel | None:
     return None
 
 
-def synthesize_answer(*, question: str, chunks, pubmed_articles, disclaimer: str) -> ChatResponse | None:
+def _is_transient_llm_error(exc: Exception) -> bool:
+    name = exc.__class__.__name__.lower()
+    msg = str(exc).lower()
+    if any(token in name for token in ("resourceexhausted", "unavailable", "ratelimit", "timeout")):
+        return True
+    return any(token in msg for token in ("429", "503", "rate limit", "high demand", "temporar"))
+
+
+def _invoke_with_retry(model, messages: list[tuple[str, str]], *, attempts: int = 3) -> object:
+    last: Exception | None = None
+    for attempt in range(attempts):
+        try:
+            return model.invoke(messages)
+        except Exception as exc:  # noqa: BLE001 - provider SDKs vary
+            last = exc
+            if attempt == attempts - 1 or not _is_transient_llm_error(exc):
+                raise
+            time.sleep(1.5 * (attempt + 1))
+    assert last is not None
+    raise last
+
+
+def synthesize_answer(*, question: str, chunks, pubmed_articles, disclaimer: str, history: list | None = None) -> ChatResponse | None:
     """Return an LLM-synthesized evidence-grounded answer, or None if LLM unavailable."""
     model = get_chat_model()
     if model is None:
@@ -141,17 +165,28 @@ def synthesize_answer(*, question: str, chunks, pubmed_articles, disclaimer: str
             )
 
     evidence = _format_evidence(chunks, pubmed_articles)
+    history_text = ""
+    if history:
+        recent = []
+        for m in history[-6:]:
+            role = getattr(m, "role", "")
+            content = getattr(m, "content", "")
+            if role in {"user", "assistant"} and content:
+                recent.append(f"{role.upper()}: {content[:500]}")
+        if recent:
+            history_text = "Recent conversation:\n" + "\n".join(recent) + "\n\n"
+
     messages = [
         ("system", SYSTEM_PROMPT),
         (
             "human",
-            "Question:\n{question}\n\nEvidence:\n{evidence}\n\n"
+            "{history}Question:\n{question}\n\nEvidence:\n{evidence}\n\n"
             "Write the answer. Cite evidence by reference labels like [PMID:...] or [google-doc:...#chunk-...]. "
             "If there is no evidence, say you don't have enough evidence.",
         ),
     ]
     # Avoid depending on init_chat_model; invoke with simple formatted messages.
-    prompt = messages[1][1].format(question=question, evidence=evidence)
-    result = model.invoke([("system", messages[0][1]), ("human", prompt)])
-    content = _extract_text(result.content)
+    prompt = messages[1][1].format(history=history_text, question=question, evidence=evidence)
+    result = _invoke_with_retry(model, [("system", messages[0][1]), ("human", prompt)])
+    content = _extract_text(getattr(result, "content", result))
     return ChatResponse(answer=content.strip(), citations=citations, evidence_kinds=evidence_kinds, disclaimer=disclaimer)
