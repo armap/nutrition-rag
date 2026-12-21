@@ -16,6 +16,7 @@ def index_owner_framework_text(
     init: bool = False,
     chunk_size: int = 800,
     chunk_overlap: int = 120,
+    force: bool = False,
 ) -> dict:
     """Index owner framework content into Postgres/pgvector.
 
@@ -39,6 +40,7 @@ def index_owner_framework_text(
             document,
             chunk_size=chunk_size,
             chunk_overlap=chunk_overlap,
+            force=force,
         )
         session.commit()
         return result
@@ -63,6 +65,11 @@ def _parse_args() -> argparse.Namespace:
     parser.add_argument("--init", action="store_true", help="Create extension/tables before indexing")
     parser.add_argument("--chunk-size", type=int, default=800)
     parser.add_argument("--chunk-overlap", type=int, default=120)
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Reindex even when content is unchanged (e.g. to regenerate embeddings)",
+    )
     return parser.parse_args()
 
 
@@ -75,6 +82,7 @@ def main() -> None:
             init=args.init,
             chunk_size=args.chunk_size,
             chunk_overlap=args.chunk_overlap,
+            force=args.force,
         )
     else:
         text = args.text_file.read_text(encoding="utf-8") if args.text_file else args.text
@@ -84,6 +92,7 @@ def main() -> None:
             init=args.init,
             chunk_size=args.chunk_size,
             chunk_overlap=args.chunk_overlap,
+            force=args.force,
         )
     print(json.dumps(result, ensure_ascii=False))
 

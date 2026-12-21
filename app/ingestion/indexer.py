@@ -18,16 +18,18 @@ def index_source_document(
     *,
     chunk_size: int = 800,
     chunk_overlap: int = 120,
+    force: bool = False,
 ) -> dict:
     """Chunk and persist a framework source document.
 
-    Replaces existing chunks for the same document. Embeddings are left null
-    until an embedding model is configured.
+    Replaces existing chunks for the same document. Use `force=True` to
+    reindex unchanged content (e.g. to generate embeddings after enabling a
+    new embedding provider).
     """
     text = source_document.text.strip()
     digest = content_hash(text)
     existing = session.get(Document, source_document.source_id)
-    if existing and existing.content_hash == digest and existing.status == "active":
+    if existing and existing.content_hash == digest and existing.status == "active" and not force:
         run = IngestionRun(source_id=source_document.source_id, status="skipped")
         run.detail = {"reason": "unchanged", "content_hash": digest}
         session.add(run)

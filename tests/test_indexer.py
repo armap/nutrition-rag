@@ -105,3 +105,29 @@ def test_index_source_document_skips_unchanged_document():
     assert runs[0].status == "skipped"
     # no source/document/chunks added
     assert not [o for o in session.added if isinstance(o, (Source, Document, Chunk))]
+
+
+def test_index_source_document_force_reindexes_unchanged_document():
+    doc = SourceDocument(
+        source_id="google-doc:1",
+        title="Framework",
+        text="Same text.",
+        url="https://docs.google.com/document/d/1/edit",
+        revision="rev-1",
+    )
+    existing = Document(
+        id=doc.source_id,
+        source_id=doc.source_id,
+        title=doc.title,
+        content_hash=content_hash(doc.text),
+        revision="rev-1",
+        status="active",
+    )
+    session = FakeSession(objects={(Document, doc.source_id): existing})
+
+    result = index_source_document(session, doc, force=True)
+
+    assert result["status"] == "indexed"
+    assert [o for o in session.added if isinstance(o, Chunk)]
+    runs = [o for o in session.added if isinstance(o, IngestionRun)]
+    assert len(runs) == 1 and runs[0].status == "success"

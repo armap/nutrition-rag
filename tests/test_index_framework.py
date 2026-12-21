@@ -21,7 +21,7 @@ def test_index_owner_framework_text_uses_configured_session_and_commits(monkeypa
         calls["sessionmaker_url"] = url
         return lambda: FakeSession()
 
-    def fake_index_source_document(session, document, *, chunk_size, chunk_overlap):
+    def fake_index_source_document(session, document, *, chunk_size, chunk_overlap, force=False):
         calls["document_id"] = document.source_id
         calls["text"] = document.text
         calls["chunk_size"] = chunk_size
