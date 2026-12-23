@@ -53,6 +53,7 @@ class Settings:
         self.pubmed_max_results = int(getenv("PUBMED_MAX_RESULTS", "3"))
         self.pubmed_enabled = getenv("PUBMED_ENABLED", "false").lower() == "true"
         self.admin_sync_token = getenv("ADMIN_SYNC_TOKEN")
+        self.guest_query_limit = int(getenv("GUEST_QUERY_LIMIT", "10"))
 
         # Observability (see docs/observability.md)
         self.observability_log_prompts = getenv("OBSERVABILITY_LOG_PROMPTS", "false").lower() == "true"

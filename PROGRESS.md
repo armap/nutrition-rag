@@ -40,6 +40,8 @@
 - [x] Live free deployment: Vercel Hobby frontend (`https://optimal-nutrition-rag.vercel.app`),
   Render free backend (`https://nutrition-rag-api.onrender.com`), Neon Postgres/pgvector;
   migrations on start, CORS configured, owner Google Doc framework synced (94 chunks)
+- [x] Shared public guest mode (`POST /api/auth/guest`, 10 queries/month cap) with
+  "Continua com a convidat" UI and account upgrade CTA
 
 ## Blocked
 
@@ -48,8 +50,9 @@
 
 ## Verification (current)
 
-- `.venv/bin/pytest -q` → 111 passed
-- `cd frontend && npm test -- --run`, `npm run build`, `npm run lint` → 23 tests passed, build/lint clean
+- `.venv/bin/pytest -q` → 114 passed
+- `cd frontend && npm test -- --run`, `npm run build`, `npm run lint` → 25 tests passed,
+  build/lint clean
 
 ## Reviewer audit & follow-ups
 

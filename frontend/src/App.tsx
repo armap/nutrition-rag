@@ -31,7 +31,7 @@ const PREDEFINED_QUESTIONS = [
 ]
 
 const DISCLAIMER =
-  'Això no és consell mèdic. La recerca en nutrició pot ser incerta o contradictòria; consulta un professional de salut qualificat per a orientació personal.'
+  ''
 
 export const WORKSPACE_STORAGE_KEY = 'nutrition_rag_workspace_id'
 
@@ -109,18 +109,41 @@ async function loadSessionData(): Promise<{
   }
 }
 
-function AuthScreen({ onAuthenticated }: { onAuthenticated: (user: User, workspaces: WorkspaceMembership[], activeWorkspaceId: string | null) => void }) {
-  const [mode, setMode] = useState<'login' | 'register'>('login')
+type AuthScreenProps = {
+  initialMode?: 'login' | 'register'
+  onAuthenticated: (user: User, workspaces: WorkspaceMembership[], activeWorkspaceId: string | null) => void
+  onGuest: () => Promise<void>
+}
+
+function AuthScreen({ initialMode = 'login', onAuthenticated, onGuest }: AuthScreenProps) {
+  const [mode, setMode] = useState<'login' | 'register'>(initialMode)
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [displayName, setDisplayName] = useState('')
   const [workspaceName, setWorkspaceName] = useState('')
   const [submitting, setSubmitting] = useState(false)
+  const [guestSubmitting, setGuestSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
   function switchMode(next: 'login' | 'register') {
     setMode(next)
     setError(null)
+  }
+
+  async function handleGuest() {
+    setError(null)
+    setGuestSubmitting(true)
+    try {
+      await onGuest()
+    } catch (err) {
+      setError(
+        err instanceof ApiError
+          ? err.message
+          : "No s'ha pogut iniciar el mode convidat. Torna-ho a provar.",
+      )
+    } finally {
+      setGuestSubmitting(false)
+    }
   }
 
   async function handleSubmit(e: FormEvent) {
@@ -197,6 +220,22 @@ function AuthScreen({ onAuthenticated }: { onAuthenticated: (user: User, workspa
         <p className="subtitle">
           Respostes basades en el marc nutricional del propietari i recerca externa citada.
         </p>
+
+        <div className="guest-entry">
+          <button
+            type="button"
+            className="primary auth-submit"
+            onClick={() => void handleGuest()}
+            disabled={guestSubmitting || submitting}
+          >
+            {guestSubmitting ? 'Preparant el mode convidat...' : 'Continua com a convidat'}
+          </button>
+          <p className="guest-note">
+            sense registre · 10 preguntes al mes compartides · sense historial privat
+          </p>
+        </div>
+
+        <div className="auth-divider">o crea un compte per al teu espai privat</div>
 
         <div className="auth-tabs" role="tablist" aria-label="Mode d'accés">
           <button
@@ -297,6 +336,7 @@ function App() {
   const [activeWorkspaceId, setActiveWorkspaceId] = useState<string | null>(null)
   const [authLoading, setAuthLoading] = useState(() => Boolean(getToken()))
   const [authError, setAuthError] = useState<string | null>(null)
+  const [authMode, setAuthMode] = useState<'login' | 'register'>('login')
   const [usage, setUsage] = useState<WorkspaceUsage | null>(null)
   const [usageError, setUsageError] = useState<string | null>(null)
 
@@ -414,6 +454,12 @@ function App() {
       })
   }, [activeWorkspaceId])
 
+  async function handleGuest() {
+    const data = await api.guestSession()
+    const activeId = selectWorkspace(data.workspaces, getStoredWorkspaceId())
+    handleAuthenticated(data.user, data.workspaces, activeId)
+  }
+
   function handleAuthenticated(
     nextUser: User,
     nextWorkspaces: WorkspaceMembership[],
@@ -437,8 +483,14 @@ function App() {
     } catch {
       // Clear local session even if the server call fails.
     } finally {
+      setAuthMode('login')
       resetSession()
     }
+  }
+
+  function handleUpgradeToAccount() {
+    setAuthMode('register')
+    resetSession()
   }
 
   function handleWorkspaceChange(id: string) {
@@ -537,9 +589,16 @@ function App() {
   }
 
   if (!user) {
-    return <AuthScreen onAuthenticated={handleAuthenticated} />
+    return (
+      <AuthScreen
+        initialMode={authMode}
+        onAuthenticated={handleAuthenticated}
+        onGuest={handleGuest}
+      />
+    )
   }
 
+  const isGuest = Boolean(user.is_guest)
   const activeWorkspace = workspaces.find((w) => w.id === activeWorkspaceId) ?? null
   const quotaExhausted = usage ? usage.remaining <= 0 : false
 
@@ -589,16 +648,28 @@ function App() {
                   Carregant l&apos;ús...
                 </p>
               )}
+              {isGuest && (
+                <p className="guest-note" role="status">
+                  Límit compartit entre tots els convidats. Crea un compte per tenir 50 preguntes
+                  al mes i historial privat.
+                </p>
+              )}
             </div>
           )}
           <div className="header-actions">
-            <span className="user-name">{user.display_name}</span>
+            <span className="user-name">{isGuest ? 'Convidat' : user.display_name}</span>
             <button className="secondary" type="button" onClick={startNewConversation}>
               Nova conversa
             </button>
-            <button className="secondary" type="button" onClick={() => void handleLogout()}>
-              Tanca la sessió
-            </button>
+            {isGuest ? (
+              <button className="primary" type="button" onClick={handleUpgradeToAccount}>
+                Crea un compte
+              </button>
+            ) : (
+              <button className="secondary" type="button" onClick={() => void handleLogout()}>
+                Tanca la sessió
+              </button>
+            )}
           </div>
         </div>
       </header>

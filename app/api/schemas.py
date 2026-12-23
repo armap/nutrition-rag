@@ -91,6 +91,7 @@ class UserOut(BaseModel):
     id: str
     email: str
     display_name: str
+    is_guest: bool = False
 
 
 class WorkspaceOut(BaseModel):

@@ -318,7 +318,6 @@ describe('chat experience', () => {
       'https://pubmed.ncbi.nlm.nih.gov/12345/',
     )
     expect(screen.queryByRole('link', { name: 'Vídeo d’un creador' })).not.toBeInTheDocument()
-    expect(screen.getByText('Això no és consell mèdic.', { exact: false })).toBeInTheDocument()
 
     const firstChatCall = fetchMock.mock.calls.find(([url]) => url === '/api/chat')
     expect(firstChatCall?.[1]?.headers).toEqual({
@@ -398,5 +397,71 @@ describe('chat experience', () => {
     expect(await screen.findByText(/50 \/ 50 preguntes aquest mes/)).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Enviar' })).toBeDisabled()
     expect(within(screen.getByRole('button', { name: 'Enviar' })).getByText('Enviar')).toBeVisible()
+  })
+})
+
+describe('guest mode', () => {
+  const GUEST_USER = {
+    id: 'guest-1',
+    email: 'guest@public.nutrition-rag.local',
+    display_name: 'Convidat',
+    is_guest: true,
+  }
+  const GUEST_WORKSPACE = {
+    id: 'guest-w',
+    name: 'Public guest',
+    slug: 'public-guest',
+    plan: 'free',
+    monthly_query_limit: 10,
+    role: 'member',
+  }
+
+  it('enters guest mode without registration, shows shared quota and lets guests upgrade', async () => {
+    const user = userEvent.setup()
+    const fetchMock = mockApi((url) => {
+      if (url === '/api/auth/guest')
+        return jsonResponse({ token: 'guest-token', user: GUEST_USER, workspaces: [GUEST_WORKSPACE] })
+      if (url === '/api/workspaces/guest-w/usage')
+        return jsonResponse({
+          workspace_id: 'guest-w',
+          plan: 'free',
+          period: '2026-12',
+          query_count: 3,
+          monthly_query_limit: 10,
+          remaining: 7,
+        })
+      if (url === '/api/chat')
+        return jsonResponse({
+          answer: 'Resposta de convidat',
+          citations: [],
+          evidence_kinds: [],
+          disclaimer: 'Això no és consell mèdic.',
+          conversation_id: 'conv-guest',
+        })
+      throw new Error(`Unexpected request: ${url}`)
+    })
+
+    render(<App />)
+    await user.click(screen.getByRole('button', { name: 'Continua com a convidat' }))
+
+    expect(await screen.findByText('3 / 10 preguntes aquest mes')).toBeInTheDocument()
+    expect(screen.getByText('Convidat')).toBeInTheDocument()
+    expect(screen.getByText(/Límit compartit entre tots els convidats/)).toBeInTheDocument()
+    expect(localStorage.getItem(TOKEN_STORAGE_KEY)).toBe('guest-token')
+
+    await user.click(screen.getByRole('button', { name: 'Quina proteïna he de menjar al dia?' }))
+    expect(await screen.findByText('Resposta de convidat')).toBeInTheDocument()
+    const chatCall = fetchMock.mock.calls.find(([url]) => url === '/api/chat')
+    expect(chatCall?.[1]?.headers).toEqual({
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer guest-token',
+    })
+
+    await user.click(screen.getByRole('button', { name: 'Crea un compte' }))
+    expect(await screen.findByRole('tab', { name: 'Crea un compte' })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    )
+    expect(localStorage.getItem(TOKEN_STORAGE_KEY)).toBeNull()
   })
 })

@@ -47,6 +47,7 @@ export type User = {
   id: string
   email: string
   display_name: string
+  is_guest?: boolean
 }
 
 export type Workspace = {
@@ -279,6 +280,16 @@ export const api = {
     } finally {
       clearToken()
     }
+  },
+
+  guestSession(): Promise<LoginResponse> {
+    return request<LoginResponse>('/api/auth/guest', {
+      method: 'POST',
+      auth: false,
+    }).then((data) => {
+      setToken(data.token)
+      return data
+    })
   },
 
   getMe(): Promise<MeResponse> {

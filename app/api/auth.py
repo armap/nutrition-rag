@@ -15,6 +15,7 @@ from app.api.schemas import (
     RegisterResponse,
 )
 from app.auth.dependencies import get_bearer_token, get_current_user
+from app.auth.guest import ensure_guest_workspace
 from app.auth.passwords import hash_password, verify_password
 from app.auth.service import (
     issue_session_token,
@@ -133,6 +134,29 @@ def logout(
         session.revoked_at = datetime.now(timezone.utc)
         db.commit()
     return LogoutResponse(ok=True)
+
+
+@router.post("/api/auth/guest", response_model=AuthSessionResponse)
+def guest_session(
+    db: Session | None = Depends(get_optional_db),
+) -> AuthSessionResponse:
+    """Issue a browser session for the shared, tightly capped public workspace."""
+    if db is None:
+        raise HTTPException(status_code=503, detail="Database is not configured")
+    settings = get_settings()
+    guest, _workspace = ensure_guest_workspace(db)
+    token = issue_session_token(
+        db,
+        guest,
+        secret=settings.auth_secret,
+        ttl_seconds=settings.auth_token_ttl_seconds,
+    )
+    db.commit()
+    return AuthSessionResponse(
+        token=token,
+        user=user_out(guest),
+        workspaces=list_user_workspaces(db, guest.id),
+    )
 
 
 @router.get("/api/auth/me", response_model=MeResponse)

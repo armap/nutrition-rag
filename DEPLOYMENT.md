@@ -13,6 +13,9 @@ never committed.
 - Additive migrations (`python -m db.migrations.run`) run automatically on backend start via
   `render.yaml` `startCommand`.
 - Initial owner framework sync completed: 94 chunks indexed from the configured Google Doc.
+- Guest mode enabled: `POST /api/auth/guest` issues a browser session for a shared public
+  workspace capped at 10 queries/month (`GUEST_QUERY_LIMIT`); registered accounts get private
+  workspaces with 50 queries/month.
 
 ## 1. Neon (Postgres + pgvector)
 
@@ -104,5 +107,5 @@ via `GET /api/admin/traces` (`X-Admin-Token`).
 - Gemini embeddings use `gemini-embedding-001` with 1536 dimensions to match the
   database schema. Changing the dimension requires a schema change/reindex.
 - PubMed is disabled by default (`PUBMED_ENABLED=false`). Set it to `true` in
-  Render and add NCBI credentials if you want external citations.
+  Render (optionally with `NCBI_EMAIL` / `NCBI_API_KEY`) if you want external citations.
 - Never commit `.env`, API keys, or the service-account JSON.

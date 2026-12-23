@@ -8,6 +8,7 @@ from uuid import uuid4
 from sqlalchemy.orm import Session
 
 from app.api.schemas import UserOut, WorkspaceOut, WorkspaceWithRoleOut
+from app.auth.guest import is_guest_email
 from app.auth.store import get_workspace_by_slug, list_memberships
 from app.auth.tokens import create_token, hash_token
 from app.db.models import Session as UserSession, User, Workspace
@@ -29,7 +30,12 @@ def issue_session_token(
 
 
 def user_out(user: User) -> UserOut:
-    return UserOut(id=user.id, email=user.email, display_name=user.display_name)
+    return UserOut(
+        id=user.id,
+        email=user.email,
+        display_name=user.display_name,
+        is_guest=is_guest_email(user.email),
+    )
 
 
 def workspace_out(workspace: Workspace) -> WorkspaceOut:

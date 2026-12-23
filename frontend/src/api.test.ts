@@ -108,6 +108,29 @@ describe('api auth', () => {
     expect(init?.headers).toEqual({ Authorization: 'Bearer login-token' })
   })
 
+  it('starts a guest session without auth header and stores the token', async () => {
+    fetchMock.mockResolvedValueOnce(
+      jsonResponse({
+        token: 'guest-token',
+        user: {
+          id: 'guest-1',
+          email: 'guest@public.nutrition-rag.local',
+          display_name: 'Convidat',
+          is_guest: true,
+        },
+        workspaces: [],
+      }),
+    )
+
+    const result = await api.guestSession()
+    expect(result.user.is_guest).toBe(true)
+    expect(getToken()).toBe('guest-token')
+    const [url, init] = fetchMock.mock.calls[0]
+    expect(url).toBe('/api/auth/guest')
+    expect(init?.method).toBe('POST')
+    expect(init?.headers).toEqual({})
+  })
+
   it('clears local token on logout even when the server call fails', async () => {
     setToken('to-revoke')
     fetchMock.mockRejectedValueOnce(new TypeError('network down'))
