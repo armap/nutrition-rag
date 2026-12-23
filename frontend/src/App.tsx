@@ -13,6 +13,7 @@ import {
   type WorkspaceUsage,
 } from './api'
 import './App.css'
+import { UI_MODE_STORAGE_KEY } from './uiMode.ts'
 
 type ChatMessage = {
   id: string
@@ -109,13 +110,37 @@ async function loadSessionData(): Promise<{
   }
 }
 
+function OptimalToggle({ onSwitch }: { onSwitch?: () => void }) {
+  function handleClick() {
+    if (onSwitch) {
+      onSwitch()
+      return
+    }
+    try {
+      window.localStorage.setItem(UI_MODE_STORAGE_KEY, 'optimal')
+    } catch {
+      // Ignore storage failures.
+    }
+    window.location.href = './?ui=optimal'
+  }
+
+  return (
+    <div className="ui-toggle-bar" role="region" aria-label="Canvi d'interfície">
+      <button type="button" className="ui-toggle-btn" onClick={handleClick}>
+        ← Canvia a Optimal Nutrition
+      </button>
+    </div>
+  )
+}
+
 type AuthScreenProps = {
   initialMode?: 'login' | 'register'
   onAuthenticated: (user: User, workspaces: WorkspaceMembership[], activeWorkspaceId: string | null) => void
   onGuest: () => Promise<void>
+  onSwitchToOptimal?: () => void
 }
 
-function AuthScreen({ initialMode = 'login', onAuthenticated, onGuest }: AuthScreenProps) {
+function AuthScreen({ initialMode = 'login', onAuthenticated, onGuest, onSwitchToOptimal }: AuthScreenProps) {
   const [mode, setMode] = useState<'login' | 'register'>(initialMode)
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -220,6 +245,8 @@ function AuthScreen({ initialMode = 'login', onAuthenticated, onGuest }: AuthScr
         <p className="subtitle">
           Respostes basades en el marc nutricional del propietari i recerca externa citada.
         </p>
+
+        <OptimalToggle onSwitch={onSwitchToOptimal} />
 
         <div className="guest-entry">
           <button
@@ -330,7 +357,7 @@ function AuthScreen({ initialMode = 'login', onAuthenticated, onGuest }: AuthScr
   )
 }
 
-function App() {
+function App({ onSwitchToOptimal }: { onSwitchToOptimal?: () => void } = {}) {
   const [user, setUser] = useState<User | null>(null)
   const [workspaces, setWorkspaces] = useState<WorkspaceMembership[]>([])
   const [activeWorkspaceId, setActiveWorkspaceId] = useState<string | null>(null)
@@ -594,6 +621,7 @@ function App() {
         initialMode={authMode}
         onAuthenticated={handleAuthenticated}
         onGuest={handleGuest}
+        onSwitchToOptimal={onSwitchToOptimal}
       />
     )
   }
@@ -673,6 +701,8 @@ function App() {
           </div>
         </div>
       </header>
+
+      <OptimalToggle onSwitch={onSwitchToOptimal} />
 
       {quotaError && (
         <p className="form-error" role="alert">

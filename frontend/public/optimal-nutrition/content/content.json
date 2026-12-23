@@ -1,0 +1,1886 @@
+{
+  "sections": [
+    {
+      "icon": "⚖️",
+      "title_ca": "Equilibrar i agrupar macro-nutrients (proteïna, col·làgen, grassa, carbohidrats, fibra)",
+      "title_es": "Equilibrar y agrupar macro-nutrientes (proteína, colágeno, grasa, carbohidratos, fibra)",
+      "title_en": "Balancing and grouping macro-nutrients (protein, collagen, fat, carbohydrates, fiber)",
+      "blocks": [
+        {
+          "kind": "h2",
+          "depth": 0,
+          "ca": "Tipus de macro-nutrients, importància i proporció adequada",
+          "es": "Tipos de macro-nutrientes, importancia y proporción adecuada",
+          "en": "Types of macro-nutrients, importance and right proportion"
+        },
+        {
+          "kind": "h3",
+          "depth": 0,
+          "ca": "Els 3 macro-nutrients naturals que en proporcios antinaturals i processats incorrectament són més perjudicials per la salut i causen la majoria d’enfermetats modernes són els següents",
+          "es": "Los 3 macro-nutrientes naturales que, en proporciones antinaturales y procesados incorrectamente, son más perjudiciales para la salud y causan la mayoría de las enfermedades modernas son los siguientes",
+          "en": "The 3 natural macro-nutrients that, in unnatural proportions and incorrectly processed, are most harmful to health and cause most modern diseases are the following"
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "**Grassa oxidada**, sobretot la de tipus **omega-6** (olis de llavors en aliments fregits i ultraprocessats).",
+          "es": "**Grasa oxidada**, sobre todo la de tipo **omega-6** (aceites de semillas en alimentos fritos y ultraprocesados).",
+          "en": "**Oxidized fat**, especially the **omega-6** type (seed oils in fried and ultra-processed foods)."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "Excés de **carbohidrats refinats** (sucre blanc, bolleria, ultraprocessats), sobretot si es barregen amb grassa omega-6 i no es complementen amb fibra vegetal o carn.",
+          "es": "Exceso de **carbohidratos refinados** (azúcar blanco, bollería, ultraprocesados), sobre todo si se mezclan con grasa omega-6 y no se complementan con fibra vegetal o carne.",
+          "en": "Excess of **refined carbohydrates** (white sugar, pastries, ultra-processed foods), especially if mixed with omega-6 fat and not complemented with plant fiber or meat."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "Excés de **fibra vegetal alta en antinutrients**, sobretot crua o no fermentada.",
+          "es": "Exceso de **fibra vegetal alta en antinutrientes**, sobre todo cruda o no fermentada.",
+          "en": "Excess of **plant fiber high in antinutrients**, especially raw or unfermented."
+        },
+        {
+          "kind": "h3",
+          "depth": 0,
+          "ca": "Macro-nutrients no calòrics “anabòlics” (reparen cèl·lules i construeixen múscul però no proporcionen gaire energia)",
+          "es": "Macro-nutrientes no calóricos “anabólicos” (reparan células y construyen músculo pero no aportan mucha energía)",
+          "en": "Non-caloric “anabolic” macro-nutrients (they repair cells and build muscle but provide little energy)"
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "**Proteïna** **essencial** {b}(carn, peix, ous, làctics):{/b}",
+          "es": "**Proteína** **esencial** {b}(carne, pescado, huevos, lácteos):{/b}",
+          "en": "**Essential** **protein** {b}(meat, fish, eggs, dairy):{/b}"
+        },
+        {
+          "kind": "p",
+          "depth": 1,
+          "ca": "{g}Conté quasi tots els micro-nutrients essencials. Consum{/g}**{g} {/g}**{g}necessari diari → “{/g}_{g}pes corporal estant prim” multiplicat per “1,2 o 1,7” (depenent{/g}_{g} exercici físic) = proteïna pura, que llavors es multiplica altre cop per 4 per saber l'equivalent en grams diaris de carn, peix, ous, làctics.{/g}{b} {/b}{r}Consum insuficient causa pèrdua muscular i dèficit de nutrients essencials. Consum excessiu (sinó es fa exercici físic) causa ralentització metabòlica, sobrepès i malalties, sobretot si no s’acompanya amb suficient proteïna de col·làgen.{/r}",
+          "es": "{g}Contiene casi todos los micro-nutrientes esenciales. Consumo{/g}**{g} {/g}**{g}necesario diario → “{/g}_{g}peso corporal estando delgado” multiplicado por “1,2 o 1,7” (dependiendo{/g}_{g} del ejercicio físico) = proteína pura, que luego se multiplica otra vez por 4 para saber el equivalente en gramos diarios de carne, pescado, huevos, lácteos.{/g}{b} {/b}{r}Consumo insuficiente causa pérdida muscular y déficit de nutrientes esenciales. Consumo excesivo (si no se hace ejercicio físico) causa ralentización metabólica, sobrepeso y enfermedades, sobre todo si no se acompaña con suficiente proteína de colágeno.{/r}",
+          "en": "{g}Contains almost all the essential micro-nutrients. Necessary daily intake → “{/g}_{g}body weight when lean” multiplied by “1.2 or 1.7” (depending on{/g}_{g} physical exercise) = pure protein, which is then multiplied by 4 again to get the daily equivalent in grams of meat, fish, eggs, dairy.{/g}{b} {/b}{r}Insufficient intake causes muscle loss and a deficit of essential nutrients. Excessive intake (if no physical exercise is done) causes metabolic slowdown, excess weight and diseases, especially if not accompanied by enough collagen protein.{/r}"
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "**Proteïna de Gelatina=Col·làgen (“Glicina”)** {b}(gelatina en pols, carn gelatinosa com morros, callos, “cap i pota” de vedella, peus de porc, caldo d’ossos, pell/espines de peix){/b} → {g}Consum indispensable pels següents beneficis:{/g}",
+          "es": "**Proteína de Gelatina=Colágeno (“Glicina”)** {b}(gelatina en polvo, carne gelatinosa como morros, callos, “cabeza y pata” de ternera, manitas de cerdo, caldo de huesos, piel/espinas de pescado){/b} → {g}Consumo indispensable por los siguientes beneficios:{/g}",
+          "en": "**Gelatin Protein=Collagen (“Glycine”)** {b}(powdered gelatin, gelatinous meat such as snouts, tripe, beef “head and trotters”, pig's feet, bone broth, fish skin/bones){/b} → {g}Essential intake for the following benefits:{/g}"
+        },
+        {
+          "kind": "li",
+          "depth": 2,
+          "ca": "**{g}Anti-inflamatori{/g}**{g}: La hormona anti-inflamatòria del nostre cos es diu “Glutatione”, la qual utilitza principalment la “glicina del col·làgen” per funcionar.{/g}",
+          "es": "**{g}Anti-inflamatorio{/g}**{g}: La hormona anti-inflamatoria de nuestro cuerpo se llama “Glutatión”, la cual utiliza principalmente la “glicina del colágeno” para funcionar.{/g}",
+          "en": "**{g}Anti-inflammatory{/g}**{g}: The anti-inflammatory hormone of our body is called “Glutathione”, which mainly uses the “glycine from collagen” to function.{/g}"
+        },
+        {
+          "kind": "li",
+          "depth": 2,
+          "ca": "**{g}Metabolisme{/g}**{g}: Millora la sensibilitat a la insulina, és a dir, ens permet menjar carbohidrats sense tenir problemes amb la glucosa. També facilita la gluconeogenesis (generació de glucosa). {/g}",
+          "es": "**{g}Metabolismo{/g}**{g}: Mejora la sensibilidad a la insulina, es decir, nos permite comer carbohidratos sin tener problemas con la glucosa. También facilita la gluconeogénesis (generación de glucosa). {/g}",
+          "en": "**{g}Metabolism{/g}**{g}: Improves insulin sensitivity, that is, it allows us to eat carbohydrates without having problems with glucose. It also facilitates gluconeogenesis (generation of glucose). {/g}"
+        },
+        {
+          "kind": "li",
+          "depth": 2,
+          "ca": "**{g}Longevitat{/g}**{g}: Millora la fortalesa del col·làgen del nostre cos (articulacions, tendons, arrugues de la pell). {/g}",
+          "es": "**{g}Longevidad{/g}**{g}: Mejora la fortaleza del colágeno de nuestro cuerpo (articulaciones, tendones, arrugas de la piel). {/g}",
+          "en": "**{g}Longevity{/g}**{g}: Improves the strength of our body's collagen (joints, tendons, skin wrinkles). {/g}"
+        },
+        {
+          "kind": "li",
+          "depth": 2,
+          "ca": "**{g}Microbiota intestinal:{/g}**{g} El col·làgen alimenta a les bactèries beneficioses de l’intestí i redueix la disbiosis intestinal.{/g}",
+          "es": "**{g}Microbiota intestinal:{/g}**{g} El colágeno alimenta a las bacterias beneficiosas del intestino y reduce la disbiosis intestinal.{/g}",
+          "en": "**{g}Gut microbiota:{/g}**{g} Collagen feeds the beneficial bacteria in the gut and reduces intestinal dysbiosis.{/g}"
+        },
+        {
+          "kind": "li",
+          "depth": 2,
+          "ca": "**{g}Equilibri proteic (metionina/glicina){/g}**{g}: Com més proteïna essencial (metionina) mengem, més col·làgen (glicina) utilitza/gasta el nostre cos. Per tant, menjar col·làgen de gelatina és indispensable per equilibrar la proteïna de la carn que mengem i evitar dèficit de glicina. Un dèficit de glicina causat per excés de proteïna metionina causa inflamació i envelliment. Demostrat en estudis clínics. La solució no és menjar menys carn (proteïna indispensable per la salut), sinó menjarla combinada amb col·làgen de gelatina o carn gelatinosa. {/g}",
+          "es": "**{g}Equilibrio proteico (metionina/glicina){/g}**{g}: Cuanta más proteína esencial (metionina) comemos, más colágeno (glicina) utiliza/gasta nuestro cuerpo. Por lo tanto, comer colágeno de gelatina es indispensable para equilibrar la proteína de la carne que comemos y evitar el déficit de glicina. Un déficit de glicina causado por exceso de proteína metionina causa inflamación y envejecimiento. Demostrado en estudios clínicos. La solución no es comer menos carne (proteína indispensable para la salud), sino comerla combinada con colágeno de gelatina o carne gelatinosa. {/g}",
+          "en": "**{g}Protein balance (methionine/glycine){/g}**{g}: The more essential protein (methionine) we eat, the more collagen (glycine) our body uses/consumes. Therefore, eating gelatin collagen is essential to balance the meat protein we eat and avoid a glycine deficit. A glycine deficit caused by an excess of methionine protein causes inflammation and aging. Proven in clinical studies. The solution is not to eat less meat (protein essential for health), but to eat it combined with gelatin collagen or gelatinous meat. {/g}"
+        },
+        {
+          "kind": "h3",
+          "depth": 0,
+          "ca": "Macro-nutrients calòrics “catabòlics” (energia per les cèl·lules)",
+          "es": "Macro-nutrientes calóricos “catabólicos” (energía para las células)",
+          "en": "Caloric “catabolic” macro-nutrients (energy for the cells)"
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "**Grassa**: {g}Benefici metabòlic: Energia sense necessitar insulina. Benefici digestiu: Estimula secreció de Bilis, lo que ajuda a regular la microbiota intestinal i evitar SIBO (Small Intestine Bacterial Overgrowth). {/g}",
+          "es": "**Grasa**: {g}Beneficio metabólico: Energía sin necesitar insulina. Beneficio digestivo: Estimula la secreción de bilis, lo que ayuda a regular la microbiota intestinal y evitar el SIBO (Small Intestine Bacterial Overgrowth). {/g}",
+          "en": "**Fat**: {g}Metabolic benefit: Energy without needing insulin. Digestive benefit: Stimulates bile secretion, which helps regulate the gut microbiota and avoid SIBO (Small Intestine Bacterial Overgrowth). {/g}"
+        },
+        {
+          "kind": "p",
+          "depth": 1,
+          "ca": "{b}Cada grassa animal o vegetal conté diferents proporcions de tots els següents tipus de grassa en funció de la seva “saturació” (ordenades de més a menys saturació):{/b}",
+          "es": "{b}Cada grasa animal o vegetal contiene diferentes proporciones de todos los siguientes tipos de grasa en función de su “saturación” (ordenadas de más a menos saturación):{/b}",
+          "en": "{b}Each animal or vegetable fat contains different proportions of all the following types of fat depending on its “saturation” (ordered from most to least saturated):{/b}"
+        },
+        {
+          "kind": "li",
+          "depth": 2,
+          "ca": "**Saturada **(s’oxida poc al cuinar-la): {b}(Proporció alta adequada en grassa animal, sobretot de tipus “sebo” de vedella, mantega-làctics, oli de coco, cacau). {/b}{g}Consum il·limitat (si és de pastura) perquè dóna molta sacietat abans d’engreixar-te, és impossible menjar-ne massa. És la més sòlida/dura, o sigui menys oxidable al cuinar-se i la més saludable{/g}{b}. {/b}{r}Potser vigilar consum mentre es tingui enfermetat cardiovascular avançada, tot i que la grassa saturada no n’és el causant directe com es creia abans, sinó la grassa omega-6 i els carbohidrats refinats com s’ha descobert els últims anys.{/r}",
+          "es": "**Saturada **(se oxida poco al cocinarla): {b}(Proporción alta adecuada en grasa animal, sobre todo de tipo sebo de ternera, mantequilla-lácteos, aceite de coco, cacao). {/b}{g}Consumo ilimitado (si es de pasto) porque da mucha saciedad antes de engordarte, es imposible comer demasiado. Es la más sólida/dura, o sea menos oxidable al cocinarse y la más saludable{/g}{b}. {/b}{r}Quizás vigilar el consumo mientras se tenga enfermedad cardiovascular avanzada, aunque la grasa saturada no es la causante directa como se creía antes, sino la grasa omega-6 y los carbohidratos refinados como se ha descubierto en los últimos años.{/r}",
+          "en": "**Saturated **(oxidizes little when cooked): {b}(High proportion in animal fat, especially beef tallow, butter-dairy, coconut oil, cocoa). {/b}{g}Unlimited intake (if grass-fed) because it gives a lot of satiety before making you gain weight; it is impossible to eat too much. It is the most solid/hard, i.e. the least oxidizable when cooked and the healthiest{/g}{b}. {/b}{r}Perhaps monitor intake while having advanced cardiovascular disease, although saturated fat is not the direct cause as was believed before, but rather omega-6 fat and refined carbohydrates, as has been discovered in recent years.{/r}"
+        },
+        {
+          "kind": "li",
+          "depth": 2,
+          "ca": "**Mono-insaturada **(s’oxida bastant al cuinar-la) {b}(Proporció adequada en grassa animal. Proporció “una mica massa” elevada en olis de olives, avocats).{/b}{g} Consum necessari però no sobrepassar el límit saludable.{/g}",
+          "es": "**Mono-insaturada **(se oxida bastante al cocinarla) {b}(Proporción adecuada en grasa animal. Proporción “un poco demasiado” elevada en aceites de oliva, aguacates).{/b}{g} Consumo necesario pero sin sobrepasar el límite saludable.{/g}",
+          "en": "**Mono-unsaturated **(oxidizes quite a lot when cooked) {b}(Adequate proportion in animal fat. “A bit too” high proportion in olive oil, avocados).{/b}{g} Necessary intake but without exceeding the healthy limit.{/g}"
+        },
+        {
+          "kind": "li",
+          "depth": 2,
+          "ca": "**Poli-insaturada **(s’oxida molt al cuinar-la, sobretot omega-6):",
+          "es": "**Poli-insaturada **(se oxida mucho al cocinarla, sobre todo omega-6):",
+          "en": "**Poly-unsaturated **(oxidizes a lot when cooked, especially omega-6):"
+        },
+        {
+          "kind": "li",
+          "depth": 3,
+          "ca": "**Omega-3** {b}(Proporció adequada en grassa vedella de pastura, mantega-làctics, nous de macadamia. Proporció molt alta en peix blau salvatge):{/b}{g} Consum necessari però no sobrepassar el límit saludable.{/g}",
+          "es": "**Omega-3** {b}(Proporción adecuada en grasa de ternera de pasto, mantequilla-lácteos, nueces de macadamia. Proporción muy alta en pescado azul salvaje):{/b}{g} Consumo necesario pero sin sobrepasar el límite saludable.{/g}",
+          "en": "**Omega-3** {b}(Adequate proportion in fat from grass-fed beef, butter-dairy, macadamia nuts. Very high proportion in wild oily fish):{/b}{g} Necessary intake but without exceeding the healthy limit.{/g}"
+        },
+        {
+          "kind": "li",
+          "depth": 3,
+          "ca": "**Omega-6**:{g} {/g}{b}(Proporció massa elevada en llavors i els seus “olis vegetals de llavors” oxidats com l'oli de girasol, presents en tots els ultraprocessats i fregits. Proporció considerable però admissible en baixes quantitats, en alguns fruits secs, olis de oliva/alvocat, i en grassa porc/pollastre/ous alimentats amb pinsos de llavors. Proporció mínima adequada en grassa animal/làctica de pastura):{/b} {g}Consum molt limitat.{/g}**{r} En excés causa disfunció mitocondrial, sobrepès, càncer i la majoria de les enfermetats modernes.{/r}**",
+          "es": "**Omega-6**:{g} {/g}{b}(Proporción demasiado elevada en semillas y sus “aceites vegetales de semillas” oxidados como el aceite de girasol, presentes en todos los ultraprocesados y fritos. Proporción considerable pero admisible en bajas cantidades, en algunos frutos secos, aceites de oliva/aguacate, y en grasa de cerdo/pollo/huevos alimentados con piensos de semillas. Proporción mínima adecuada en grasa animal/láctea de pasto):{/b} {g}Consumo muy limitado.{/g}**{r} En exceso causa disfunción mitocondrial, sobrepeso, cáncer y la mayoría de las enfermedades modernas.{/r}**",
+          "en": "**Omega-6**:{g} {/g}{b}(Excessively high proportion in seeds and their oxidized “vegetable seed oils” such as sunflower oil, present in all ultra-processed and fried foods. Considerable but admissible proportion in low quantities, in some nuts, olive/avocado oils, and in fat from pork/chicken/eggs fed with seed-based feed. Minimal adequate proportion in grass-fed animal/dairy fat):{/b} {g}Very limited intake.{/g}**{r} In excess it causes mitochondrial dysfunction, excess weight, cancer and most modern diseases.{/r}**"
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "Plantes altes en **Carbohidrats (glucosa, fructosa)** i baixes en fibra: {g}Consum bastant il·limitat si estàs sa digestivament i metabòlicament,  ja que s’absorbeixen/digereixen fàcilment a l'intestí prim, sense necessitar que les bactèries de la microbiota del colon ho fermentin prèviament. A més a més, sinó es barregen amb grassa omega-6 o excés de proteïna, la insulina funciona correctament i també acceleren el metabolisme, lo que fa “cremar més calories” per no engreixar-se, tot i no donar tanta sacietat com la grassa. {/g}",
+          "es": "Plantas altas en **Carbohidratos (glucosa, fructosa)** y bajas en fibra: {g}Consumo bastante ilimitado si estás sano digestiva y metabólicamente, ya que se absorben/digieren fácilmente en el intestino delgado, sin necesitar que las bacterias de la microbiota del colon lo fermenten previamente. Además, si no se mezclan con grasa omega-6 o exceso de proteína, la insulina funciona correctamente y también aceleran el metabolismo, lo que hace “quemar más calorías” para no engordar, aunque no den tanta saciedad como la grasa. {/g}",
+          "en": "Plants high in **Carbohydrates (glucose, fructose)** and low in fiber: {g}Fairly unlimited intake if you are digestively and metabolically healthy, since they are easily absorbed/digested in the small intestine, without needing the bacteria of the colon microbiota to ferment them beforehand. In addition, if they are not mixed with omega-6 fat or excess protein, insulin works properly and they also speed up the metabolism, which makes you “burn more calories” so you do not gain weight, although they do not provide as much satiety as fat. {/g}"
+        },
+        {
+          "kind": "p",
+          "depth": 1,
+          "ca": "{b}Es divideixen segons si tenen més proporció de: {/b}",
+          "es": "{b}Se dividen según si tienen más proporción de: {/b}",
+          "en": "{b}They are divided according to whether they have a higher proportion of: {/b}"
+        },
+        {
+          "kind": "li",
+          "depth": 2,
+          "ca": "**Sucrosa (50%Fructosa + 50%Glucosa),**{g} {/g}{b}sabor dolç: fruita, mel crua, sucre panela.{/b}{g} {/g}{r}Limitar-ne molt el consum mentre es tingui SIBO (Small Intestine Bacterial Overgrowth) o resistència a la insulina. Sobretot evitar prendre massa quantitat “de cop” de sucs de fruita, mel o sucre perquè no tenen la fibra que fa ralentitzar l’absorció de la glucosa/fructosa a l’intestí prim, per tant el trànsit intestinal s’accelera i provoca dos problemes: 1- Absorció massa ràpida de glucosa/fructosa amb la conseqüent pujada excesiva de glucosa/insulina que causa problemes metabòlics. 2- Malabsorció de fructosa que no té temps d’absorbir-se a l'intestí prim i arriba massa ràpidament al colon, on els bacteris la fermenten massa ràpidament, provocant gasos.{/r}",
+          "es": "**Sacarosa (50%Fructosa + 50%Glucosa),**{g} {/g}{b}sabor dulce: fruta, miel cruda, azúcar panela.{/b}{g} {/g}{r}Limitar mucho su consumo mientras se tenga SIBO (Small Intestine Bacterial Overgrowth) o resistencia a la insulina. Sobre todo evitar tomar demasiada cantidad “de golpe” de zumos de fruta, miel o azúcar porque no tienen la fibra que hace ralentizar la absorción de la glucosa/fructosa en el intestino delgado, por lo tanto el tránsito intestinal se acelera y provoca dos problemas: 1- Absorción demasiado rápida de glucosa/fructosa con la consecuente subida excesiva de glucosa/insulina que causa problemas metabólicos. 2- Malabsorción de fructosa que no tiene tiempo de absorberse en el intestino delgado y llega demasiado rápido al colon, donde las bacterias la fermentan demasiado rápido, provocando gases.{/r}",
+          "en": "**Sucrose (50%Fructose + 50%Glucose),**{g} {/g}{b}sweet taste: fruit, raw honey, panela sugar.{/b}{g} {/g}{r}Greatly limit intake while having SIBO (Small Intestine Bacterial Overgrowth) or insulin resistance. Above all, avoid taking too much “all at once” of fruit juices, honey or sugar because they lack the fiber that slows the absorption of glucose/fructose in the small intestine, so intestinal transit speeds up and causes two problems: 1- Too fast absorption of glucose/fructose with the consequent excessive rise in glucose/insulin that causes metabolic problems. 2- Malabsorption of fructose that has no time to be absorbed in the small intestine and reaches the colon too quickly, where the bacteria ferment it too quickly, causing gas.{/r}"
+        },
+        {
+          "kind": "li",
+          "depth": 2,
+          "ca": "**Midó “almidón” (100%Glucosa**){g} {/g}{b}sabor no dolç: cereals (arròs, pa, pasta), tubercles (patata, moniato), algunes fruites (carbassa, plàtan). {/b}{r}Limitar-ne molt el consum temporalment mentre es tingui disfunció mitocondrial (resistència a la insulina, alias prediabetis) provocada per la grassa omega-6, additius químics, medicacions, inflamació.{/r}",
+          "es": "**Almidón (100%Glucosa**){g} {/g}{b}sabor no dulce: cereales (arroz, pan, pasta), tubérculos (patata, boniato), algunas frutas (calabaza, plátano). {/b}{r}Limitar mucho su consumo temporalmente mientras se tenga disfunción mitocondrial (resistencia a la insulina, alias prediabetes) provocada por la grasa omega-6, aditivos químicos, medicaciones, inflamación.{/r}",
+          "en": "**Starch (100%Glucose**){g} {/g}{b}non-sweet taste: cereals (rice, bread, pasta), tubers (potato, sweet potato), some fruits (pumpkin, banana). {/b}{r}Greatly limit intake temporarily while having mitochondrial dysfunction (insulin resistance, a.k.a. prediabetes) caused by omega-6 fat, chemical additives, medications, inflammation.{/r}"
+        },
+        {
+          "kind": "p",
+          "depth": 1,
+          "ca": "{r}Limitar-ne molt el consum si són {/r}**{r}Carbohidrats refinats{/r}**{r} no integrals {/r}{b}({/b}**{b}ultraprocessats{/b}**{b}, sucre blanc, cereals blancs no integrals (bolleria, pasta, pa blanc, arròs blanc){/b}:{r} se'ls hi ha extret la fibra (perquè caduquin més tard), que és on hi ha més vitamines però també més antinutrients. Per això, provoquen dèficits de vitamines tot i digerir-se més ràpidament, a més de fer augmentar massa ràpid la glucosa/insulina. Tot i així, se'n pot consumir, sobretot arròs/pasta/pa blanc si es combina amb carn, que compensa les vitamines, i amb una mica de verdures (fibra), que ralentitza l’absorció de la glucosa.{/r}",
+          "es": "{r}Limitar mucho su consumo si son {/r}**{r}Carbohidratos refinados{/r}**{r} no integrales {/r}{b}({/b}**{b}ultraprocesados{/b}**{b}, azúcar blanco, cereales blancos no integrales (bollería, pasta, pan blanco, arroz blanco){/b}:{r} se les ha extraído la fibra (para que caduquen más tarde), que es donde hay más vitaminas pero también más antinutrientes. Por eso, provocan déficits de vitaminas aunque se digieran más rápido, además de hacer aumentar demasiado rápido la glucosa/insulina. Aun así, se puede consumir, sobre todo arroz/pasta/pan blanco si se combina con carne, que compensa las vitaminas, y con un poco de verduras (fibra), que ralentiza la absorción de la glucosa.{/r}",
+          "en": "{r}Greatly limit intake if they are {/r}**{r}Refined carbohydrates{/r}**{r} not whole-grain {/r}{b}({/b}**{b}ultra-processed{/b}**{b}, white sugar, white non-whole-grain cereals (pastries, pasta, white bread, white rice){/b}:{r} their fiber has been removed (so they expire later), which is where most of the vitamins are but also more antinutrients. For this reason, they cause vitamin deficits even though they are digested more quickly, besides making glucose/insulin rise too fast. Even so, they can be consumed, especially white rice/pasta/bread if combined with meat, which compensates for the vitamins, and with a little vegetables (fiber), which slows the absorption of glucose.{/r}"
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "Plantes altes en **Fibra (es converteix en àcids orgànics al colon, poca glucosa)** i baixes en carbohidrats. {b}Fruites i verdures (petites o de textura dura o amb pell o tipus fulla), llegums, llavors, fruits secs.{/b}",
+          "es": "Plantas altas en **Fibra (se convierte en ácidos orgánicos en el colon, poca glucosa)** y bajas en carbohidratos. {b}Frutas y verduras (pequeñas o de textura dura o con piel o tipo hoja), legumbres, semillas, frutos secos.{/b}",
+          "en": "Plants high in **Fiber (converted into organic acids in the colon, little glucose)** and low in carbohydrates. {b}Fruits and vegetables (small or of hard texture or with skin or leaf type), legumes, seeds, nuts.{/b}"
+        },
+        {
+          "kind": "p",
+          "depth": 1,
+          "ca": "{g}Consum limitat perquè només les bactèries del colon (microbiota) poden digerir/fermentar la fibra i convertirla els àcids orgànics i la glucosa que el nostre cos fa servir d’energia. Però la seva capacitat de fermentació està limitada pel tamany del colon “proporcional al teu cos” i per l’equilibri/eubiosis o desequilibri/disbiosis de la microbiota.{/g}**{g} {/g}****{r}Excés de fibra provoca gasos, problemes digestius i absorció indesitjable d’anti-nutrients de les plantes que no s’han pogut filtrar per les bactèries, lo que causa disbiosis de la microbiota intestinal, inflamació i disfunció mitocondrial.{/r}**",
+          "es": "{g}Consumo limitado porque solo las bacterias del colon (microbiota) pueden digerir/fermentar la fibra y convertirla en los ácidos orgánicos y la glucosa que nuestro cuerpo utiliza de energía. Pero su capacidad de fermentación está limitada por el tamaño del colon “proporcional a tu cuerpo” y por el equilibrio/eubiosis o desequilibrio/disbiosis de la microbiota.{/g}**{g} {/g}****{r}El exceso de fibra provoca gases, problemas digestivos y absorción indeseable de anti-nutrientes de las plantas que no se han podido filtrar por las bacterias, lo que causa disbiosis de la microbiota intestinal, inflamación y disfunción mitocondrial.{/r}**",
+          "en": "{g}Limited intake because only the bacteria of the colon (microbiota) can digest/ferment fiber and convert it into the organic acids and glucose that our body uses as energy. But their fermentation capacity is limited by the size of the colon “proportional to your body” and by the balance/eubiosis or imbalance/dysbiosis of the microbiota.{/g}**{g} {/g}****{r}Excess fiber causes gas, digestive problems and undesirable absorption of plant anti-nutrients that could not be filtered by the bacteria, which causes dysbiosis of the gut microbiota, inflammation and mitochondrial dysfunction.{/r}**"
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "Plantes-Làctics **Fermentats (es converteix en àcids orgànics en un pot de fermentació, menys glucosa, a vegades alcohol). **{g} {/g}{b}Llet fermentada (kefir, iogurt, formatge). Vinagre de sidra de poma, vi de raïm, kefir de coco, xucrut de col o qualsevol altra fruita/verdura fermentada aeròbicament o anaeròbicament. Cereals fermentats i fornejats (pa de massa mare). {/b}{g}Consum bastant il·limitat perquè part de la feina de digerir/fermentar la fibra (o lactosa) i convertir-la en àcids orgànics que farien les bactèries dins del nostre colon, ja l’hem fet dins d’un pot de vidre amb bactèries externes, les quals han convertit la major part de carbohidrats i part de la fibra en àcids orgànics. Els àcids orgànics donen energia sense causar problemes metabòlics de glucosa/insulina provocats per excés de carbohidrats. La fibra fermentada conté menys antinutrients i els làctics fermentats tenen menys lactosa, per tant són més fàcil de digerir, causant menys gasos. {/g}{r}Si el procés de fermentació està massa avançat, tot i que els beneficis de la fermentació són màxims, queden anul·lats per un excessiu nivell d’acidesa (com al vinagre) que impedeix consumir-ne massa quantitat i pot ser perjudicial per la salut en excés. Tot i així, es pot {/r}**{r}reduir{/r}**{r} una mica l’acidesa (alcalinitzar) barrejant-ho amb Bicarbonat Sòdic o bé {/r}**{r}diluir-la{/r}**{r} barrejant-ho amb altres aliments no fermentats com gelatina, mel, etc.{/r}",
+          "es": "Plantas-Lácteos **Fermentados (se convierte en ácidos orgánicos en un bote de fermentación, menos glucosa, a veces alcohol). **{g} {/g}{b}Leche fermentada (kéfir, yogur, queso). Vinagre de sidra de manzana, vino de uva, kéfir de coco, chucrut de col o cualquier otra fruta/verdura fermentada aeróbica o anaeróbicamente. Cereales fermentados y horneados (pan de masa madre). {/b}{g}Consumo bastante ilimitado porque parte del trabajo de digerir/fermentar la fibra (o lactosa) y convertirla en ácidos orgánicos que harían las bacterias dentro de nuestro colon, ya lo hemos hecho dentro de un bote de vidrio con bacterias externas, las cuales han convertido la mayor parte de los carbohidratos y parte de la fibra en ácidos orgánicos. Los ácidos orgánicos dan energía sin causar problemas metabólicos de glucosa/insulina provocados por exceso de carbohidratos. La fibra fermentada contiene menos antinutrientes y los lácteos fermentados tienen menos lactosa, por lo tanto son más fáciles de digerir, causando menos gases. {/g}{r}Si el proceso de fermentación está demasiado avanzado, aunque los beneficios de la fermentación son máximos, quedan anulados por un excesivo nivel de acidez (como en el vinagre) que impide consumir demasiada cantidad y puede ser perjudicial para la salud en exceso. Aun así, se puede {/r}**{r}reducir{/r}**{r} un poco la acidez (alcalinizar) mezclándolo con Bicarbonato Sódico o bien {/r}**{r}diluirla{/r}**{r} mezclándolo con otros alimentos no fermentados como gelatina, miel, etc.{/r}",
+          "en": "Plants-Dairy **Fermented (converted into organic acids in a fermentation jar, less glucose, sometimes alcohol). **{g} {/g}{b}Fermented milk (kefir, yogurt, cheese). Apple cider vinegar, grape wine, coconut kefir, sauerkraut or any other fruit/vegetable fermented aerobically or anaerobically. Fermented and baked cereals (sourdough bread). {/b}{g}Fairly unlimited intake because part of the work of digesting/fermenting the fiber (or lactose) and converting it into organic acids, which the bacteria inside our colon would do, we have already done inside a glass jar with external bacteria, which have converted most of the carbohydrates and part of the fiber into organic acids. Organic acids give energy without causing the metabolic glucose/insulin problems caused by excess carbohydrates. Fermented fiber contains fewer antinutrients and fermented dairy has less lactose, so they are easier to digest, causing less gas. {/g}{r}If the fermentation process is too advanced, although the benefits of fermentation are at their maximum, they are cancelled out by an excessive level of acidity (as in vinegar) that prevents consuming too much and can be harmful to health in excess. Even so, the acidity can be {/r}**{r}reduced{/r}**{r} a little (alkalinized) by mixing it with Baking Soda or {/r}**{r}diluted{/r}**{r} by mixing it with other non-fermented foods such as gelatin, honey, etc.{/r}"
+        },
+        {
+          "kind": "h2",
+          "depth": 0,
+          "ca": "Com separar i agrupar la ingesta de macro-nutrients per evitar sobrepès i “disfunció mitocondrial” alias “resistència a la insulina”",
+          "es": "Cómo separar y agrupar la ingesta de macro-nutrientes para evitar el sobrepeso y la “disfunción mitocondrial” alias “resistencia a la insulina”",
+          "en": "How to separate and group macro-nutrient intake to avoid excess weight and “mitochondrial dysfunction” a.k.a. “insulin resistance”"
+        },
+        {
+          "kind": "p",
+          "depth": 0,
+          "ca": "Evitar lo que es coneix com a “metabolic swamp” (terreny pantanós metabòlic): Menjar en un mateix àpat massa **carbohidrats (sobretot fructosa)** juntament amb excés de **grasses insaturades **de qualsevol tipus **(sobretot omega-6)** i excés de **proteïna **provoca que les cèl·lules del cos no puguin utilitzar la glucosa tan eficientment (**resistència a la insulina**) durant unes hores, per tant s’eleva l’insulina i això provoca que la **glucosa** es converteixi en grassa corporal enlloc de en energia, causant sobrepès, fatiga i tot tipus d’enfermetats metabòliques.",
+          "es": "Evitar lo que se conoce como “metabolic swamp” (terreno pantanoso metabólico): Comer en una misma comida demasiados **carbohidratos (sobre todo fructosa)** junto con exceso de **grasas insaturadas **de cualquier tipo **(sobre todo omega-6)** y exceso de **proteína **provoca que las células del cuerpo no puedan utilizar la glucosa tan eficientemente (**resistencia a la insulina**) durante unas horas, por lo tanto se eleva la insulina y esto provoca que la **glucosa** se convierta en grasa corporal en lugar de en energía, causando sobrepeso, fatiga y todo tipo de enfermedades metabólicas.",
+          "en": "Avoid what is known as the “metabolic swamp”: Eating in the same meal too many **carbohydrates (especially fructose)** together with excess **unsaturated fats **of any type **(especially omega-6)** and excess **protein **causes the body's cells to be unable to use glucose as efficiently (**insulin resistance**) for a few hours, so insulin rises and this causes **glucose** to be converted into body fat instead of energy, causing excess weight, fatigue and all kinds of metabolic diseases."
+        },
+        {
+          "kind": "p",
+          "depth": 0,
+          "ca": "Tot i així, les **grasses molt saturades** (làctics, oli de coco) i la **proteïna làctica fermentada**, no causen el problema de la “resistència a la insulina transitòria” com sí ho fan les grasses molt insaturades o en menor mesura la proteïna animal.",
+          "es": "Aun así, las **grasas muy saturadas** (lácteos, aceite de coco) y la **proteína láctea fermentada**, no causan el problema de la “resistencia a la insulina transitoria” como sí lo hacen las grasas muy insaturadas o en menor medida la proteína animal.",
+          "en": "Even so, **highly saturated fats** (dairy, coconut oil) and **fermented dairy protein** do not cause the problem of “transient insulin resistance” as highly unsaturated fats or, to a lesser extent, animal protein do."
+        },
+        {
+          "kind": "p",
+          "depth": 0,
+          "ca": "La **grassa poli-insaturada de tipus omega-6** és la principal causant d’aquesta “resistència a la insulina” que deriva en “**disfunció cel·lular mitocondrial**” crònica. La trobem en els següents aliments:",
+          "es": "La **grasa poli-insaturada de tipo omega-6** es la principal causante de esta “resistencia a la insulina” que deriva en “**disfunción celular mitocondrial**” crónica. La encontramos en los siguientes alimentos:",
+          "en": "**Omega-6 type poly-unsaturated fat** is the main cause of this “insulin resistance” that leads to chronic “**mitochondrial cellular dysfunction**”. We find it in the following foods:"
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "Molt **alta** en **olis de llavors**, fregits, ultraprocessats (vigilar restaurants) → Consum zero",
+          "es": "Muy **alta** en **aceites de semillas**, fritos, ultraprocesados (vigilar restaurantes) → Consumo cero",
+          "en": "Very **high** in **seed oils**, fried foods, ultra-processed foods (watch out in restaurants) → Zero intake"
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "Considerable en alguns fruits secs, llavors, grassa de porc/pollastre no ecològics. → Consum moderat o mínim.",
+          "es": "Considerable en algunos frutos secos, semillas, grasa de cerdo/pollo no ecológicos. → Consumo moderado o mínimo.",
+          "en": "Considerable in some nuts, seeds, fat from non-organic pork/chicken. → Moderate or minimal intake."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "Molt **baixa** en la **grassa d’animals rumiants** (vedella..), la qual té unes proporcions de **grasses saturades i insaturades** del 50%-50%, per això és preferible no barrejar-la amb carbohidrats de fructosa però sí amb carbohidrats de midó. → Consum elevat.",
+          "es": "Muy **baja** en la **grasa de animales rumiantes** (ternera..), la cual tiene unas proporciones de **grasas saturadas e insaturadas** del 50%-50%, por eso es preferible no mezclarla con carbohidratos de fructosa pero sí con carbohidratos de almidón. → Consumo elevado.",
+          "en": "Very **low** in the **fat of ruminant animals** (beef..), which has proportions of **saturated and unsaturated fats** of 50%-50%, so it is preferable not to mix it with fructose carbohydrates but it is fine with starch carbohydrates. → High intake."
+        },
+        {
+          "kind": "p",
+          "depth": 0,
+          "ca": "Per contra, és millor menjar carbohidrats junt amb aliments com **gelatina/col·làgen** i **àcids orgànics (vinagre, fermentats, fibra)** que ajuden a les cèl·lules a utilitzar la glucosa, millorant la “sensibilitat a la insulina” beneficiosa.",
+          "es": "Por el contrario, es mejor comer carbohidratos junto con alimentos como **gelatina/colágeno** y **ácidos orgánicos (vinagre, fermentados, fibra)** que ayudan a las células a utilizar la glucosa, mejorando la “sensibilidad a la insulina” beneficiosa.",
+          "en": "On the contrary, it is better to eat carbohydrates together with foods such as **gelatin/collagen** and **organic acids (vinegar, fermented foods, fiber)** that help the cells use glucose, improving the beneficial “insulin sensitivity”."
+        },
+        {
+          "kind": "p",
+          "depth": 0,
+          "ca": "Per tant, per poder menjar carbohidrats sense tenir problemes de salut degut a la desregulació de la glucosa/insulina, és millor **{r}NO barrejar{/r}**{r} {/r}o **{g}SÍ barrejar{/g}**{g} {/g}en un mateix àpat:",
+          "es": "Por lo tanto, para poder comer carbohidratos sin tener problemas de salud debido a la desregulación de la glucosa/insulina, es mejor **{r}NO mezclar{/r}**{r} {/r}o **{g}SÍ mezclar{/g}**{g} {/g}en una misma comida:",
+          "en": "Therefore, to be able to eat carbohydrates without health problems due to glucose/insulin dysregulation, it is better to **{r}NOT mix{/r}**{r} {/r}or **{g}YES mix{/g}**{g} {/g}in the same meal:"
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "**Carbohidrats de Fructosa (fruita, mel, sucre) → millor per esmorzar**",
+          "es": "**Carbohidratos de Fructosa (fruta, miel, azúcar) → mejor para el desayuno**",
+          "en": "**Fructose carbohydrates (fruit, honey, sugar) → best for breakfast**"
+        },
+        {
+          "kind": "no",
+          "depth": 1,
+          "ca": "{r}Grasses insaturades de qualsevol tipus (animal, oliva, avocat, llavors), sobretot de tipus omega-6 (olis de llavors, fregits, ultraprocessats).{/r}",
+          "es": "{r}Grasas insaturadas de cualquier tipo (animal, oliva, aguacate, semillas), sobre todo de tipo omega-6 (aceites de semillas, fritos, ultraprocesados).{/r}",
+          "en": "{r}Unsaturated fats of any type (animal, olive, avocado, seeds), especially omega-6 type (seed oils, fried foods, ultra-processed foods).{/r}"
+        },
+        {
+          "kind": "no",
+          "depth": 1,
+          "ca": "{r}Proteïna animal (almenys en excés).{/r}",
+          "es": "{r}Proteína animal (al menos en exceso).{/r}",
+          "en": "{r}Animal protein (at least in excess).{/r}"
+        },
+        {
+          "kind": "yes",
+          "depth": 1,
+          "ca": "{g}Grassa molt saturada (oli de coco, mantega/làctics, cacau).{/g}",
+          "es": "{g}Grasa muy saturada (aceite de coco, mantequilla/lácteos, cacao).{/g}",
+          "en": "{g}Highly saturated fat (coconut oil, butter/dairy, cocoa).{/g}"
+        },
+        {
+          "kind": "yes",
+          "depth": 1,
+          "ca": "{g}Proteïna de làctics fermentats (kefir, iogurt, formatge).{/g}",
+          "es": "{g}Proteína de lácteos fermentados (kéfir, yogur, queso).{/g}",
+          "en": "{g}Protein from fermented dairy (kefir, yogurt, cheese).{/g}"
+        },
+        {
+          "kind": "yes",
+          "depth": 1,
+          "ca": "{g}Proteïna de Gelatina=Col·làgen (carns gelatinoses).{/g}",
+          "es": "{g}Proteína de Gelatina=Colágeno (carnes gelatinosas).{/g}",
+          "en": "{g}Gelatin Protein=Collagen (gelatinous meats).{/g}"
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "**Carbohidrats de Midó (cereals, tubercles, verdures) → millor per dinar**",
+          "es": "**Carbohidratos de Almidón (cereales, tubérculos, verduras) → mejor para la comida**",
+          "en": "**Starch carbohydrates (cereals, tubers, vegetables) → best for lunch**"
+        },
+        {
+          "kind": "no",
+          "depth": 1,
+          "ca": "{r}Grassa insaturada de tipus omega-6 (olis de llavors, fregits, ultraprocessats).{/r}",
+          "es": "{r}Grasa insaturada de tipo omega-6 (aceites de semillas, fritos, ultraprocesados).{/r}",
+          "en": "{r}Omega-6 type unsaturated fat (seed oils, fried foods, ultra-processed foods).{/r}"
+        },
+        {
+          "kind": "yes",
+          "depth": 1,
+          "ca": "{g}Grassa saturada/insaturada que no sigui omega-6 (animal, làctics, peix blau, coco, cacau, oliva, avocat).{/g}",
+          "es": "{g}Grasa saturada/insaturada que no sea omega-6 (animal, lácteos, pescado azul, coco, cacao, oliva, aguacate).{/g}",
+          "en": "{g}Saturated/unsaturated fat that is not omega-6 (animal, dairy, oily fish, coconut, cocoa, olive, avocado).{/g}"
+        },
+        {
+          "kind": "yes",
+          "depth": 1,
+          "ca": "{g}Proteïna animal (no molta si els carbohidrats també són abundants, millor deixar-la per sopar).{/g}",
+          "es": "{g}Proteína animal (no mucha si los carbohidratos también son abundantes, mejor dejarla para la cena).{/g}",
+          "en": "{g}Animal protein (not much if carbohydrates are also abundant, better to leave it for dinner).{/g}"
+        },
+        {
+          "kind": "yes",
+          "depth": 1,
+          "ca": "{g}Proteïna de Gelatina=Col·làgen (carns gelatinoses).{/g}",
+          "es": "{g}Proteína de Gelatina=Colágeno (carnes gelatinosas).{/g}",
+          "en": "{g}Gelatin Protein=Collagen (gelatinous meats).{/g}"
+        },
+        {
+          "kind": "p",
+          "depth": 0,
+          "ca": "En conclusió, lo millor és distribuir els àpats de la següent manera:",
+          "es": "En conclusión, lo mejor es distribuir las comidas de la siguiente manera:",
+          "en": "In conclusion, the best way is to distribute meals as follows:"
+        },
+        {
+          "kind": "dash",
+          "depth": 0,
+          "ca": "**- Esmorzar**: més carbohidrats de fructosa, més gelatina/col·làgen, menys proteïna i grassa.",
+          "es": "**- Desayuno**: más carbohidratos de fructosa, más gelatina/colágeno, menos proteína y grasa.",
+          "en": "**- Breakfast**: more fructose carbohydrates, more gelatin/collagen, less protein and fat."
+        },
+        {
+          "kind": "dash",
+          "depth": 0,
+          "ca": "**- Dinar**: més carbohidrats de midó, més gelatina/col·làgen, menys o normal proteïna i grassa.",
+          "es": "**- Comida**: más carbohidratos de almidón, más gelatina/colágeno, menos o normal proteína y grasa.",
+          "en": "**- Lunch**: more starch carbohydrates, more gelatin/collagen, less or normal protein and fat."
+        },
+        {
+          "kind": "dash",
+          "depth": 0,
+          "ca": "**- Sopar**: res de carbohidrats, igual gelatina/col·làgen, més proteïna i grassa.",
+          "es": "**- Cena**: nada de carbohidratos, igual gelatina/colágeno, más proteína y grasa.",
+          "en": "**- Dinner**: no carbohydrates, same gelatin/collagen, more protein and fat."
+        },
+        {
+          "kind": "p",
+          "depth": 0,
+          "ca": "_Alguns dels _**_++millors++_**_++ ++_**_++experts++_**_ que han investigat, descobert i explicat perquè la grassa insaturada omega-6 causa disfunció metabòlica, són els següents: _**_Tucker Goodrich, Brad Marshall, Anabology, Chris Masterjohn, Nick Jikomes, Jaromír Janda._**",
+          "es": "_Algunos de los _**_++mejores++_**_++ ++_**_++expertos++_**_ que han investigado, descubierto y explicado por qué la grasa insaturada omega-6 causa disfunción metabólica, son los siguientes: _**_Tucker Goodrich, Brad Marshall, Anabology, Chris Masterjohn, Nick Jikomes, Jaromír Janda._**",
+          "en": "_Some of the _**_++best++_**_++ ++_**_++experts++_**_ who have researched, discovered and explained why omega-6 unsaturated fat causes metabolic dysfunction are the following: _**_Tucker Goodrich, Brad Marshall, Anabology, Chris Masterjohn, Nick Jikomes, Jaromír Janda._**"
+        },
+        {
+          "kind": "p",
+          "depth": 0,
+          "ca": "_Altres experts en salut metabòlica: Peter Dobromylskyj, Patrick Coles, Ray Peat, Ben Bikman, Cate Shanahan, Casey Means._",
+          "es": "_Otros expertos en salud metabólica: Peter Dobromylskyj, Patrick Coles, Ray Peat, Ben Bikman, Cate Shanahan, Casey Means._",
+          "en": "_Other experts in metabolic health: Peter Dobromylskyj, Patrick Coles, Ray Peat, Ben Bikman, Cate Shanahan, Casey Means._"
+        },
+        {
+          "kind": "p",
+          "depth": 0,
+          "ca": "_La millor experta que ha investigat, descobert i explicat el metabolisme ketogènic amb dieta keto-carnívora és _**_Amber O'hearn_**_._",
+          "es": "_La mejor experta que ha investigado, descubierto y explicado el metabolismo cetogénico con dieta keto-carnívora es _**_Amber O'hearn_**_._",
+          "en": "_The best expert who has researched, discovered and explained ketogenic metabolism with a keto-carnivore diet is _**_Amber O'hearn_**_._"
+        }
+      ]
+    },
+    {
+      "icon": "🔬",
+      "title_ca": "Equilibrar i agrupar micro-nutrients (vitamines, minerals, anti-oxidants)",
+      "title_es": "Equilibrar y agrupar micro-nutrientes (vitaminas, minerales, anti-oxidantes)",
+      "title_en": "Balancing and grouping micro-nutrients (vitamins, minerals, anti-oxidants)",
+      "blocks": [
+        {
+          "kind": "h2",
+          "depth": 0,
+          "ca": "Micro-nutrients essencials a tenir en compte",
+          "es": "Micro-nutrientes esenciales a tener en cuenta",
+          "en": "Essential micro-nutrients to keep in mind"
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "**Vitamines, totes les existents són A, B(varis tipus), C, D, E, K**",
+          "es": "**Vitaminas, todas las existentes son A, B (varios tipos), C, D, E, K**",
+          "en": "**Vitamins, all existing ones are A, B (several types), C, D, E, K**"
+        },
+        {
+          "kind": "li",
+          "depth": 2,
+          "ca": "**D**: llum solar i grassa animal (vedella de pastura, peix blau salvatge, làctics).",
+          "es": "**D**: luz solar y grasa animal (ternera de pasto, pescado azul salvaje, lácteos).",
+          "en": "**D**: sunlight and animal fat (grass-fed beef, wild oily fish, dairy)."
+        },
+        {
+          "kind": "li",
+          "depth": 2,
+          "ca": "**B: totes les existents són B1, B2, B3, B4, B5, B6, B7, B8, B9, B12**",
+          "es": "**B: todas las existentes son B1, B2, B3, B4, B5, B6, B7, B8, B9, B12**",
+          "en": "**B: all existing ones are B1, B2, B3, B4, B5, B6, B7, B8, B9, B12**"
+        },
+        {
+          "kind": "li",
+          "depth": 3,
+          "ca": "**B1**: La més important per tenir energia si menges molts carbohidrats:",
+          "es": "**B1**: La más importante para tener energía si comes muchos carbohidratos:",
+          "en": "**B1**: The most important for having energy if you eat a lot of carbohydrates:"
+        },
+        {
+          "kind": "li",
+          "depth": 4,
+          "ca": "Altíssima a la carn “magra” de porc (però evitar grassa porc no ecològic, alta en omega-6).",
+          "es": "Altísima en la carne magra de cerdo (pero evitar la grasa de cerdo no ecológico, alta en omega-6).",
+          "en": "Extremely high in lean pork meat (but avoid non-organic pork fat, high in omega-6)."
+        },
+        {
+          "kind": "li",
+          "depth": 4,
+          "ca": "Suficient als òrgans (fetge) crus i a la resta d’animals (vedella, potro, pollastre, peix) si la carn està poc cuinada.",
+          "es": "Suficiente en los órganos (hígado) crudos y en el resto de animales (ternera, potro, pollo, pescado) si la carne está poco cocinada.",
+          "en": "Sufficient in raw organs (liver) and in other animals (beef, foal, chicken, fish) if the meat is lightly cooked."
+        },
+        {
+          "kind": "li",
+          "depth": 4,
+          "ca": "Alta al “pol·len d’abella”",
+          "es": "Alta en el “polen de abeja\"",
+          "en": "High in “Bee pollen”"
+        },
+        {
+          "kind": "li",
+          "depth": 4,
+          "ca": "Suficient als llegums, cereals/arròs integrals, però nula si són són blancs/refinat.",
+          "es": "Suficiente en las legumbres, cereales/arroz integrales, pero nula si son blancos/refinados.",
+          "en": "Sufficient in legumes, whole grains/brown rice, but none if they are white/refined."
+        },
+        {
+          "kind": "li",
+          "depth": 3,
+          "ca": "**Altres vitamines B**: Estan en major quantitat als aliments animals que als vegetals:",
+          "es": "**Otras vitaminas B**: Están en mayor cantidad en los alimentos animales que en los vegetales:",
+          "en": "**Other B vitamins**: They are found in greater amounts in animal foods than in plant foods:"
+        },
+        {
+          "kind": "li",
+          "depth": 4,
+          "ca": "Carn, òrgans, peix, ous, làctics.",
+          "es": "Carne, órganos, pescado, huevos, lácteos.",
+          "en": "Meat, organs, fish, eggs, dairy."
+        },
+        {
+          "kind": "li",
+          "depth": 2,
+          "ca": "**A**: Fetge cru (vigilar, en excés, sobretot si està cuinat, fa que la vitamina A pugui ser perjudicial), gema d’ou, grassa làctica (mantega), verdures de color taronja",
+          "es": "**A**: Hígado crudo (vigilar, en exceso, sobre todo si está cocinado, hace que la vitamina A pueda ser perjudicial), yema de huevo, grasa láctea (mantequilla), verduras de color naranja",
+          "en": "**A**: Raw liver (be careful, in excess, especially if cooked, vitamin A can become harmful), egg yolk, dairy fat (butter), orange-colored vegetables"
+        },
+        {
+          "kind": "li",
+          "depth": 2,
+          "ca": "**E, K**: Grassa animal i vegetal",
+          "es": "**E, K**: Grasa animal y vegetal",
+          "en": "**E, K**: Animal and vegetable fat"
+        },
+        {
+          "kind": "li",
+          "depth": 2,
+          "ca": "**C**: Alta en fruita i verdura (molt necessària si es menja carbohidrats). Baixa en òrgans crus o carn poc cuinada (però més que suficient si es menja només grassa enlloc de carbohidrats en una dieta keto-carnívora).",
+          "es": "**C**: Alta en fruta y verdura (muy necesaria si se comen carbohidratos). Baja en órganos crudos o carne poco cocinada (pero más que suficiente si se come solo grasa en lugar de carbohidratos en una dieta keto-carnívora).",
+          "en": "**C**: High in fruit and vegetables (very necessary if you eat carbohydrates). Low in raw organs or lightly cooked meat (but more than enough if you eat only fat instead of carbohydrates on a keto-carnivore diet)."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "**Minerals**: Presents en qualsevol aliment animal o vegetal, millor ecològic o de pastura.",
+          "es": "**Minerales**: Presentes en cualquier alimento animal o vegetal, mejor ecológico o de pasto.",
+          "en": "**Minerals**: Present in any animal or plant food, preferably organic or grass-fed."
+        },
+        {
+          "kind": "li",
+          "depth": 2,
+          "ca": "**Sodi (sal), Magnesi, Potassi, Calci, Bicarbonat, etc.** (aliments ecològics i aigües “amb gas” d’alta mineralització)",
+          "es": "**Sodio (sal), Magnesio, Potasio, Calcio, Bicarbonato, etc.** (alimentos ecológicos y aguas “con gas” de alta mineralización)",
+          "en": "**Sodium (salt), Magnesium, Potassium, Calcium, Bicarbonate, etc.** (organic foods and highly mineralized “sparkling” waters)"
+        },
+        {
+          "kind": "li",
+          "depth": 2,
+          "ca": "**Iode** (molt alt en peix/marisc, gema d’ou, làctics. alt en òrgans, carn de pastura)",
+          "es": "**Yodo** (muy alto en pescado/marisco, yema de huevo, lácteos. Alto en órganos, carne de pasto)",
+          "en": "**Iodine** (very high in fish/seafood, egg yolk, dairy. High in organs, grass-fed meat)"
+        },
+        {
+          "kind": "li",
+          "depth": 2,
+          "ca": "**Seleni** (molt alt en ronyó, alt en carn/peix)",
+          "es": "**Selenio** (muy alto en riñón, alto en carne/pescado)",
+          "en": "**Selenium** (very high in kidney, high in meat/fish)"
+        },
+        {
+          "kind": "li",
+          "depth": 2,
+          "ca": "**Ferro** (molt alt en òrgans, alt en carn/peix)",
+          "es": "**Hierro** (muy alto en órganos, alto en carne/pescado)",
+          "en": "**Iron** (very high in organs, high in meat/fish)"
+        },
+        {
+          "kind": "li",
+          "depth": 2,
+          "ca": "**Zinc** (alt en carn/peix)",
+          "es": "**Zinc** (alto en carne/pescado)",
+          "en": "**Zinc** (high in meat/fish)"
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "**Altres tipus de micro-nutrients** (més abundants en aliments animals):",
+          "es": "**Otros tipos de micro-nutrientes** (más abundantes en alimentos animales):",
+          "en": "**Other types of micro-nutrients** (more abundant in animal foods):"
+        },
+        {
+          "kind": "li",
+          "depth": 2,
+          "ca": "**Colina** (molt alt en fetge, gema d’ou, alt en carn/peix)",
+          "es": "**Colina** (muy alta en hígado, yema de huevo, alta en carne/pescado)",
+          "en": "**Choline** (very high in liver, egg yolk, high in meat/fish)"
+        },
+        {
+          "kind": "li",
+          "depth": 2,
+          "ca": "**CoEnzima-Q10** (molt alt en cor, alt carn/peix)",
+          "es": "**CoEnzima-Q10** (muy alta en corazón, alta en carne/pescado)",
+          "en": "**CoEnzyme-Q10** (very high in heart, high in meat/fish)"
+        },
+        {
+          "kind": "li",
+          "depth": 2,
+          "ca": "**Creatina **(alt en carn/peix)",
+          "es": "**Creatina **(alta en carne/pescado)",
+          "en": "**Creatine **(high in meat/fish)"
+        },
+        {
+          "kind": "li",
+          "depth": 2,
+          "ca": "**Taurina **(alt en carn/peix)",
+          "es": "**Taurina **(alta en carne/pescado)",
+          "en": "**Taurine **(high in meat/fish)"
+        },
+        {
+          "kind": "h2",
+          "depth": 0,
+          "ca": "Macro/micro-nutrients anti-oxidants (anti-inflamatoris)",
+          "es": "Macro/micro-nutrientes anti-oxidantes (anti-inflamatorios)",
+          "en": "Anti-oxidant macro/micro-nutrients (anti-inflammatory)"
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "**(****{g}Glicina{/g}**** = col·làgen de carn gelatinosa, caldo d’ossos o gelatina en pols) **",
+          "es": "**(****{g}Glicina{/g}**** = colágeno de carne gelatinosa, caldo de huesos o gelatina en polvo) **",
+          "en": "**(****{g}Glycine{/g}**** = collagen from gelatinous meat, bone broth or powdered gelatin) **"
+        },
+        {
+          "kind": "p",
+          "depth": 1,
+          "ca": "**+ (****{g}Cisteína i Glutamina{/g}**** = carn, làctics, ous, peix, òrgans): **",
+          "es": "**+ (****{g}Cisteína y Glutamina{/g}**** = carne, lácteos, huevos, pescado, órganos): **",
+          "en": "**+ (****{g}Cysteine and Glutamine{/g}**** = meat, dairy, eggs, fish, organs): **"
+        },
+        {
+          "kind": "p",
+          "depth": 1,
+          "ca": "Aquests 3 macro-nutrients (proteïnes) són els que utilitza el nostre cos per generar la principal hormona **anti-oxidant / anti-inflamatòria,** anomenada “**GLUTATIÓN**”.",
+          "es": "Estos 3 macro-nutrientes (proteínas) son los que utiliza nuestro cuerpo para generar la principal hormona **anti-oxidante / anti-inflamatoria,** llamada **GLUTATIÓN**.",
+          "en": "These 3 macro-nutrients (proteins) are the ones our body uses to generate the main **anti-oxidant / anti-inflammatory** hormone, called **GLUTATHIONE**."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "**(****{g}Polifenols{/g}**** = plantes/herbes): **",
+          "es": "**(****{g}Polifenoles{/g}**** = plantas/hierbas): **",
+          "en": "**(****{g}Polyphenols{/g}**** = plants/herbs): **"
+        },
+        {
+          "kind": "p",
+          "depth": 1,
+          "ca": "Són micro-nutrients **anti-oxidants / anti-inflamatoris** que estan a les plantes (sobretot a les herbes) i també ajuden al nostre cos a generar “**GLUTATIÓN**”. Tot i així, les plantes (sinó estan fermentades o cuinades) també contenen antinutrients que poden ser **oxidants / inflamatoris**.",
+          "es": "Son micro-nutrientes **anti-oxidantes / anti-inflamatorios** que están en las plantas (sobre todo en las hierbas) y también ayudan a nuestro cuerpo a generar **GLUTATIÓN**. Aun así, las plantas (si no están fermentadas o cocinadas) también contienen antinutrientes que pueden ser **oxidantes / inflamatorios**.",
+          "en": "They are **anti-oxidant / anti-inflammatory** micro-nutrients found in plants (especially herbs) and they also help our body generate **GLUTATHIONE**. Even so, plants (if not fermented or cooked) also contain antinutrients that can be **oxidant / inflammatory**."
+        },
+        {
+          "kind": "h2",
+          "depth": 0,
+          "ca": "Distribució dels micro-nutrients essencials dins de cada macro-nutrient",
+          "es": "Distribución de los micro-nutrientes esenciales dentro de cada macro-nutriente",
+          "en": "Distribution of essential micro-nutrients within each macro-nutrient"
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "**Llum solar: vitamina D i ritme circadià**",
+          "es": "**Luz solar: vitamina D y ritmo circadiano**",
+          "en": "**Sunlight: vitamin D and circadian rhythm**"
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "**Proteïna** **essencial **(carn, peix, ous, làctics): Alta en tots els nutrients essencials (menys els de la grassa) equilibrats i amb màxima biodisponibilitat. Els òrgans (fetge, ronyó, cor) tenen altíssima concentració de nutrients (potser massa en excés). Més que suficient vitamina C si es menja carn poc feta i òrgans crus (amb dieta keto, les cèl·lules necessiten molta menys vitamina C perquè utilitzen grassa enlloc de glucosa). La proteïna vegetal (llegums, cereals integrals, etc.) és inferior nutricionalment i poc biodisponible.",
+          "es": "**Proteína** **esencial **(carne, pescado, huevos, lácteos): Alta en todos los nutrientes esenciales (menos los de la grasa) equilibrados y con máxima biodisponibilidad. Los órganos (hígado, riñón, corazón) tienen altísima concentración de nutrientes (quizás demasiado en exceso). Más que suficiente vitamina C si se come carne poco hecha y órganos crudos (con dieta keto, las células necesitan mucha menos vitamina C porque utilizan grasa en lugar de glucosa). La proteína vegetal (legumbres, cereales integrales, etc.) es inferior nutricionalmente y poco biodisponible.",
+          "en": "**Essential** **protein **(meat, fish, eggs, dairy): High in all essential nutrients (except those in fat), balanced and with maximum bioavailability. Organs (liver, kidney, heart) have an extremely high concentration of nutrients (perhaps too much). More than enough vitamin C if lightly cooked meat and raw organs are eaten (with a keto diet, cells need much less vitamin C because they use fat instead of glucose). Plant protein (legumes, whole grains, etc.) is nutritionally inferior and poorly bioavailable."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "**Grassa animal**: Alta en totes les vitamines “lipo-solubles” D, A, E, K",
+          "es": "**Grasa animal**: Alta en todas las vitaminas “lipo-solubles” D, A, E, K",
+          "en": "**Animal fat**: High in all “lipo-soluble” vitamins D, A, E, K"
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "**Grassa vegetal**: Alta en vitamina E “anti-oxidant”, sense vitamina D.",
+          "es": "**Grasa vegetal**: Alta en vitamina E “anti-oxidante”, sin vitamina D.",
+          "en": "**Vegetable fat**: High in “anti-oxidant” vitamin E, without vitamin D."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "**Plantes (carbohidrats i fibra)**: Altes en la majoria de nutrients essencials, però no tots, falta vitamina B12, creatina, zinc, etc. La proporció de nutrients depèn de cada planta, i la biodisponibilitat està limitada per la capacitat de la teva microbiota intestinal. La part de fibra, en relació a la part de carbohidrats, té més nutrients però més difícils de digerir (menys biodisponibles) i amb més antinutrients, per tant, lo millor és un equilibri amb plantes que tinguin poca fibra amb pocs antinutrients però amb bastants nutrients, com la fruita sencera. Les plantes són altes en vitamina C “anti-oxidant”, ja que aquest excés de vitamina C (en relació a la carn) només és necessari pel metabolisme de la glucosa/carbohidrats i per desactivar (anti-oxidar) els antinutrients (oxidants) de les pròpies plantes.",
+          "es": "**Plantas (carbohidratos y fibra)**: Altas en la mayoría de los nutrientes esenciales, pero no todos, falta vitamina B12, creatina, zinc, etc. La proporción de nutrientes depende de cada planta, y la biodisponibilidad está limitada por la capacidad de tu microbiota intestinal. La parte de fibra, en relación con la parte de carbohidratos, tiene más nutrientes pero más difíciles de digerir (menos biodisponibles) y con más antinutrientes, por lo tanto, lo mejor es un equilibrio con plantas que tengan poca fibra con pocos antinutrientes pero con bastantes nutrientes, como la fruta entera. Las plantas son altas en vitamina C “anti-oxidante”, ya que este exceso de vitamina C (en relación con la carne) solo es necesario para el metabolismo de la glucosa/carbohidratos y para desactivar (anti-oxidar) los antinutrientes (oxidantes) de las propias plantas.",
+          "en": "**Plants (carbohydrates and fiber)**: High in most essential nutrients, but not all; vitamin B12, creatine, zinc, etc. are missing. The proportion of nutrients depends on each plant, and bioavailability is limited by the capacity of your gut microbiota. The fiber part, relative to the carbohydrate part, has more nutrients but harder to digest (less bioavailable) and with more antinutrients, therefore the best is a balance with plants that have little fiber with few antinutrients but with plenty of nutrients, like whole fruit. Plants are high in “anti-oxidant” vitamin C, since this excess of vitamin C (relative to meat) is only necessary for the metabolism of glucose/carbohydrates and to deactivate (anti-oxidize) the antinutrients (oxidants) of the plants themselves."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "**Carbohidrats refinats **(**ultraprocessats**, sucre blanc, arròs-pasta-pa blanc): Dèficit de nutrients.",
+          "es": "**Carbohidratos refinados **(**ultraprocesados**, azúcar blanco, arroz-pasta-pan blanco): Déficit de nutrientes.",
+          "en": "**Refined carbohydrates **(**ultra-processed**, white sugar, white rice-pasta-bread): Nutrient deficit."
+        },
+        {
+          "kind": "p",
+          "depth": 0,
+          "ca": "En definitiva:",
+          "es": "En definitiva:",
+          "en": "In short:"
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "La carn (proteïna) conté quasi tots els micro-nutrients essencials de la forma equilibrada que el nostre cos necessita. Els pocs nutrients que li falten estan a la grassa i gelatina, també d’animals.",
+          "es": "La carne (proteína) contiene casi todos los micro-nutrientes esenciales de la forma equilibrada que nuestro cuerpo necesita. Los pocos nutrientes que le faltan están en la grasa y la gelatina, también de animales.",
+          "en": "Meat (protein) contains almost all the essential micro-nutrients in the balanced form our body needs. The few nutrients it lacks are in fat and gelatin, also from animals."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "Els òrgans contenen quasi els mateixos nutrients que la carn però de forma molt més concentrada.",
+          "es": "Los órganos contienen casi los mismos nutrientes que la carne pero de forma mucho más concentrada.",
+          "en": "Organs contain almost the same nutrients as meat but in a much more concentrated form."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "Per tant, les plantes, no són estrictament necessàries perquè tots els micro-nutrients que contenen també estan en els aliments d'origen animal, ni tan sols per la vitamina C si es fa dieta Keto sense carbohidrats.",
+          "es": "Por lo tanto, las plantas no son estrictamente necesarias porque todos los micro-nutrientes que contienen también están en los alimentos de origen animal, ni siquiera para la vitamina C si se hace dieta Keto sin carbohidratos.",
+          "en": "Therefore, plants are not strictly necessary because all the micro-nutrients they contain are also in foods of animal origin, not even for vitamin C if you follow a Keto diet without carbohydrates."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "Si la carn i òrgans tenen més micro-nutrients que la grassa, la gelatina i els carbohidrats, significa això que hem de maximitzar el consum de carn i òrgans? No! El cos no necesita “maximitzar micro-nutrients”, qualsevol aliment bo, en excés, es torna perjudicial.",
+          "es": "Si la carne y los órganos tienen más micro-nutrientes que la grasa, la gelatina y los carbohidratos, ¿significa esto que tenemos que maximizar el consumo de carne y órganos? ¡No! El cuerpo no necesita “maximizar micro-nutrientes”, cualquier alimento bueno, en exceso, se vuelve perjudicial.",
+          "en": "If meat and organs have more micro-nutrients than fat, gelatin and carbohydrates, does this mean we should maximize the consumption of meat and organs? No! The body does not need to “maximize micro-nutrients”; any good food, in excess, becomes harmful."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "Si es menja massa carn sense fer suficient exercici físic, els micro-nutrients extra són innecessaris i l'excés de proteïna és perjudicial per la salut. Si es menja massa òrgans (fetge, ronyó, cor), l'excés de vitamina A o de ferro poden ser bastant perjudicials. Però menjar massa poca carn o òrgans també és perjudicial, lo important és la “proporció correcte”.",
+          "es": "Si se come demasiada carne sin hacer suficiente ejercicio físico, los micro-nutrientes extra son innecesarios y el exceso de proteína es perjudicial para la salud. Si se comen demasiados órganos (hígado, riñón, corazón), el exceso de vitamina A o de hierro puede ser bastante perjudicial. Pero comer muy poca carne u órganos también es perjudicial, lo importante es la “proporción correcta”.",
+          "en": "If you eat too much meat without doing enough physical exercise, the extra micro-nutrients are unnecessary and the excess protein is harmful to health. If you eat too many organs (liver, kidney, heart), the excess vitamin A or iron can be quite harmful. But eating too little meat or organs is also harmful; what matters is the “right proportion”."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "Per altra banda, si es menja massa grassa saturada o massa plantes amb carbohidrats, el teu cos ja t'avisa fente sentir “tip” (més amb la grassa saturada) perquè deixis de menjar, i en tot cas, l'únic problema seria que t'engreixaràs.",
+          "es": "Por otro lado, si se come demasiada grasa saturada o demasiadas plantas con carbohidratos, tu cuerpo ya te avisa haciéndote sentir “lleno” (más con la grasa saturada) para que dejes de comer, y en todo caso, el único problema sería que engordarías.",
+          "en": "On the other hand, if you eat too much saturated fat or too many plants with carbohydrates, your body already warns you by making you feel “full” (more so with saturated fat) so that you stop eating, and in any case, the only problem would be that you would gain weight."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "Llavors quin és el consum òptim de micro-nutrients de la carn i òrgans? Els micro-nutrients de la carn són com la proteïna, en necessites en proporció al teu “pes ideal” corporal (volum de musculatura) i en proporció a l'exercici físic (reparació muscular) que facis.",
+          "es": "Entonces, ¿cuál es el consumo óptimo de micro-nutrientes de la carne y los órganos? Los micro-nutrientes de la carne son como la proteína, los necesitas en proporción a tu “peso ideal” corporal (volumen de musculatura) y en proporción al ejercicio físico (reparación muscular) que hagas.",
+          "en": "So what is the optimal intake of micro-nutrients from meat and organs? The micro-nutrients in meat are like protein: you need them in proportion to your body's “ideal weight” (muscle volume) and in proportion to the physical exercise (muscle repair) that you do."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "Finalment, tot això explica per què prendre suplements alimentaris (artificials i desequilibrats) no ajuda a corregir els dèficits nutricionals de forma tan segura i òptima com menjar les proporcions adequades de carn, òrgans, grassa, gelatina i plantes. Només ajuda a les “butxaques” de qui et ven o recomana aquells suplements.",
+          "es": "Finalmente, todo esto explica por qué tomar suplementos alimentarios (artificiales y desequilibrados) no ayuda a corregir los déficits nutricionales de forma tan segura y óptima como comer las proporciones adecuadas de carne, órganos, grasa, gelatina y plantas. Solo ayuda a los “bolsillos” de quien te vende o recomienda esos suplementos.",
+          "en": "Finally, all this explains why taking dietary supplements (artificial and unbalanced) does not help correct nutritional deficits as safely and optimally as eating the right proportions of meat, organs, fat, gelatin and plants. It only helps the “pockets” of whoever sells or recommends those supplements."
+        }
+      ]
+    },
+    {
+      "icon": "☠️",
+      "title_ca": "Minimitzar toxines i anti-nutrients (causen disfunció mitocondrial)",
+      "title_es": "Minimizar toxinas y anti-nutrientes (causan disfunción mitocondrial)",
+      "title_en": "Minimizing toxins and anti-nutrients (they cause mitochondrial dysfunction)",
+      "blocks": [
+        {
+          "kind": "h2",
+          "depth": 0,
+          "ca": "Substàncies químiques artificials",
+          "es": "Sustancias químicas artificiales",
+          "en": "Artificial chemical substances"
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "**Medicacions**",
+          "es": "**Medicación**",
+          "en": "**Medications**"
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "**Additius químics artificials** (aliments ultraprocessats o empaquetats, suplements nutricionals, carns/embotits de supermercat): conservants, colorants, aromes...",
+          "es": "**Aditivos químicos artificiales** (alimentos ultraprocesados o empaquetados, suplementos nutricionales, carnes/embutidos de supermercado): conservantes, colorantes, aromas...",
+          "en": "**Artificial chemical additives** (ultra-processed or packaged foods, nutritional supplements, supermarket meats/cold cuts): preservatives, colorings, flavorings..."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "**Pesticides**: “Dirty dozen” = les 12 fruites i verdures amb més pesticides (maduixes, nabius, mores, cireres, raïm, nectarines, préssecs, pomes, peres, espinacs, col, bledes, patates). Netejar-les amb aigua i bicarbonat sinó són ecològiques.",
+          "es": "**Pesticidas**: la “Dirty dozen” = las 12 frutas y verduras con más pesticidas (fresas, arándanos, moras, cerezas, uvas, nectarinas, melocotones, manzanas, peras, espinacas, col, acelgas, patatas). Limpiarlas con agua y bicarbonato si no son ecológicas.",
+          "en": "**Pesticides**: The Dirty Dozen = the 12 fruits and vegetables with the most pesticides (strawberries, blueberries, blackberries, cherries, grapes, nectarines, peaches, apples, pears, spinach, cabbage, chard, potatoes). Clean them with water and baking soda if they are not organic."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "**Productes neteja o cosmètica**",
+          "es": "**Productos de limpieza o cosmética**",
+          "en": "**Cleaning products or cosmetics**"
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "**Utensilis de la cuina**: paella tefflon, plàstics, etc.",
+          "es": "**Utensilios de cocina**: sartén de teflón, plásticos, etc.",
+          "en": "**Kitchen utensils**: Teflon pans, plastics, etc."
+        },
+        {
+          "kind": "h2",
+          "depth": 0,
+          "ca": "Substàncies naturals perjudicials",
+          "es": "Sustancias naturales perjudiciales",
+          "en": "Harmful natural substances"
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "**Anti-nutrients de les plantes** (per defensar-se i no ser menjades), tot i que s’eliminen més o menys depenent de la teva microbiota intestinal i de si es cuinen o fermenten com es feia tradicionalment.",
+          "es": "**Anti-nutrientes de las plantas** (para defenderse y no ser comidas), aunque se eliminan más o menos dependiendo de tu microbiota intestinal y de si se cocinan o fermentan como se hacía tradicionalmente.",
+          "en": "**Plant anti-nutrients** (to defend themselves and avoid being eaten), although they are eliminated to a greater or lesser extent depending on your gut microbiota and on whether they are cooked or fermented as was traditionally done."
+        },
+        {
+          "kind": "li",
+          "depth": 2,
+          "ca": "Àcid Fitic (cereals/arròs integrals, llegums), oxalats, tanins, lectines..",
+          "es": "Ácido fítico (cereales/arroz integrales, legumbres), oxalatos, taninos, lectinas..",
+          "en": "Phytic acid (whole grains/brown rice, legumes), oxalates, tannins, lectins.."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "**Alcohol** (innocu en quantitats molt baixes?)",
+          "es": "**Alcohol** (¿inocuo en cantidades muy bajas?)",
+          "en": "**Alcohol** (harmless in very small amounts?)"
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "**Fum del tabac**",
+          "es": "**Humo del tabaco**",
+          "en": "**Tobacco smoke**"
+        },
+        {
+          "kind": "h2",
+          "depth": 0,
+          "ca": "Nutrients que en excés es converteixen en anti-nutrients perjudicials",
+          "es": "Nutrientes que en exceso se convierten en anti-nutrientes perjudiciales",
+          "en": "Nutrients that in excess become harmful anti-nutrients"
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "**Suplements nutricionals**: Aporten vitamines i minerals en una proporció artificial desequilibrada que no és natural ni òptima pel nostre cos.",
+          "es": "**Suplementos nutricionales**: Aportan vitaminas y minerales en una proporción artificial desequilibrada que no es natural ni óptima para nuestro cuerpo.",
+          "en": "**Nutritional supplements**: They provide vitamins and minerals in an artificial, unbalanced proportion that is neither natural nor optimal for our body."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "**Grassa omega-6**",
+          "es": "**Grasa omega-6**",
+          "en": "**Omega-6 fat**"
+        },
+        {
+          "kind": "li",
+          "depth": 2,
+          "ca": "Quan un excés de grassa omega-6 s’ha acumulat dins del cos, es crea resistència a la insulina (disfunció mitocondrial), i llavors un excés de carbohidrats (glucosa, fructosa) pot provocar enfermetats metabòliques (sobrepès, trastorns mentals, degeneració macular, càncer, enfermetats del cor/fetge/ronyó, disbiosis intestinal, etc).",
+          "es": "Cuando un exceso de grasa omega-6 se ha acumulado dentro del cuerpo, se crea resistencia a la insulina (disfunción mitocondrial), y entonces un exceso de carbohidratos (glucosa, fructosa) puede provocar enfermedades metabólicas (sobrepeso, trastornos mentales, degeneración macular, cáncer, enfermedades del corazón/hígado/riñón, disbiosis intestinal, etc.).",
+          "en": "When an excess of omega-6 fat has accumulated in the body, insulin resistance (mitochondrial dysfunction) develops, and then an excess of carbohydrates (glucose, fructose) can cause metabolic diseases (excess weight, mental disorders, macular degeneration, cancer, heart/liver/kidney diseases, intestinal dysbiosis, etc.)."
+        },
+        {
+          "kind": "li",
+          "depth": 2,
+          "ca": "Per reduir la grassa omega-6 del cos i recuperar la salut metabòlica, primer s’ha d’eliminar de la dieta, traient els ultra-processats i els olis de llavors. També s’ha d’augmentar el consum de grasses saludables:",
+          "es": "Para reducir la grasa omega-6 del cuerpo y recuperar la salud metabólica, primero hay que eliminarla de la dieta, quitando los ultra-procesados y los aceites de semillas. También hay que aumentar el consumo de grasas saludables:",
+          "en": "To reduce the omega-6 fat in the body and recover metabolic health, it must first be eliminated from the diet by removing ultra-processed foods and seed oils. The consumption of healthy fats must also be increased:"
+        },
+        {
+          "kind": "li",
+          "depth": 3,
+          "ca": "Saturada: làctics i vedella de pastura",
+          "es": "Saturada: lácteos y ternera de pasto",
+          "en": "Saturated: dairy and grass-fed beef"
+        },
+        {
+          "kind": "li",
+          "depth": 3,
+          "ca": "Poli-insaturada omega-3 (compensa l’excés d’omega-6): peix blaus, làctics i vedella de pastura.",
+          "es": "Poli-insaturada omega-3 (compensa el exceso de omega-6): pescado azul, lácteos y ternera de pasto.",
+          "en": "Poly-unsaturated omega-3 (offsets the excess omega-6): oily fish, dairy and grass-fed beef."
+        },
+        {
+          "kind": "li",
+          "depth": 2,
+          "ca": "Això es pot fer amb dos tipus de dietes en funció de l’estat de salut digestiva o metabòlica:",
+          "es": "Esto se puede hacer con dos tipos de dietas en función del estado de salud digestiva o metabólica:",
+          "en": "This can be done with two types of diets depending on the state of digestive or metabolic health:"
+        },
+        {
+          "kind": "li",
+          "depth": 3,
+          "ca": "Dieta keto alta en grassa saturada, sense carbohidrats.",
+          "es": "Dieta keto alta en grasa saturada, sin carbohidratos.",
+          "en": "Keto diet high in saturated fat, without carbohydrates."
+        },
+        {
+          "kind": "li",
+          "depth": 3,
+          "ca": "Dieta mixta en grassa saturada, carbohidrats, fibra.",
+          "es": "Dieta mixta en grasa saturada, carbohidratos, fibra.",
+          "en": "Mixed diet with saturated fat, carbohydrates, fiber."
+        }
+      ]
+    },
+    {
+      "icon": "🍳",
+      "title_ca": "Recomanacions de preparació i ingesta d’aliments",
+      "title_es": "Recomendaciones de preparación e ingesta de alimentos",
+      "title_en": "Recommendations for preparing and eating food",
+      "blocks": [
+        {
+          "kind": "h2",
+          "depth": 0,
+          "ca": "Carbohidrats i Fibra (plantes)",
+          "es": "Carbohidratos y fibra (plantas)",
+          "en": "Carbohydrates and fiber (plants)"
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "Millor plantes **ecològiques **perquè tenen més vitamines i minerals (com magnesi) i sobretot no tenen pesticides. Sinó, netejar les fruites i verdures que tenen més pesticides (dirty dozen) amb bicarbonat sòdic.",
+          "es": "Mejor plantas **ecológicas **porque tienen más vitaminas y minerales (como magnesio) y sobre todo no tienen pesticidas. Si no, limpiar las frutas y verduras que tienen más pesticidas (dirty dozen) con bicarbonato sódico.",
+          "en": "Better **organic **plants because they have more vitamins and minerals (such as magnesium) and above all they have no pesticides. Otherwise, clean the fruits and vegetables that have the most pesticides (dirty dozen) with baking soda."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "Les **plantes altes en carbohidrats**, millor menjar-les al matí o migdia, per maximitzar la “sensibilitat a la insulina” i la conversió de la glucosa en energia enlloc de en grassa corporal.",
+          "es": "Las **plantas altas en carbohidratos**, mejor comerlas por la mañana o al mediodía, para maximizar la “sensibilidad a la insulina” y la conversión de la glucosa en energía en lugar de en grasa corporal.",
+          "en": "**Plants high in carbohydrates** are best eaten in the morning or at midday, to maximize “insulin sensitivity” and the conversion of glucose into energy instead of body fat."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "Les **plantes altes en fibra**, millor menjar-les en petites quantitats en diferents àpats, enlloc de molta quantitat en un sol àpat, per no sobrepassar la capacitat de digestió de la microbiota del colon i no provocar gasos.",
+          "es": "Las **plantas altas en fibra**, mejor comerlas en pequeñas cantidades en diferentes comidas, en lugar de mucha cantidad en una sola comida, para no sobrepasar la capacidad de digestión de la microbiota del colon y no provocar gases.",
+          "en": "**Plants high in fiber** are best eaten in small amounts across different meals, instead of a large amount in a single meal, so as not to exceed the digestive capacity of the colon microbiota and not cause gas."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "**Fruites**: Millor molt madures, així tenen menys antinutrients tòxics i són més fàcils de digerir. Millor de temporada (per la llum solar i el deuterium). Millor barrejar les àcides amb dolces, i també afegir ferments de fruita com el vinagre de sidra de poma (no filtrat, “con madre”), al qual se li pot reduir l’acidesa afegint una mica de bicarbonat sòdic.",
+          "es": "**Frutas**: Mejor muy maduras, así tienen menos antinutrientes tóxicos y son más fáciles de digerir. Mejor de temporada (por la luz solar y el deuterio). Mejor mezclar las ácidas con dulces, y también añadir fermentos de fruta como el vinagre de sidra de manzana (sin filtrar, con madre), al cual se le puede reducir la acidez añadiendo un poco de bicarbonato sódico.",
+          "en": "**Fruits**: Best very ripe, so they have fewer toxic antinutrients and are easier to digest. Best in season (for the sunlight and deuterium). Best to mix acidic ones with sweet ones, and also add fruit ferments such as apple cider vinegar (unfiltered, with the mother), whose acidity can be reduced by adding a little baking soda."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "**Verdures:** Millor pelar-les i evitar les pells plenes d’antinutrients tòxics, sobretot les pells més dures o les de patates. Millor les verdures de **tipus fruit **(tomàquet, cogombre, albergínia, pebrot, carbassa) o de **tipus arrel **(patata pelada, pastanaga, moniato), ja que tenen menys antinutrients degut a que són parts de la planta que necessiten menys “defenses”. Minimitzar altres tipus de verdures **tipus fulles** (enciam, espinacs, col) ja que tenen més antinutrients, massa fibra i pocs carbohidrats, per tant costen més de digerir i poden causar gasos. Millor **fermentades** o ben cuinades per eliminar antinutrients, però a foc baix/lent per preservar nutrients com la vitamina C.",
+          "es": "**Verduras:** Mejor pelarlas y evitar las pieles llenas de antinutrientes tóxicos, sobre todo las pieles más duras o las de las patatas. Mejor las verduras de **tipo fruto **(tomate, pepino, berenjena, pimiento, calabaza) o de **tipo raíz **(patata pelada, zanahoria, boniato), ya que tienen menos antinutrientes debido a que son partes de la planta que necesitan menos “defensas”. Minimizar otros tipos de verduras **tipo hojas** (lechuga, espinacas, col) ya que tienen más antinutrientes, demasiada fibra y pocos carbohidratos, por lo tanto cuestan más de digerir y pueden causar gases. Mejor **fermentadas** o bien cocinadas para eliminar antinutrientes, pero a fuego bajo/lento para preservar nutrientes como la vitamina C.",
+          "en": "**Vegetables:** Best to peel them and avoid skins full of toxic antinutrients, especially the harder skins or those of potatoes. Best are vegetables of the **fruit type **(tomato, cucumber, eggplant, pepper, pumpkin) or the **root type **(peeled potato, carrot, sweet potato), since they have fewer antinutrients because they are parts of the plant that need fewer “defenses”. Minimize other types of **leaf-type** vegetables (lettuce, spinach, cabbage) since they have more antinutrients, too much fiber and few carbohydrates, so they are harder to digest and can cause gas. Best **fermented** or well cooked to eliminate antinutrients, but over low/slow heat to preserve nutrients such as vitamin C."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "**Dolços**: En racions moderades, és molt saludable una mica de **mel crua** (millor barrejada amb “pa d’abella” que conté més vitamines), la qual és antimicrobiana i no provoca càries. Sinó, el **sucre** **panela** o el “**sirope de arce**” també són saludables, però en quantitats més petites perquè no són tan antimicrobians i poden causar càries.",
+          "es": "**Dulces**: En raciones moderadas, es muy saludable un poco de **miel cruda** (mejor mezclada con “pan de abeja” que contiene más vitaminas), la cual es antimicrobiana y no provoca caries. Si no, el **azúcar** **panela** o el **sirope de arce** también son saludables, pero en cantidades más pequeñas porque no son tan antimicrobianos y pueden causar caries.",
+          "en": "**Sweets**: In moderate portions, a little **raw honey** is very healthy (best mixed with “bee bread”, which contains more vitamins), which is antimicrobial and does not cause cavities. Otherwise, **panela** **sugar** or **maple syrup** are also healthy, but in smaller amounts because they are not as antimicrobial and can cause cavities."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "Millor **cereals fermentats (pa de massa mare)** que no pas no fermentats (pasta, bolleria). Minimitzar cereals com blat (pa, pasta, bolleria) perquè contenen gluten que provoca restrenyiment i gasos.",
+          "es": "Mejor **cereales fermentados (pan de masa madre)** que no fermentados (pasta, bollería). Minimizar cereales como el trigo (pan, pasta, bollería) porque contienen gluten que provoca estreñimiento y gases.",
+          "en": "Better **fermented cereals (sourdough bread)** than unfermented ones (pasta, pastries). Minimize cereals such as wheat (bread, pasta, pastries) because they contain gluten, which causes constipation and gas."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "Potser millor **cereals integrals** (arròs, pa, pasta) perquè tenen més vitamines, però potser millor **cereals blancs** perquè tenen menys antinutrients i són més fàcils de digerir en cas de tenir problemes digestius. L’arròs integral millor remullar-lo de 8 a 24 hores i llençar l’aigua del remull, per eliminar antinutrients (àcid fític).",
+          "es": "Quizás mejor **cereales integrales** (arroz, pan, pasta) porque tienen más vitaminas, pero quizás mejor **cereales blancos** porque tienen menos antinutrientes y son más fáciles de digerir en caso de tener problemas digestivos. El arroz integral mejor remojarlo de 8 a 24 horas y tirar el agua del remojo, para eliminar antinutrientes (ácido fítico).",
+          "en": "Perhaps **whole-grain cereals** (rice, bread, pasta) are better because they have more vitamins, but perhaps **white cereals** are better because they have fewer antinutrients and are easier to digest if you have digestive problems. Brown rice is best soaked for 8 to 24 hours, throwing away the soaking water, to eliminate antinutrients (phytic acid)."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "Minimitzar **llegums** (tenen massa antinutrients sinó es remullen/fermenten unes hores).",
+          "es": "Minimizar **legumbres** (tienen demasiados antinutrientes si no se remojan/fermentan unas horas).",
+          "en": "Minimize **legumes** (they have too many antinutrients if not soaked/fermented for a few hours)."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "Minimitzar **fruits secs, llavors** (antinutrients, grassa omega-6). Les nous de macadàmia són el millor tipus de fruit sec perquè tenen menys omega-6 en relació al omega-3.",
+          "es": "Minimizar **frutos secos, semillas** (antinutrientes, grasa omega-6). Las nueces de macadamia son el mejor tipo de fruto seco porque tienen menos omega-6 en relación con el omega-3.",
+          "en": "Minimize **nuts, seeds** (antinutrients, omega-6 fat). Macadamia nuts are the best type of nut because they have less omega-6 relative to omega-3."
+        },
+        {
+          "kind": "h2",
+          "depth": 0,
+          "ca": "Proteïna i Grassa (carn, ous, peix, làctics fermentats, grasses vegetals)",
+          "es": "Proteína y grasa (carne, huevos, pescado, lácteos fermentados, grasas vegetales)",
+          "en": "Protein and fat (meat, eggs, fish, fermented dairy, vegetable fats)"
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "Carn, embotits i làctics sempre **sense conservants artificials**.",
+          "es": "Carne, embutidos y lácteos siempre **sin conservantes artificiales**.",
+          "en": "Meat, cold cuts and dairy always **without artificial preservatives**."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "Millor menjar tota la proteïna i grassa en **un sol àpat (o dos)**, així la bilis (encarregada de digerir la grassa) funciona més eficientment. A més a més, així es pot separar de la ingesta de carbohidrats i millorar la “sensibilitat a la insulina”.",
+          "es": "Mejor comer toda la proteína y grasa en **una sola comida (o dos)**, así la bilis (encargada de digerir la grasa) funciona más eficientemente. Además, así se puede separar de la ingesta de carbohidratos y mejorar la “sensibilidad a la insulina”.",
+          "en": "Best to eat all the protein and fat in **a single meal (or two)**, so that bile (responsible for digesting fat) works more efficiently. In addition, this way it can be separated from carbohydrate intake and improve “insulin sensitivity”."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "Només **làctics sencers **(no desnatats)** i ben fermentats **(kefir, iogurt, formatge) perquè tenen menys lactosa, la qual causa gasos, per això millor evitar la llet o làctics poc fermentats que tenen massa lactosa. També vigilar o reduir el formatge perquè és un làctic “desequilibrat” en el que se li ha extret la proteïna de tipus “whey=suero” i s’ha concentrat tota la proteïna de tipus “caseïna”, cosa que pot provocar restrenyiment. Mirar l’etiqueta d’ingredients dels làctics (iogurt, kefir) del supermercat i evitar-los si contenen “llet en pols”, només han de contenir “llet pasteuritzada” i “ferments làctics”. Evitar làctics desnatats perquè se'ls hi ha extret la grassa làctica que és lo més saludable gràcies a ser molt saturada. D'aquesta grassa làctica els productors en fan nata i mantega, per això els interessa econòmicament vendre-ho desnatat, argumentant erròniament que “és més saludable perquè no tenen grassa saturada”, cosa que els últims anys s'ha demostrat que és fals i que l'única grassa perjudicial és la omega-6, i no la saturada.",
+          "es": "Solo **lácteos enteros **(no desnatados)** y bien fermentados **(kéfir, yogur, queso) porque tienen menos lactosa, la cual causa gases, por eso mejor evitar la leche o lácteos poco fermentados que tienen demasiada lactosa. También vigilar o reducir el queso porque es un lácteo “desequilibrado” al que se le ha extraído la proteína de tipo suero (whey) y se ha concentrado toda la proteína de tipo “caseína”, lo que puede provocar estreñimiento. Mirar la etiqueta de ingredientes de los lácteos (yogur, kéfir) del supermercado y evitarlos si contienen “leche en polvo”, solo deben contener “leche pasteurizada” y “fermentos lácticos”. Evitar lácteos desnatados porque se les ha extraído la grasa láctea que es lo más saludable gracias a ser muy saturada. De esta grasa láctea los productores hacen nata y mantequilla, por eso les interesa económicamente vender lo desnatado, argumentando erróneamente que “es más saludable porque no tiene grasa saturada”, lo que en los últimos años se ha demostrado que es falso y que la única grasa perjudicial es la omega-6, y no la saturada.",
+          "en": "Only **whole dairy **(not skimmed)** and well fermented **(kefir, yogurt, cheese) because they have less lactose, which causes gas, so it is better to avoid milk or poorly fermented dairy that has too much lactose. Also be careful with or reduce cheese because it is an “unbalanced” dairy product from which the whey type of protein has been removed and all the “casein” type of protein has been concentrated, which can cause constipation. Check the ingredient label of supermarket dairy (yogurt, kefir) and avoid it if it contains “milk powder”; it should only contain “pasteurized milk” and “lactic cultures”. Avoid skimmed dairy because the milk fat, which is the healthiest thanks to being highly saturated, has been removed. Producers make cream and butter from this milk fat, which is why it is economically in their interest to sell it skimmed, wrongly arguing that “it is healthier because it has no saturated fat”, which in recent years has been shown to be false, and that the only harmful fat is omega-6, not the saturated one."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "Millor **carn** **poc cuinada a foc baix/lent **o crua assecada/madurada, ja que les altes temperatures destrueixen les vitamines.",
+          "es": "Mejor **carne** **poco cocinada a fuego bajo/lento **o cruda secada/madurada, ya que las altas temperaturas destruyen las vitaminas.",
+          "en": "Best **meat** **lightly cooked over low/slow heat **or raw dried/aged, since high temperatures destroy vitamins."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "La **gelatina de col·làgen:** Les carns gelatinoses com morros, callos, cap i pota de vedella, peus de porc i caldo d’ossos, s’han de cuinar amb olla a pressió (al màxim) durant 1 hora. No hi ha vitamines que es perdin, ja que els nutrients essencials (glicina) que conté aguanten bé les altes temperatures. La gelatina en pols ja està cuinada i assecada per evaporació, així que només s’ha de barrejar amb aigua tèbia o kefir.",
+          "es": "La **gelatina de colágeno:** Las carnes gelatinosas como morros, callos, cabeza y pata de ternera, manitas de cerdo y caldo de huesos, se deben cocinar con olla a presión (al máximo) durante 1 hora. No hay vitaminas que se pierdan, ya que los nutrientes esenciales (glicina) que contiene aguantan bien las altas temperaturas. La gelatina en polvo ya está cocinada y secada por evaporación, así que solo hay que mezclarla con agua tibia o kéfir.",
+          "en": "**Collagen gelatin:** Gelatinous meats such as snouts, tripe, beef head and trotters, pig's feet and bone broth must be cooked in a pressure cooker (at maximum) for 1 hour. No vitamins are lost, since the essential nutrients (glycine) it contains withstand high temperatures well. Powdered gelatin is already cooked and dried by evaporation, so it only needs to be mixed with lukewarm water or kefir."
+        },
+        {
+          "kind": "p",
+          "depth": 1,
+          "ca": "[https://www.amazon.es/Gelatina-Dosificador-COLAGENO-PROTEINA-RECETARIO/dp/B0H911JSKS/](https://www.amazon.es/Gelatina-Dosificador-COLAGENO-PROTEINA-RECETARIO/dp/B0H911JSKS/)",
+          "es": "[https://www.amazon.es/Gelatina-Dosificador-COLAGENO-PROTEINA-RECETARIO/dp/B0H911JSKS/](https://www.amazon.es/Gelatina-Dosificador-COLAGENO-PROTEINA-RECETARIO/dp/B0H911JSKS/)",
+          "en": "[https://www.amazon.es/Gelatina-Dosificador-COLAGENO-PROTEINA-RECETARIO/dp/B0H911JSKS/](https://www.amazon.es/Gelatina-Dosificador-COLAGENO-PROTEINA-RECETARIO/dp/B0H911JSKS/)"
+        },
+        {
+          "kind": "p",
+          "depth": 1,
+          "ca": "[https://fincasarbil.com/product/morro-ternera/](https://fincasarbil.com/product/morro-ternera/)",
+          "es": "[https://fincasarbil.com/product/morro-ternera/](https://fincasarbil.com/product/morro-ternera/)",
+          "en": "[https://fincasarbil.com/product/morro-ternera/](https://fincasarbil.com/product/morro-ternera/)"
+        },
+        {
+          "kind": "p",
+          "depth": 1,
+          "ca": "[https://fincasarbil.com/product/pata-ternera/](https://fincasarbil.com/product/pata-ternera/)",
+          "es": "[https://fincasarbil.com/product/pata-ternera/](https://fincasarbil.com/product/pata-ternera/)",
+          "en": "[https://fincasarbil.com/product/pata-ternera/](https://fincasarbil.com/product/pata-ternera/)"
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "La **carn vermella** (porc, vedella, cavall, xai, cabra) és millor que la **carn blanca** (pollastre, gall d’indi) perquè té més micronutrients i més grassa. La carn de pastura o ecològica també té més micronutrients, però la diferència no és excessiva i potser no sempre compensa el preu més car.",
+          "es": "La **carne roja** (cerdo, ternera, caballo, cordero, cabra) es mejor que la **carne blanca** (pollo, pavo) porque tiene más micronutrientes y más grasa. La carne de pasto o ecológica también tiene más micronutrientes, pero la diferencia no es excesiva y quizás no siempre compensa el precio más caro.",
+          "en": "**Red meat** (pork, beef, horse, lamb, goat) is better than **white meat** (chicken, turkey) because it has more micronutrients and more fat. Grass-fed or organic meat also has more micronutrients, but the difference is not excessive and may not always be worth the higher price."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "**Peix salvatge i de tamany petit** (baixos en mercuri). No s’ha de menjar gaire peix perquè els oceans estan contaminats amb metalls pesants (mercuri), tot i que els peixos grans (tonyina, bonítol) n’acumulen molt més que els petits. Els peixos de piscifactoria (salmó, llobarro, dorada) encara són pitjors en contaminació i mala dieta. El peix blau petit salvatge en conserva (sardina, caballa, salmó) és bo en moderació ja que potser contenen massa oli d’oliva de poca qualitat. A més a més, la conserva millor que sigui en pot de vidre, ja que les llaunes potser acumulen metalls pesants (alumini).",
+          "es": "**Pescado salvaje y de tamaño pequeño** (bajos en mercurio). No se debe comer mucho pescado porque los océanos están contaminados con metales pesados (mercurio), aunque los peces grandes (atún, bonito) acumulan mucho más que los pequeños. Los peces de piscifactoría (salmón, lubina, dorada) son aún peores en contaminación y mala dieta. El pescado azul pequeño salvaje en conserva (sardina, caballa, salmón) es bueno con moderación ya que quizás contiene demasiado aceite de oliva de poca calidad. Además, la conserva mejor que sea en bote de vidrio, ya que las latas quizás acumulan metales pesados (aluminio).",
+          "en": "**Wild, small-sized fish** (low in mercury). You should not eat much fish because the oceans are contaminated with heavy metals (mercury), although large fish (tuna, bonito) accumulate much more than small ones. Farmed fish (salmon, sea bass, sea bream) are even worse in contamination and poor diet. Small wild oily fish in cans (sardine, mackerel, salmon) is good in moderation since it may contain too much low-quality olive oil. In addition, the canned fish is better in a glass jar, since cans may accumulate heavy metals (aluminum)."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "**Grassa**: Per minimitzar la grassa insaturada omega-6 (oxidada i perjudicial), equilibrar la grassa insaturada omega-3 (saludable) i maximitzar la grassa saturada (saludable), el millor és la **grassa de llet (mantega, làctics)** o la **grassa “sebo” de vedella de pastura** (més barata però costa de trobar a les carnisseries d’Espanya), pels motius següents:",
+          "es": "**Grasa**: Para minimizar la grasa insaturada omega-6 (oxidada y perjudicial), equilibrar la grasa insaturada omega-3 (saludable) y maximizar la grasa saturada (saludable), lo mejor es la **grasa de leche (mantequilla, lácteos)** o el **sebo de ternera de pasto** (más barato pero cuesta de encontrar en las carnicerías de España), por los motivos siguientes:",
+          "en": "**Fat**: To minimize omega-6 unsaturated fat (oxidized and harmful), balance omega-3 unsaturated fat (healthy) and maximize saturated fat (healthy), the best is **milk fat (butter, dairy)** or **grass-fed beef tallow** (cheaper but hard to find in butcher shops in Spain), for the following reasons:"
+        },
+        {
+          "kind": "li",
+          "depth": 2,
+          "ca": "++Millor grassa visceral (sebo) o làctica, que no pas grassa intramuscular++: El **“sebo”** (sèu en català, tallow en anglès) és la grassa visceral que està al costat dels ronyons de l’animal, la qual és més saturada (dura) amb menys omega-6, per tant més saludable. Lo mateix passa amb la grassa làctica (**mantega**). En canvi, la **grassa “intramuscular”** està al voltant dels músculs de l’animal (és abundant quan s’engreixa massa amb cereals), la qual és menys saturada (més tova) i té una mica més d’omega-6.",
+          "es": "++Mejor grasa visceral (sebo) o láctea, que no grasa intramuscular++: El **sebo** (tallow en inglés) es la grasa visceral que está al lado de los riñones del animal, la cual es más saturada (dura) con menos omega-6, por lo tanto más saludable. Lo mismo pasa con la grasa láctea (**mantequilla**). En cambio, la **grasa “intramuscular”** está alrededor de los músculos del animal (es abundante cuando se engorda demasiado con cereales), la cual es menos saturada (más blanda) y tiene un poco más de omega-6.",
+          "en": "++Better visceral fat (tallow) or dairy fat, rather than intramuscular fat++: **Tallow** is the visceral fat found next to the animal's kidneys, which is more saturated (hard) with less omega-6, therefore healthier. The same applies to dairy fat (**butter**). In contrast, **“intramuscular” fat** is around the animal's muscles (it is abundant when overfed with cereals), which is less saturated (softer) and has a bit more omega-6."
+        },
+        {
+          "kind": "li",
+          "depth": 2,
+          "ca": "++Millor grassa d’animals de pastura, que no pas alimentats amb pinsos++**: **Els **animals de pastura **tenen més grassa omega-3 (bona) i menys omega-6. Els **animals alimentats amb pinsos de llavors/cereals**, absorbeixen un excés de grassa omega-6 d’aquests pinsos i l’acumulen dins la seva grassa intramuscular, engreixant-se excessivament de forma no saludable, ja que no estan adaptats evolutivament a menjar tantes llavors/cereals.",
+          "es": "++Mejor grasa de animales de pasto, que no alimentados con piensos++**: **Los **animales de pasto **tienen más grasa omega-3 (buena) y menos omega-6. Los **animales alimentados con piensos de semillas/cereales**, absorben un exceso de grasa omega-6 de estos piensos y lo acumulan dentro de su grasa intramuscular, engordando excesivamente de forma no saludable, ya que no están adaptados evolutivamente a comer tantas semillas/cereales.",
+          "en": "++Better fat from grass-fed animals, rather than feed-fed ones++**: ****Grass-fed animals **have more omega-3 fat (good) and less omega-6. **Animals fed with seed/cereal feed** absorb an excess of omega-6 fat from this feed and accumulate it in their intramuscular fat, becoming excessively and unhealthily fat, since they are not evolutionarily adapted to eating so many seeds/cereals."
+        },
+        {
+          "kind": "li",
+          "depth": 2,
+          "ca": "++Millor grassa d’animals herbívors, que no pas d’animals omnívors++:",
+          "es": "++Mejor grasa de animales herbívoros, que no de animales omnívoros++:",
+          "en": "++Better fat from herbivorous animals, rather than omnivorous ones++:"
+        },
+        {
+          "kind": "li",
+          "depth": 3,
+          "ca": "**Vaques, cavalls, xais, cabres** són herbívors “rumiants”, mengen herba/pastura. Tot i que alimentar-los amb cereals/llavors fa que acumulin més omega-6 dins la seva grassa, l’acumulació no és molt alta gràcies a que tenen quatre estomacs i poden convertir part de l’omega-6 en grassa saturada.",
+          "es": "**Vacas, caballos, ovejas, cabras** son herbívoros “rumiantes”, comen hierba/pasto. Aunque alimentarlos con cereales/semillas hace que acumulen más omega-6 dentro de su grasa, la acumulación no es muy alta gracias a que tienen cuatro estómagos y pueden convertir parte del omega-6 en grasa saturada.",
+          "en": "**Cows, horses, sheep, goats** are “ruminant” herbivores; they eat grass/pasture. Although feeding them cereals/seeds makes them accumulate more omega-6 in their fat, the accumulation is not very high thanks to the fact that they have four stomachs and can convert part of the omega-6 into saturated fat."
+        },
+        {
+          "kind": "li",
+          "depth": 3,
+          "ca": "**Porcs, pollastres, galls d’indi** són omnívors, mengen de tot: herba, fruits, insectes, etc. Però actualment, sobretot sinó són ecològics, els alimenten només amb cereals/llavors alts en omega-6, això fa que aquest omega-6 s’acumuli en excés dins la **grassa de porc** i la **pell del pollastre** (fins i tot en els **ous de pollastre**) degut a que només tenen un estómac i no poden fer la conversió de grassa que fan els animals herbívors. Respecte als **embotits de porc**, sinó són ecològics i tenen molta grassa, aquesta pot tenir alta proporció d’omega-6 poc saludable. Però si són ecològics, poden ser saludables perquè la carn crua “assecada” conserva més vitamines i és més fàcil de digerir.",
+          "es": "**Cerdos, pollos, pavos** son omnívoros, comen de todo: hierba, frutos, insectos, etc. Pero actualmente, sobre todo si no son ecológicos, los alimentan solo con cereales/semillas altos en omega-6, esto hace que este omega-6 se acumule en exceso dentro de la **grasa de cerdo** y la **piel del pollo** (incluso en los **huevos de gallina**) debido a que solo tienen un estómago y no pueden hacer la conversión de grasa que hacen los animales herbívoros. Respecto a los **embutidos de cerdo**, si no son ecológicos y tienen mucha grasa, esta puede tener alta proporción de omega-6 poco saludable. Pero si son ecológicos, pueden ser saludables porque la carne cruda “secada” conserva más vitaminas y es más fácil de digerir.",
+          "en": "**Pigs, chickens, turkeys** are omnivores; they eat everything: grass, fruit, insects, etc. But nowadays, especially if they are not organic, they are fed only cereals/seeds high in omega-6, which makes this omega-6 accumulate in excess in the **pork fat** and the **chicken skin** (even in **chicken eggs**) because they have only one stomach and cannot do the fat conversion that herbivorous animals do. Regarding **pork cold cuts**, if they are not organic and have a lot of fat, it may have a high proportion of unhealthy omega-6. But if they are organic, they can be healthy because raw “dried” meat retains more vitamins and is easier to digest."
+        },
+        {
+          "kind": "li",
+          "depth": 2,
+          "ca": "++Grassa de peix blau, altíssima en omega-3++: El peix blau conté proteïna i grassa, a diferència del peix blanc que només té proteïna. La grassa del peix blau no és saturada, sinó poli-insaturada omega-3, la qual també és beneficiosa i molt necessària en dos casos concrets:",
+          "es": "++Grasa de pescado azul, altísima en omega-3++: El pescado azul contiene proteína y grasa, a diferencia del pescado blanco que solo tiene proteína. La grasa del pescado azul no es saturada, sino poli-insaturada omega-3, la cual también es beneficiosa y muy necesaria en dos casos concretos:",
+          "en": "++Oily fish fat, extremely high in omega-3++: Oily fish contains protein and fat, unlike white fish, which only has protein. The fat of oily fish is not saturated but poly-unsaturated omega-3, which is also beneficial and very necessary in two specific cases:"
+        },
+        {
+          "kind": "li",
+          "depth": 3,
+          "ca": "Sinó es menja suficient grassa animal o làctica ecològiques, les quals també contenen omega-3, tot i que no tanta quantitat com el peix blau.",
+          "es": "Si no se come suficiente grasa animal o láctea ecológicas, las cuales también contienen omega-3, aunque no tanta cantidad como el pescado azul.",
+          "en": "If not enough organic animal or dairy fat is eaten, which also contain omega-3, although not as much as oily fish."
+        },
+        {
+          "kind": "li",
+          "depth": 3,
+          "ca": "Si s’ha fet una mala dieta alta en grassa omega-6 i aquesta s’ha acumulat dins el cos, llavors menjar omega-3 ajuda a “neutralitzar” els efectes nocius del omega-6. De totes formes, és millor reduir l’omega-6 enlloc de augmentar en excés l’omega-3, el qual també pot ser perjudicial en quantitats massa elevades.",
+          "es": "Si se ha hecho una mala dieta alta en grasa omega-6 y esta se ha acumulado dentro del cuerpo, entonces comer omega-3 ayuda a “neutralizar” los efectos nocivos del omega-6. De todas formas, es mejor reducir el omega-6 en lugar de aumentar en exceso el omega-3, el cual también puede ser perjudicial en cantidades demasiado elevadas.",
+          "en": "If a poor diet high in omega-6 fat has been followed and it has accumulated in the body, then eating omega-3 helps “neutralize” the harmful effects of omega-6. Anyway, it is better to reduce omega-6 instead of excessively increasing omega-3, which can also be harmful in excessively high amounts."
+        },
+        {
+          "kind": "li",
+          "depth": 2,
+          "ca": "++Grasses vegetals, millor les de fruites que les de llavors++:",
+          "es": "++Grasas vegetales, mejor las de frutas que las de semillas++:",
+          "en": "++Vegetable fats, better those from fruits than those from seeds++:"
+        },
+        {
+          "kind": "li",
+          "depth": 3,
+          "ca": "Els **olis de llavors (girasol, soja, canola, etc.)** tenen moltíssima més proporció d’omega-6 oxidat que la grassa d’animals alimentats amb cereals/llavors. Aquests olis són molt més perjudicials per la salut i estan presents en tots els aliments empaquetats, ultraprocessats i fregits, inclús en molts restaurants.",
+          "es": "Los **aceites de semillas (girasol, soja, canola, etc.)** tienen muchísima más proporción de omega-6 oxidado que la grasa de animales alimentados con cereales/semillas. Estos aceites son mucho más perjudiciales para la salud y están presentes en todos los alimentos empaquetados, ultraprocesados y fritos, incluso en muchos restaurantes.",
+          "en": "**Seed oils (sunflower, soy, canola, etc.)** have a much higher proportion of oxidized omega-6 than the fat of animals fed with cereals/seeds. These oils are far more harmful to health and are present in all packaged, ultra-processed and fried foods, even in many restaurants."
+        },
+        {
+          "kind": "li",
+          "depth": 3,
+          "ca": "La grassa de **llavors i fruits secs **naturals té bastant omega-6, però no tant concentrat com en els seus olis, i sobretot, no està oxidada, per tant, no és tan perjudicial. A més a més, llavors i fruits secs tenen fibra i “polifenols antioxidants” que protegeixen de l’omega-6. Per tant, se'n pot menjar en petites quantitats molt esporàdicament.",
+          "es": "La grasa de **semillas y frutos secos **naturales tiene bastante omega-6, pero no tan concentrado como en sus aceites, y sobre todo, no está oxidada, por lo tanto, no es tan perjudicial. Además, semillas y frutos secos tienen fibra y “polifenoles antioxidantes” que protegen del omega-6. Por lo tanto, se puede comer en pequeñas cantidades muy esporádicamente.",
+          "en": "The fat of natural **seeds and nuts **has quite a lot of omega-6, but not as concentrated as in their oils, and above all, it is not oxidized, therefore it is not as harmful. In addition, seeds and nuts have fiber and “antioxidant polyphenols” that protect from omega-6. Therefore, they can be eaten in small amounts very sporadically."
+        },
+        {
+          "kind": "li",
+          "depth": 3,
+          "ca": "La grassa dels **olis de fruites (oliva, avocat) “verge extra”** té bastant menys omega-6 que la dels olis de llavors, tot i que bastant més que la dels animals de pastura, per tant, poden ser saludables només si es consumeixen en moderació.",
+          "es": "La grasa de los **aceites de frutas (oliva, aguacate) “virgen extra”** tiene bastante menos omega-6 que la de los aceites de semillas, aunque bastante más que la de los animales de pasto, por lo tanto, pueden ser saludables solo si se consumen con moderación.",
+          "en": "The fat of **fruit oils (olive, avocado) “extra virgin”** has quite a lot less omega-6 than that of seed oils, although quite a lot more than that of grass-fed animals, therefore they can be healthy only if consumed in moderation."
+        },
+        {
+          "kind": "li",
+          "depth": 3,
+          "ca": "La grassa d’oli de **coco** o de **cacau pur** és molt saturada i no té quasi gens omega-6, per tant és saludable però en excés poden provocar problemes digestius. A més a més els hi falta vitamines en comparació a la grassa animal.",
+          "es": "La grasa de aceite de **coco** o de **cacao puro** es muy saturada y no tiene casi nada de omega-6, por lo tanto es saludable pero en exceso puede provocar problemas digestivos. Además les faltan vitaminas en comparación con la grasa animal.",
+          "en": "The fat of **coconut** oil or **pure cocoa** is highly saturated and has almost no omega-6, therefore it is healthy but in excess it can cause digestive problems. In addition, they lack vitamins compared to animal fat."
+        },
+        {
+          "kind": "li",
+          "depth": 2,
+          "ca": "++Millor grassa crua/madurada o poc cuinada/escalfada per evitar que altes temperatures causin oxidació perjudicial++:",
+          "es": "++Mejor grasa cruda/madurada o poco cocinada/calentada para evitar que las altas temperaturas causen oxidación perjudicial++:",
+          "en": "++Better raw/aged or lightly cooked/heated fat to prevent high temperatures from causing harmful oxidation++:"
+        },
+        {
+          "kind": "li",
+          "depth": 3,
+          "ca": "Grassa més saturada: No s’oxida gaire a altes temperatures.",
+          "es": "Grasa más saturada: No se oxida mucho a altas temperaturas.",
+          "en": "Mostly saturated fat: It does not oxidize much at high temperatures."
+        },
+        {
+          "kind": "li",
+          "depth": 4,
+          "ca": "Grassa animal (millor “sebo” de vaca): Millor crua/madurada (mínim risc d'oxidació) suficients hores a temperatura ambient o al forn (millor 30-50 Cº) per estovar-la o sinó escalfada uns minuts a 70-90 Cº. També es pot desfer en manteca (líquida a alta temperatura i sòlida a baixa), tallant-la a trossets i cuinant-la mínim 30 min a 110-120 Cº o vàries hores a 90-100 Cº, però preferiblement mig remullada o submergida en aigua per disminuir l’oxidació amb l’oxigen i les altes temperatures. Es pot utilitzar per cuinar.",
+          "es": "Grasa animal (mejor sebo de vaca): Mejor cruda/madurada (mínimo riesgo de oxidación) suficientes horas a temperatura ambiente o en el horno (mejor 30-50 Cº) para ablandarla o si no calentada unos minutos a 70-90 Cº. También se puede deshacer en manteca (líquida a alta temperatura y sólida a baja), cortándola a trocitos y cocinándola mínimo 30 min a 110-120 Cº o varias horas a 90-100 Cº, pero preferiblemente medio remojada o sumergida en agua para disminuir la oxidación con el oxígeno y las altas temperaturas. Se puede utilizar para cocinar.",
+          "en": "Animal fat (best beef tallow): Best raw/aged (minimal risk of oxidation) for enough hours at room temperature or in the oven (best 30-50 Cº) to soften it, or otherwise heated for a few minutes at 70-90 Cº. It can also be rendered into lard (liquid at high temperature and solid at low temperature) by cutting it into small pieces and cooking it for at least 30 min at 110-120 Cº or several hours at 90-100 Cº, but preferably half-soaked or submerged in water to reduce oxidation from oxygen and high temperatures. It can be used for cooking."
+        },
+        {
+          "kind": "p",
+          "depth": 4,
+          "ca": "[https://fincasarbil.com/product/grasa-de-ternera/](https://fincasarbil.com/product/grasa-de-ternera/)",
+          "es": "[https://fincasarbil.com/product/grasa-de-ternera/](https://fincasarbil.com/product/grasa-de-ternera/)",
+          "en": "[https://fincasarbil.com/product/grasa-de-ternera/](https://fincasarbil.com/product/grasa-de-ternera/)"
+        },
+        {
+          "kind": "li",
+          "depth": 4,
+          "ca": "Grassa làctica o vegetal saturada (mantega, oli de coco, cacau pur): millor crua perquè no cal escalfar-la per estovar-la, però també es pot fer servir per cuinar perquè no s’oxida gaire.",
+          "es": "Grasa láctea o vegetal saturada (mantequilla, aceite de coco, cacao puro): mejor cruda porque no hace falta calentarla para ablandarla, pero también se puede usar para cocinar porque no se oxida mucho.",
+          "en": "Dairy or vegetable saturated fat (butter, coconut oil, pure cocoa): best raw because it doesn't need to be heated to soften it, but it can also be used for cooking because it does not oxidize much."
+        },
+        {
+          "kind": "li",
+          "depth": 3,
+          "ca": "Grassa més insaturada: S’oxida fàcilment a altes temperatures.",
+          "es": "Grasa más insaturada: Se oxida fácilmente a altas temperaturas.",
+          "en": "Mostly unsaturated fat: It oxidizes easily at high temperatures."
+        },
+        {
+          "kind": "li",
+          "depth": 4,
+          "ca": "Olis de oliva/avocat: millor crua perquè si es cuina s’oxida.",
+          "es": "Aceites de oliva/aguacate: mejor crudos porque si se cocinan se oxidan.",
+          "en": "Olive/avocado oils: best raw because if cooked they oxidize."
+        },
+        {
+          "kind": "li",
+          "depth": 4,
+          "ca": "Olis de llavors: no menjar-ne mai, ni crua ni molt menys cuinada/oxidada, ja que s’oxida dins del cos encara que es menji crua.",
+          "es": "Aceites de semillas: no comerlos nunca, ni crudos ni mucho menos cocinados/oxidados, ya que se oxidan dentro del cuerpo aunque se coman crudos.",
+          "en": "Seed oils: never eat them, neither raw nor much less cooked/oxidized, since they oxidize inside the body even if eaten raw."
+        },
+        {
+          "kind": "h2",
+          "depth": 0,
+          "ca": "Sal (mineral clorur de sodi)",
+          "es": "Sal (mineral cloruro de sodio)",
+          "en": "Salt (the mineral sodium chloride)"
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "Natural, ecològica, sense additius de cap tipus (ni iode):",
+          "es": "Natural, ecológica, sin aditivos de ningún tipo (ni yodo):",
+          "en": "Natural, organic, without additives of any kind (not even iodine):"
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "No cal menjar gaire sal si es menja molta grassa animal sense carbohidrats (dieta keto-carnívora) i es beu aigua d’alta mineralització, com feien els humans quan vivíen de la caça i la recol·lecció.",
+          "es": "No hace falta comer mucha sal si se come mucha grasa animal sin carbohidratos (dieta keto-carnívora) y se bebe agua de alta mineralización, como hacían los humanos cuando vivían de la caza y la recolección.",
+          "en": "It is not necessary to eat much salt if you eat a lot of animal fat without carbohydrates (keto-carnivore diet) and drink highly mineralized water, as humans did when they lived from hunting and gathering."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "Cal 1 o 2 culleradetes de sal al dia si es menja moltes plantes i carbohidrats de tipus midó (la sal és necessària pel metabolisme de la glucosa) o si es beu massa aigua de mineralització dèbil (massa baixa en sodi=sal). Els humans van començar a prendre més sal (traient-la de mines) només quan van inventar l’agricultura fa 5-10 mil anys i van començar a menjar més plantes i carbohidrats.",
+          "es": "Hace falta 1 o 2 cucharaditas de sal al día si se comen muchas plantas y carbohidratos de tipo almidón (la sal es necesaria para el metabolismo de la glucosa) o si se bebe demasiada agua de mineralización débil (demasiado baja en sodio=sal). Los humanos empezaron a tomar más sal (sacándola de minas) solo cuando inventaron la agricultura hace 5-10 mil años y empezaron a comer más plantas y carbohidratos.",
+          "en": "1 or 2 teaspoons of salt a day are needed if you eat many plants and starch-type carbohydrates (salt is necessary for glucose metabolism) or if you drink too much weakly mineralized water (too low in sodium=salt). Humans started taking more salt (extracting it from mines) only when they invented agriculture 5-10 thousand years ago and started eating more plants and carbohydrates."
+        },
+        {
+          "kind": "h2",
+          "depth": 0,
+          "ca": "Aigua (minerals)",
+          "es": "Agua (minerales)",
+          "en": "Water (minerals)"
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "El nostre cos, com el de la resta d’animals, està adaptat evolutivament a beure aigua de la natura alta en minerals, només en moments esporàdics quan l’aigua està disponible i a aguantar bastantes hores sense beure. Però beure molta aigua d’una botella constantment fa que el cos orini en excés, es desequilibri la hormona “Vasopressin” i es perdin minerals. És bo passar una mica de set o de gana alguns ratos.",
+          "es": "Nuestro cuerpo, como el del resto de animales, está adaptado evolutivamente a beber agua de la naturaleza alta en minerales, solo en momentos esporádicos cuando el agua está disponible y a aguantar bastantes horas sin beber. Pero beber mucha agua de una botella constantemente hace que el cuerpo orine en exceso, se desequilibre la hormona vasopresina y se pierdan minerales. Es bueno pasar un poco de sed o de hambre algunos ratos.",
+          "en": "Our body, like that of other animals, is evolutionarily adapted to drinking mineral-rich water from nature, only at sporadic times when water is available, and to going quite a few hours without drinking. But constantly drinking a lot of water from a bottle makes the body urinate in excess, unbalances the hormone vasopressin and causes loss of minerals. It is good to be a little thirsty or hungry at times."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "A més a més, les aigües embotellades són totes de “mineralització dèbil, baixes en minerals, sobretot en sodi=sal” per motius econòmics (és més barat), no per motius de salut. El nostre cos manté un equilibri entre l’aigua, el sodi i la resta de minerals, el qual es desequilibra al beure massa aigua “desmineralitzada”, provocant dèficit de minerals. Tot i així, les aigües amb gas sí que tenen molts més minerals perquè aquests es conserven millor gràcies al gas (que és saludable i natural). Com més “residuo seco” tingui una aigua millor, senyal que té més minerals.",
+          "es": "Además, las aguas embotelladas son todas de “mineralización débil, bajas en minerales, sobre todo en sodio=sal” por motivos económicos (es más barato), no por motivos de salud. Nuestro cuerpo mantiene un equilibrio entre el agua, el sodio y el resto de minerales, el cual se desequilibra al beber demasiada agua “desmineralizada”, provocando déficit de minerales. Aun así, las aguas con gas sí que tienen muchos más minerales porque estos se conservan mejor gracias al gas (que es saludable y natural). Cuanto más residuo seco tenga un agua mejor, señal de que tiene más minerales.",
+          "en": "In addition, bottled waters are all “weakly mineralized, low in minerals, especially in sodium=salt” for economic reasons (it is cheaper), not for health reasons. Our body maintains a balance between water, sodium and the rest of the minerals, which is thrown off by drinking too much “demineralized” water, causing mineral deficits. Even so, sparkling waters do have many more minerals because these are better preserved thanks to the gas (which is healthy and natural). The higher the dry residue of a water, the better, a sign that it has more minerals."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "Les marques d’aigua amb més minerals són:",
+          "es": "Las marcas de agua con más minerales son:",
+          "en": "The water brands with the most minerals are:"
+        },
+        {
+          "kind": "p",
+          "depth": 1,
+          "ca": "- Amb gas:",
+          "es": "- Con gas:",
+          "en": "- Sparkling:"
+        },
+        {
+          "kind": "li",
+          "depth": 2,
+          "ca": "Altíssimes en Sulfat, Magnesi, Calci: **SanPellegrino**",
+          "es": "Altísimas en Sulfato, Magnesio, Calcio: **SanPellegrino**",
+          "en": "Extremely high in Sulfate, Magnesium, Calcium: **SanPellegrino**"
+        },
+        {
+          "kind": "li",
+          "depth": 2,
+          "ca": "Altíssimes en Bicarbonat, Sodi, Potassi, Silici: **VichyCatalan, CabreiroáConGas**",
+          "es": "Altísimas en Bicarbonato, Sodio, Potasio, Silicio: **VichyCatalan, CabreiroáConGas**",
+          "en": "Extremely high in Bicarbonate, Sodium, Potassium, Silicon: **VichyCatalan, CabreiroáConGas**"
+        },
+        {
+          "kind": "p",
+          "depth": 1,
+          "ca": "- Sense gas:",
+          "es": "- Sin gas:",
+          "en": "- Still:"
+        },
+        {
+          "kind": "li",
+          "depth": 2,
+          "ca": "Altes en Magnesi, Calci, Sulfat: **SolanDeCabras (més), FontVella (menys)**",
+          "es": "Altas en Magnesio, Calcio, Sulfato: **SolanDeCabras (más), FontVella (menos)**",
+          "en": "High in Magnesium, Calcium, Sulfate: **SolanDeCabras (more), FontVella (less)**"
+        },
+        {
+          "kind": "li",
+          "depth": 2,
+          "ca": "Altes en Bicarbonat, Sodi, Potassi, Silici: **Cabreiroá**",
+          "es": "Altas en Bicarbonato, Sodio, Potasio, Silicio: **Cabreiroá**",
+          "en": "High in Bicarbonate, Sodium, Potassium, Silicon: **Cabreiroá**"
+        }
+      ]
+    },
+    {
+      "icon": ":kefir:",
+      "title_ca": "Com fermentar el kefir de llet de forma òptima, ràpida i fàcil",
+      "title_es": "Cómo fermentar el kéfir de leche de forma óptima, rápida y fácil",
+      "title_en": "How to ferment milk kefir optimally, quickly and easily",
+      "blocks": [
+        {
+          "kind": "h2",
+          "depth": 0,
+          "ca": "Bases de la tècnica òptima de fermentació del kefir de llet",
+          "es": "Bases de la técnica óptima de fermentación del kéfir de leche",
+          "en": "Basics of the optimal milk kefir fermentation technique"
+        },
+        {
+          "kind": "h3",
+          "depth": 0,
+          "ca": "Tipus de llet per fermentar kefir",
+          "es": "Tipos de leche para fermentar kéfir",
+          "en": "Types of milk for fermenting kefir"
+        },
+        {
+          "kind": "p",
+          "depth": 0,
+          "ca": "Es pot fermentar la **llet sencera** (no desnatada), tant si és **crua** com **fresca/pasteuritzada** de dues maneres (24-48H a 20-45Cº):",
+          "es": "Se puede fermentar la leche entera (no desnatada), tanto si es cruda como fresca/pasteurizada, de dos maneras (24-48H a 20-45Cº):",
+          "en": "Whole (non-skimmed) milk, whether raw or fresh/pasteurized, can be fermented in two ways (24-48H at 20-45Cº):"
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "Barrejant-la amb nòduls de kefir (anomenats també grans de kefir), que contenen bactèries.",
+          "es": "Mezclándola con nódulos de kéfir (llamados también granos de kéfir), que contienen bacterias.",
+          "en": "By mixing it with kefir grains (also called kefir nodules), which contain bacteria."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "Barrejant-la amb una mica de kefir de llet ja fermentada prèviament (mètode backslopping), que conté bactèries.",
+          "es": "Mezclándola con un poco de kéfir de leche ya fermentada previamente (método backslopping), que contiene bacterias.",
+          "en": "By mixing it with a little milk kefir that has already been fermented (backslopping method), which contains bacteria."
+        },
+        {
+          "kind": "p",
+          "depth": 0,
+          "ca": "La llet anomenada “**crua**” conté enzimes i bactèries beneficioses pròpies de la llet. Per això la llet crua és més saludable, fàcil de digerir i es pot fermentar per si sola sense necessitat de barrejar-la amb nòduls o una mica de kefir.",
+          "es": "La leche llamada “**cruda**” contiene enzimas y bacterias beneficiosas propias de la leche. Por eso la leche cruda es más saludable, fácil de digerir y puede fermentar por sí sola sin necesidad de mezclarla con nódulos o un poco de kéfir.",
+          "en": "Milk called “**raw**” contains enzymes and beneficial bacteria native to the milk. That is why raw milk is healthier, easier to digest and can ferment on its own without needing to be mixed with grains or a little kefir."
+        },
+        {
+          "kind": "p",
+          "depth": 0,
+          "ca": "La llet anomenada “**fresca**” està pasteuritzada (escalfada) a 75Cº durant mínim 15 segons, lo qual elimina a algunes enzimes i a la majoria de bactèries beneficioses de la llet. Això ho fan per evitar que alguna bactèria perjudicial pogués fer malbé la llet, ja que a la majoria de granges, les vaques tenen mala salut degut a les males condicions de vida i d'higiene. Per això, només venen llet crua les granges més ecològiques amb vaques sanes que no tenen risc d’infeccions. La llet fresca només pot fermentar si se li introdueixen noves bactèries, barrejant-la amb nòduls de kefir o amb kefir ja fermentat,",
+          "es": "La leche llamada “**fresca**” está pasteurizada (calentada) a 75Cº durante mínimo 15 segundos, lo cual elimina algunas enzimas y a la mayoría de bacterias beneficiosas de la leche. Esto lo hacen para evitar que alguna bacteria perjudicial pudiera estropear la leche, ya que en la mayoría de granjas, las vacas tienen mala salud debido a las malas condiciones de vida y de higiene. Por eso, solo venden leche cruda las granjas más ecológicas con vacas sanas que no tienen riesgo de infecciones. La leche fresca solo puede fermentar si se le introducen nuevas bacterias, mezclándola con nódulos de kéfir o con kéfir ya fermentado,",
+          "en": "Milk called “**fresh**” is pasteurized (heated) at 75Cº for at least 15 seconds, which eliminates some enzymes and most of the beneficial bacteria in the milk. They do this to prevent any harmful bacteria from spoiling the milk, since on most farms the cows are in poor health due to poor living and hygiene conditions. That is why only the most organic farms, with healthy cows that have no risk of infections, sell raw milk. Fresh milk can only ferment if new bacteria are introduced, by mixing it with kefir grains or with already fermented kefir,"
+        },
+        {
+          "kind": "p",
+          "depth": 0,
+          "ca": "La llet anomenada “**UHT**” està escalfada a “Ultra High Temperature”, cosa que fa que duri més sense caducar però també dificulta la fermentació i la digestió perquè s’han eliminat totes les enzimes beneficioses, juntament amb les bactèries. Per això és millor no beure’n ni tampoc utilitzar-la per fermentar, encara que sigui ecològica.",
+          "es": "La leche llamada “**UHT**” está calentada a “Ultra High Temperature”, lo que hace que dure más sin caducar pero también dificulta la fermentación y la digestión porque se han eliminado todas las enzimas beneficiosas, junto con las bacterias. Por eso es mejor no beberla ni tampoco utilizarla para fermentar, aunque sea ecológica.",
+          "en": "Milk called “**UHT**” is heated to Ultra High Temperature, which makes it last longer without expiring but also makes fermentation and digestion harder because all the beneficial enzymes have been eliminated, along with the bacteria. That is why it is better neither to drink it nor to use it for fermenting, even if it is organic."
+        },
+        {
+          "kind": "p",
+          "depth": 0,
+          "ca": "Es pot comprar llet fresca/pasteuritzada a molts supermercats, però hem de fixar-nos que en la etiqueta no posi UHT, ha de posar “fresca” o “pasteuritzada” explícitament, sinó ho posa, és UHT, encara que sigui ecològica (a vegades ho posen a la part de darrera de l’etiqueta). A més a més, la llet fresca es ven sempre refrigerada, a diferència de la UHT.",
+          "es": "Se puede comprar leche fresca/pasteurizada en muchos supermercados, pero tenemos que fijarnos en que en la etiqueta no ponga UHT, debe poner “fresca” o “pasteurizada” explícitamente, si no lo pone, es UHT, aunque sea ecológica (a veces lo ponen en la parte de atrás de la etiqueta). Además, la leche fresca se vende siempre refrigerada, a diferencia de la UHT.",
+          "en": "Fresh/pasteurized milk can be bought in many supermarkets, but we must check that the label does not say UHT; it must explicitly say “fresh” or “pasteurized”, and if it doesn't, it is UHT, even if it is organic (sometimes it is written on the back of the label). In addition, fresh milk is always sold refrigerated, unlike UHT."
+        },
+        {
+          "kind": "p",
+          "depth": 0,
+          "ca": "[https://www.sorliclic.com/es/p/leche-entera-fresca-botella-1l-alteza/240971](https://www.sorliclic.com/es/p/leche-entera-fresca-botella-1l-alteza/240971)",
+          "es": "[https://www.sorliclic.com/es/p/leche-entera-fresca-botella-1l-alteza/240971](https://www.sorliclic.com/es/p/leche-entera-fresca-botella-1l-alteza/240971)",
+          "en": "[https://www.sorliclic.com/es/p/leche-entera-fresca-botella-1l-alteza/240971](https://www.sorliclic.com/es/p/leche-entera-fresca-botella-1l-alteza/240971)"
+        },
+        {
+          "kind": "p",
+          "depth": 0,
+          "ca": "[https://www.ametllerorigen.com/es/leche-fresca-entera-a2-llet-llet-15l/59549.html](https://www.ametllerorigen.com/es/leche-fresca-entera-a2-llet-llet-15l/59549.html)",
+          "es": "[https://www.ametllerorigen.com/es/leche-fresca-entera-a2-llet-llet-15l/59549.html](https://www.ametllerorigen.com/es/leche-fresca-entera-a2-llet-llet-15l/59549.html)",
+          "en": "[https://www.ametllerorigen.com/es/leche-fresca-entera-a2-llet-llet-15l/59549.html](https://www.ametllerorigen.com/es/leche-fresca-entera-a2-llet-llet-15l/59549.html)"
+        },
+        {
+          "kind": "p",
+          "depth": 0,
+          "ca": "L’única manera de comprar llet crua a un preu assequible (1€ litre), és anant a granges properes: Buscar “granja” a google maps, fixar-se en les que són de vaques, trucar i preguntar si venen llet crua:",
+          "es": "La única manera de comprar leche cruda a un precio asequible (1€ el litro) es yendo a granjas cercanas: Buscar “granja” en Google Maps, fijarse en las que son de vacas, llamar y preguntar si venden leche cruda:",
+          "en": "The only way to buy raw milk at an affordable price (1€ per litre) is by going to nearby farms: Search for “farm” on Google Maps, look at the ones with cows, call and ask whether they sell raw milk:"
+        },
+        {
+          "kind": "p",
+          "depth": 0,
+          "ca": "[Granja El Prat](https://maps.app.goo.gl/Ndn9gmHBwaWMtrUS9)",
+          "es": "[Granja El Prat](https://maps.app.goo.gl/Ndn9gmHBwaWMtrUS9)",
+          "en": "[Granja El Prat](https://maps.app.goo.gl/Ndn9gmHBwaWMtrUS9)"
+        },
+        {
+          "kind": "p",
+          "depth": 0,
+          "ca": "[Cal Carlot Sat](https://maps.app.goo.gl/Tjf7udVLBW28WiSK9)",
+          "es": "[Cal Carlot Sat](https://maps.app.goo.gl/Tjf7udVLBW28WiSK9)",
+          "en": "[Cal Carlot Sat](https://maps.app.goo.gl/Tjf7udVLBW28WiSK9)"
+        },
+        {
+          "kind": "h3",
+          "depth": 0,
+          "ca": "Nòduls o grans de kefir",
+          "es": "Nódulos o granos de kéfir",
+          "en": "Kefir grains"
+        },
+        {
+          "kind": "p",
+          "depth": 0,
+          "ca": "Els nòduls de kefir són com una “fàbrica de bactèries bones”, les quals s’alimenten principalment de lactosa. També són comestibles i saludables, però ens interessa reaprofitar-los constantment perquè afegint nòduls de kefir dins la llet, fa que s’incrementi el número de bactèries beneficioses, accelerant el procés de fermentació que minimitza la lactosa (sobretot en cas d’utilitzar llet pasteuritzada enlloc de crua). Així necessitarem menys dies de fermentació per aconseguir un kefir òptim sense lactosa.",
+          "es": "Los nódulos de kéfir son como una “fábrica de bacterias buenas”, las cuales se alimentan principalmente de lactosa. También son comestibles y saludables, pero nos interesa reaprovecharlos constantemente porque al añadir nódulos de kéfir a la leche se incrementa el número de bacterias beneficiosas, acelerando el proceso de fermentación que minimiza la lactosa (sobre todo en caso de utilizar leche pasteurizada en lugar de cruda). Así necesitaremos menos días de fermentación para conseguir un kéfir óptimo sin lactosa.",
+          "en": "Kefir grains are like a “factory of good bacteria”, which feed mainly on lactose. They are also edible and healthy, but we want to reuse them constantly because adding kefir grains to the milk increases the number of beneficial bacteria, speeding up the fermentation process that minimizes lactose (especially when using pasteurized milk instead of raw). That way we need fewer days of fermentation to get an optimal lactose-free kefir."
+        },
+        {
+          "kind": "p",
+          "depth": 0,
+          "ca": "De totes formes, un cop hem introduït nòduls de kefir dins la llet, les bactèries dels nòduls hauran migrat a la llet i s’hauran reproduït al cap d’unes hores. Per tant, encara que després extraiem els nòduls de la llet, aquesta continuarà tenint totes les bactèries dels nòduls amb capacitat de reproducció. Així es pot mantenir viva una colònia de bactèries del kefir aprofitant sempre una mica del kefir anterior per fermentar el següent kefir, inclús sense seguir fent servir els nòduls.",
+          "es": "De todas formas, una vez hemos introducido nódulos de kéfir en la leche, las bacterias de los nódulos habrán migrado a la leche y se habrán reproducido al cabo de unas horas. Por lo tanto, aunque después extraigamos los nódulos de la leche, esta seguirá teniendo todas las bacterias de los nódulos con capacidad de reproducción. Así se puede mantener viva una colonia de bacterias del kéfir aprovechando siempre un poco del kéfir anterior para fermentar el siguiente kéfir, incluso sin seguir utilizando los nódulos.",
+          "en": "Anyway, once we have put kefir grains into the milk, the bacteria in the grains will have migrated to the milk and reproduced after a few hours. Therefore, even if we later remove the grains from the milk, it will keep all the bacteria from the grains, able to reproduce. This way a colony of kefir bacteria can be kept alive by always using a little of the previous kefir to ferment the next one, even without continuing to use the grains."
+        },
+        {
+          "kind": "p",
+          "depth": 0,
+          "ca": "Si hem de deixar de prendre kefir durant un temps, els nòduls s’han de guardar amb una miqueta de llet/kefir perquè puguin seguir alimentant-se i sobreviure, preferiblement dins la nevera perquè les bactèries quedin “adormides”. Tot i així, possiblement els nòduls poden sobreviure si estan pocs dies sense llet.",
+          "es": "Si tenemos que dejar de tomar kéfir durante un tiempo, los nódulos se deben guardar con un poquito de leche/kéfir para que puedan seguir alimentándose y sobrevivir, preferiblemente dentro de la nevera para que las bacterias queden “dormidas”. Aun así, posiblemente los nódulos pueden sobrevivir si están pocos días sin leche.",
+          "en": "If we have to stop taking kefir for a while, the grains must be kept with a little milk/kefir so they can keep feeding and survive, preferably in the fridge so the bacteria go “dormant”. Even so, the grains can possibly survive a few days without milk."
+        },
+        {
+          "kind": "p",
+          "depth": 0,
+          "ca": "Es poden adquirir “nòduls/grans de kefir” de dues maneres",
+          "es": "Los “nódulos/granos de kéfir” se pueden adquirir de dos maneras",
+          "en": "Kefir “nodules/grains” can be obtained in two ways"
+        },
+        {
+          "kind": "p",
+          "depth": 0,
+          "ca": "→ Anar a recollir-los d’algú que els regali en grups de facebook de compartició de nòduls d’Espanya (buscant als missatges del grup, quasi sempre hi ha algú que n’ofereixi pels voltants de Barcelona)",
+          "es": "→ Ir a recogerlos de alguien que los regale en grupos de Facebook de intercambio de nódulos de España (buscando en los mensajes del grupo, casi siempre hay alguien que ofrece por los alrededores de Barcelona)",
+          "en": "→ Go and pick them up from someone who gives them away in Facebook kefir-grain sharing groups in Spain (searching the group's messages, there is almost always someone offering them around Barcelona)"
+        },
+        {
+          "kind": "p",
+          "depth": 0,
+          "ca": "[https://www.facebook.com/groups/5461547560618357](https://www.facebook.com/groups/5461547560618357)",
+          "es": "[https://www.facebook.com/groups/5461547560618357](https://www.facebook.com/groups/5461547560618357)",
+          "en": "[https://www.facebook.com/groups/5461547560618357](https://www.facebook.com/groups/5461547560618357)"
+        },
+        {
+          "kind": "p",
+          "depth": 0,
+          "ca": "[https://www.facebook.com/groups/243840779324287](https://www.facebook.com/groups/243840779324287)",
+          "es": "[https://www.facebook.com/groups/243840779324287](https://www.facebook.com/groups/243840779324287)",
+          "en": "[https://www.facebook.com/groups/243840779324287](https://www.facebook.com/groups/243840779324287)"
+        },
+        {
+          "kind": "p",
+          "depth": 0,
+          "ca": "→ Comprar online (vigilar que no siguin deshidratats):",
+          "es": "→ Comprar online (vigilar que no sean deshidratados):",
+          "en": "→ Buy online (make sure they are not dehydrated):"
+        },
+        {
+          "kind": "p",
+          "depth": 0,
+          "ca": "[https://www.amazon.es/Nodulos-Frescos-Instrucciones-Recetas-asesoramiento/dp/B014STPCR4/](https://www.amazon.es/Nodulos-Frescos-Instrucciones-Recetas-asesoramiento/dp/B014STPCR4/)",
+          "es": "[https://www.amazon.es/Nodulos-Frescos-Instrucciones-Recetas-asesoramiento/dp/B014STPCR4/](https://www.amazon.es/Nodulos-Frescos-Instrucciones-Recetas-asesoramiento/dp/B014STPCR4/)",
+          "en": "[https://www.amazon.es/Nodulos-Frescos-Instrucciones-Recetas-asesoramiento/dp/B014STPCR4/](https://www.amazon.es/Nodulos-Frescos-Instrucciones-Recetas-asesoramiento/dp/B014STPCR4/)"
+        },
+        {
+          "kind": "h3",
+          "depth": 0,
+          "ca": "Sinerèsis i acidesa (kefir vs iogurt)",
+          "es": "Sinéresis y acidez (kéfir vs yogur)",
+          "en": "Syneresis and acidity (kefir vs yogurt)"
+        },
+        {
+          "kind": "p",
+          "depth": 0,
+          "ca": "Quan la llet fermenta i s’acidifica correctament, es produeix la** separació entre la quallada (part cremosa) i el “suero” (líquid)**. Aquest és un procés totalment normal que es coneix com a **sinerèsis**, la qual pot ser més o menys intensa depenent de la tècnica de fermentació i el tipus de bactèries dominants.",
+          "es": "Cuando la leche fermenta y se acidifica correctamente, se produce la** separación entre la cuajada (parte cremosa) y el suero (líquido)**. Este es un proceso totalmente normal que se conoce como **sinéresis**, la cual puede ser más o menos intensa dependiendo de la técnica de fermentación y del tipo de bacterias dominantes.",
+          "en": "When milk ferments and acidifies properly, the** separation between the curd (creamy part) and the whey (liquid)** occurs. This is a completely normal process known as **syneresis**, which can be more or less intense depending on the fermentation technique and the type of dominant bacteria."
+        },
+        {
+          "kind": "p",
+          "depth": 0,
+          "ca": "Tot i així, la fermentació del **iogurt** no produeix sinerèsis perquè s’ha bullit la llet a 80Cº durant 30 minuts, cosa que ha “transformat” les proteïnes làctiques que causen la sinerèsis, però per contra, també s’ha “eliminat” a totes les bactèries i enzimes beneficioses de la llet i que ajuden a fermentar o digerir la lactosa. Per això el **kèfir** ben fermentat és més saludable que el iogurt, perquè té menys lactosa i més varietat de bactèries i enzimes.",
+          "es": "Aun así, la fermentación del **yogur** no produce sinéresis porque se ha hervido la leche a 80Cº durante 30 minutos, lo que ha “transformado” las proteínas lácteas que causan la sinéresis, pero por el contrario, también se han “eliminado” todas las bacterias y enzimas beneficiosas de la leche que ayudan a fermentar o digerir la lactosa. Por eso el **kéfir** bien fermentado es más saludable que el yogur, porque tiene menos lactosa y más variedad de bacterias y enzimas.",
+          "en": "Even so, **yogurt** fermentation does not produce syneresis because the milk has been boiled at 80Cº for 30 minutes, which has “transformed” the milk proteins that cause syneresis, but on the other hand, it has also “eliminated” all the beneficial bacteria and enzymes in the milk that help ferment or digest lactose. That is why well-fermented **kefir** is healthier than yogurt, because it has less lactose and more variety of bacteria and enzymes."
+        },
+        {
+          "kind": "h3",
+          "depth": 0,
+          "ca": "Tècnica sub-òptima de fermentació amb més acidesa i sinerèsis",
+          "es": "Técnica sub-óptima de fermentación con más acidez y sinéresis",
+          "en": "Sub-optimal fermentation technique with more acidity and syneresis"
+        },
+        {
+          "kind": "p",
+          "depth": 0,
+          "ca": "Quan la sinerèsis és massa intensa, la quallada queda massa coagulada, fent que la separació amb el suero sigui irreversible (encara que es torni a remenar) i sigui més difícil de beure tot junt. Això també fa que el suero del kèfir es torni massa àcid i s’hagi de consumir en quantitats més petites o diluït amb altres aliments. Tot i així, continua sent saludable però pot causar més gasos perquè l’alta acidesa ha impedit que les bactèries acabin de fermentar tota la lactosa.",
+          "es": "Cuando la sinéresis es demasiado intensa, la cuajada queda demasiado coagulada, haciendo que la separación con el suero sea irreversible (aunque se vuelva a remover) y sea más difícil de beber todo junto. Esto también hace que el suero del kéfir se vuelva demasiado ácido y deba consumirse en cantidades más pequeñas o diluido con otros alimentos. Aun así, sigue siendo saludable pero puede causar más gases porque la alta acidez ha impedido que las bacterias acaben de fermentar toda la lactosa.",
+          "en": "When syneresis is too intense, the curd becomes too coagulated, making the separation from the whey irreversible (even if stirred again) and harder to drink all together. This also makes the kefir whey become too acidic and have to be consumed in smaller amounts or diluted with other foods. Even so, it is still healthy but can cause more gas because the high acidity has prevented the bacteria from finishing fermenting all the lactose."
+        },
+        {
+          "kind": "p",
+          "depth": 0,
+          "ca": "Això acostuma a passar quan es **fermenta la llet (crua o pasteuritzada) sense barrejar-la amb kefir de llet ja fermentada**, només utilitzant nòduls de kefir en cas de llet pasteuritzada o sense nòduls en cas de llet crua. Llavors es produeix una una fermentació sub-òptima perquè la fermentació estarà dominada per bactèries “noves” que acidifiquen la llet molt ràpidament.",
+          "es": "Esto suele pasar cuando se **fermenta la leche (cruda o pasteurizada) sin mezclarla con kéfir de leche ya fermentada**, utilizando solo nódulos de kéfir en caso de leche pasteurizada o sin nódulos en caso de leche cruda. Entonces se produce una fermentación sub-óptima porque la fermentación estará dominada por bacterias “nuevas” que acidifican la leche muy rápidamente.",
+          "en": "This usually happens when **milk (raw or pasteurized) is fermented without mixing it with already fermented milk kefir**, using only kefir grains in the case of pasteurized milk or no grains in the case of raw milk. Then a sub-optimal fermentation occurs because the fermentation will be dominated by “new” bacteria that acidify the milk very quickly."
+        },
+        {
+          "kind": "h3",
+          "depth": 0,
+          "ca": "Tècnica òptima de fermentació amb menys acidesa i sinerèsis (backslopping)",
+          "es": "Técnica óptima de fermentación con menos acidez y sinéresis (backslopping)",
+          "en": "Optimal fermentation technique with less acidity and syneresis (backslopping)"
+        },
+        {
+          "kind": "p",
+          "depth": 0,
+          "ca": "Quan la sinerèsis és més suau, la separació entre la quallada i el suero és reversible simplement tornant-ho a remenar bé, fet que permet una acidificació menys intensa i una textura més uniforme i més fàcil de beure.",
+          "es": "Cuando la sinéresis es más suave, la separación entre la cuajada y el suero es reversible simplemente volviéndolo a remover bien, lo que permite una acidificación menos intensa y una textura más uniforme y más fácil de beber.",
+          "en": "When syneresis is milder, the separation between the curd and the whey is reversible simply by stirring it well again, which allows a less intense acidification and a more uniform texture that is easier to drink."
+        },
+        {
+          "kind": "p",
+          "depth": 0,
+          "ca": "El mètode **backslopping** (tradicional) consisteix en **fermentar la llet barrejant-la amb una mica de kefir de llet ja fermentada** prèviament (sense netejar el pot), així aconseguirem que les bactèries de la fermentació vagin “evolucionant” convertint-se en bactèries capaces de produir les molècules EPS (ExoPolySaccharides), les quals ajuden a “amortiguar/absorbir” l’acidesa, ajudant a que la fermentació de la lactosa avanci sense que el kefir es torni massa àcid. Això també reduirà la sinerèsis (separació del “suero” i la quallada).",
+          "es": "El métodod **backslopping** (tradicional) consiste en **fermentar la leche mezclándola con un poco de kéfir de leche ya fermentada** previamente (sin limpiar el bote), así conseguiremos que las bacterias de la fermentación vayan “evolucionando” convirtiéndose en bacterias capaces de producir las moléculas EPS (ExoPolySaccharides), las cuales ayudan a amortiguar/absorber la acidez, ayudando a que la fermentación de la lactosa avance sin que el kéfir se vuelva demasiado ácido. Esto también reducirá la sinéresis (separación del suero y la cuajada).",
+          "en": "The **backslopping** method (traditional) consists on **fermenting milk by mixing it with a little milk kefir that has already been fermented** (without cleaning the jar), this way the fermentation bacteria will gradually “evolve” into bacteria capable of producing EPS molecules (ExoPolySaccharides), which help buffer/absorb the acidity, helping the lactose fermentation advance without the kefir becoming too acidic. This will also reduce syneresis (separation of the whey and the curd)."
+        },
+        {
+          "kind": "p",
+          "depth": 0,
+          "ca": "Si inicialment no es disposa de kefir prèviament fermentat, simplement s’ha de realitzar una primera fermentació menys òptima fent servir només nòduls de kefir amb llet pasteuritzada o crua. Un cop aquesta primera fermentació s’hagi completat, ja es pot utilitzar aquesta llet fermentada (que tindrà més sinerèsis i serà més àcida) per fermentar la següent tanda de llet (que ja tindrà menys sinerèsis i serà menys àcida), i així successivament. També es pot provar d’inicialitzar la fermentació de la llet utilitzant kefir comprat del supermercat, sempre que sigui natural, ecològic, no desnatat i sense additius.",
+          "es": "Si inicialmente no se dispone de kéfir previamente fermentado, simplemente se debe realizar una primera fermentación menos óptima utilizando solo nódulos de kéfir con leche pasteurizada o cruda. Una vez completada esta primera fermentación, ya se puede utilizar esa leche fermentada (que tendrá más sinéresis y será más ácida) para fermentar la siguiente tanda de leche (que ya tendrá menos sinéresis y será menos ácida), y así sucesivamente. También se puede probar a iniciar la fermentación de la leche utilizando kéfir comprado en el supermercado, siempre que sea natural, ecológico, no desnatado y sin aditivos.",
+          "en": "If you do not initially have previously fermented kefir, simply carry out a first, less optimal fermentation using only kefir grains with pasteurized or raw milk. Once this first fermentation is complete, you can use that fermented milk (which will have more syneresis and be more acidic) to ferment the next batch of milk (which will have less syneresis and be less acidic), and so on. You can also try starting the fermentation with kefir bought at the supermarket, as long as it is natural, organic, non-skimmed and additive-free."
+        },
+        {
+          "kind": "h3",
+          "depth": 0,
+          "ca": "Pots de vidre que deixin escapar el gas de la fermentació",
+          "es": "Botes de vidrio que dejen escapar el gas de la fermentación",
+          "en": "Glass jars that let the fermentation gas escape"
+        },
+        {
+          "kind": "p",
+          "depth": 0,
+          "ca": "Utilitzar sempre **pots de vidre**, ja que l’acidesa de la fermentació en contacte amb el plàstic, genera microplàstics.",
+          "es": "Utilizar siempre **botes de vidrio**, ya que la acidez de la fermentación en contacto con el plástico genera microplásticos.",
+          "en": "Always use **glass jars**, since the acidity of the fermentation in contact with plastic generates microplastics."
+        },
+        {
+          "kind": "p",
+          "depth": 0,
+          "ca": "**No tapar el pot amb tapes de metall** (que venen per defecte al comprar els pots), ja que la humitat i l’acidesa fan que es rovelli i pugui contaminar el ferment. Es pot fer servir tapes de metall només durant unes hores per transportar-lo, sempre hi quan no estigui rovellada. Les tapes de metall s’han d’assecar molt bé sempre després de rentar-les, perquè no es rovellin. Es pot utilitzar utensilis de metall com cullera o colador sense problemes.",
+          "es": "**No tapar el bote con tapas de metal** (que vienen por defecto al comprar los botes), ya que la humedad y la acidez hacen que se oxide y pueda contaminar el fermento. Se pueden usar tapas de metal solo durante unas horas para transportarlo, siempre y cuando no esté oxidada. Las tapas de metal se deben secar muy bien siempre después de lavarlas, para que no se oxiden. Se pueden utilizar utensilios de metal como cuchara o colador sin problemas.",
+          "en": "**Do not cover the jar with metal lids** (which come by default when buying the jars), since humidity and acidity make them rust and can contaminate the ferment. Metal lids can be used only for a few hours to transport it, as long as they are not rusty. Metal lids must always be dried very well after washing, so they do not rust. Metal utensils such as a spoon or strainer can be used without problems."
+        },
+        {
+          "kind": "p",
+          "depth": 0,
+          "ca": "Durant la fermentació, el pot de kefir ha de tenir una tapa que **deixi escapar el gas (diòxid de carboni) produït per la fermentació** i eviti que la pressió del gas trenqui el pot. Per tant lo més comú i pràctic és utilitzar un **paper de cuina**, tovalló o “**tela filtrante de algodón**” de tipus muselina o cheesecloth, subjectat **amb una goma** per tapar el pot i evitar que hi entrin insectes o pols. També es podria utilitzar una tapa que no es rovelli, de plàstic o d’acer inoxidable (que són més cares) tapada sense “apretar” perquè deixi escapar el gas, però no és necessari.",
+          "es": "Durante la fermentación, el bote de kéfir debe tener una tapa que **deje escapar el gas (dióxido de carbono) producido por la fermentación** y evite que la presión del gas rompa el bote. Por lo tanto lo más común y práctico es utilizar un **papel de cocina**, servilleta o **tela filtrante de algodón** de tipo muselina o cheesecloth, sujetado **con una goma** para tapar el bote y evitar que entren insectos o polvo. También se podría utilizar una tapa que no se oxide, de plástico o de acero inoxidable (que son más caras) tapada sin apretar para que deje escapar el gas, pero no es necesario.",
+          "en": "During fermentation, the kefir jar must have a lid that **lets the gas (carbon dioxide) produced by the fermentation escape** and prevents the gas pressure from breaking the jar. Therefore the most common and practical option is to use a **paper towel**, napkin or **cotton filter cloth** such as muslin or cheesecloth, held on **with a rubber band** to cover the jar and keep insects or dust out. A lid that does not rust, made of plastic or stainless steel (which are more expensive), placed on without tightening so that the gas can escape, could also be used, but it is not necessary."
+        },
+        {
+          "kind": "p",
+          "depth": 0,
+          "ca": "Si es fermenta amb nòduls de kefir, lo més pràctic és utilitzar un mínim de **3 pots de 2 litres **o **4 pots de 1,5 litres**, preferiblement amb tamany de tapa estàndard “de boca ancha 8,2 cm”, així si les tapes es rovellen, se'n poden comprar de noves del mateix tamany.",
+          "es": "Si se fermenta con nódulos de kéfir, lo más práctico es utilizar un mínimo de **3 botes de 2 litros **o **4 botes de 1,5 litros**, preferiblemente con tamaño de tapa estándar de boca ancha 8,2 cm, así si las tapas se oxidan, se pueden comprar nuevas del mismo tamaño.",
+          "en": "If fermenting with kefir grains, the most practical option is to use a minimum of **3 jars of 2 litres **or **4 jars of 1.5 litres**, preferably with a standard wide-mouth lid size of 8.2 cm, so that if the lids rust, new ones of the same size can be bought."
+        },
+        {
+          "kind": "p",
+          "depth": 0,
+          "ca": "[https://www.amazon.es/dp/B0FHVP2W95/](https://www.amazon.es/dp/B0FHVP2W95/)",
+          "es": "[https://www.amazon.es/dp/B0FHVP2W95/](https://www.amazon.es/dp/B0FHVP2W95/)",
+          "en": "[https://www.amazon.es/dp/B0FHVP2W95/](https://www.amazon.es/dp/B0FHVP2W95/)"
+        },
+        {
+          "kind": "p",
+          "depth": 0,
+          "ca": "[https://www.amazon.es/Bormioli-Bote-Tapa-transparente-Paquete/dp/B0DS27T799/](https://www.amazon.es/Bormioli-Bote-Tapa-transparente-Paquete/dp/B0DS27T799/)",
+          "es": "[https://www.amazon.es/Bormioli-Bote-Tapa-transparente-Paquete/dp/B0DS27T799/](https://www.amazon.es/Bormioli-Bote-Tapa-transparente-Paquete/dp/B0DS27T799/)",
+          "en": "[https://www.amazon.es/Bormioli-Bote-Tapa-transparente-Paquete/dp/B0DS27T799/](https://www.amazon.es/Bormioli-Bote-Tapa-transparente-Paquete/dp/B0DS27T799/)"
+        },
+        {
+          "kind": "p",
+          "depth": 0,
+          "ca": "Amb aquests 3 o 4 pots, podem comprar un pack de 6 litres de llet pasteuritzada o crua i omplir-los quasi tots per fermentar a la vegada fora de la nevera. La llet que no hi càpiga als pots, la guardem de moment a la nevera. D’aquesta manera en un dels pots hi posarem tots els nòduls de kefir i més quantitat del kefir ja fermentat prèviament, perquè fermenti més ràpidament i ens el poguem beure el primer. En els altres pots, hi barrejarem la llet amb només una mica de kefir ja fermentat, perquè de moment fermenti més lentament. Gràcies a aquesta tècnica òptima de fermentació (la tradicional), es pot deixar els pots de kefir fermentant durant molts dies sense que es facin malbé ni que es tornin massa àcids. Un cop el primer pot ja hagi fermentat, traslladarem els nòduls de kefir d’un pot a l’altre seguint els passos descrits a continuació.",
+          "es": "Con estos 3 o 4 botes, podemos comprar un pack de 6 litros de leche pasteurizada o cruda y llenarlos casi todos para fermentar a la vez fuera de la nevera. La leche que no quepa en los botes, la guardamos de momento en la nevera. De esta manera en uno de los botes pondremos todos los nódulos de kéfir y más cantidad del kéfir ya fermentado previamente, para que fermente más rápidamente y podamos bebernos el primero. En los otros botes, mezclaremos la leche con solo un poco de kéfir ya fermentado, para que de momento fermente más lentamente. Gracias a esta técnica óptima de fermentación (la tradicional), se pueden dejar los botes de kéfir fermentando durante muchos días sin que se estropeen ni que se vuelvan demasiado ácidos. Una vez el primer bote ya haya fermentado, trasladaremos los nódulos de kéfir de un bote al otro siguiendo los pasos descritos a continuación.",
+          "en": "With these 3 or 4 jars, we can buy a 6-litre pack of pasteurized or raw milk and fill almost all of them to ferment at the same time outside the fridge. The milk that does not fit in the jars is kept in the fridge for now. This way, in one of the jars we will put all the kefir grains and a larger amount of the previously fermented kefir, so that it ferments faster and we can drink it first. In the other jars, we will mix the milk with only a little already fermented kefir, so that for now it ferments more slowly. Thanks to this optimal fermentation technique (the traditional one), the kefir jars can be left fermenting for many days without spoiling or becoming too acidic. Once the first jar has fermented, we will move the kefir grains from one jar to the other following the steps described below."
+        },
+        {
+          "kind": "h2",
+          "depth": 0,
+          "ca": "Passos per la fermentació del kefir de llet",
+          "es": "Pasos para la fermentación del kéfir de leche",
+          "en": "Steps for fermenting milk kefir"
+        },
+        {
+          "kind": "p",
+          "depth": 0,
+          "ca": "Barrejar la llet no fermentada amb un 10-20% de kefir de llet prèviament fermentada en varis pots de vidre (millor de 1,5L), reutilitzats de la fermentació prèvia sense netejar-los. En un o dos d’aquests pots, introduir-hi nòduls de kefir, en la resta no cal. Deixar-ho **fermentar mínim 24 hores** (no hi ha màxim), millor entre 20 i 45 Cº dins el forn (amb el ventilador activat i un termòmetre a dins) o amb una estoreta o caixa d’escalfament. Com més temperatura fins a 45Cº, més ràpid anirà la fermentació.",
+          "es": "Mezclar la leche no fermentada con un 10-20% de kéfir de leche previamente fermentada en varios botes de vidrio (mejor de 1,5L), reutilizados de la fermentación previa sin limpiarlos. En uno o dos de estos botes, introducir nódulos de kéfir, en el resto no hace falta. Dejarlo **fermentar mínimo 24 horas** (no hay máximo), mejor entre 20 y 45 Cº dentro del horno (con el ventilador activado y un termómetro dentro) o con una esterilla o caja de calentamiento. Cuanta más temperatura hasta 45Cº, más rápido irá la fermentación.",
+          "en": "Mix the unfermented milk with 10-20% of previously fermented milk kefir in several glass jars (preferably 1.5L), reused from the previous fermentation without cleaning them. In one or two of these jars, add kefir grains; the rest don't need them. Leave it to **ferment for at least 24 hours** (there is no maximum), preferably between 20 and 45 Cº inside the oven (with the fan on and a thermometer inside) or with a heating mat or box. The higher the temperature up to 45Cº, the faster the fermentation will go."
+        },
+        {
+          "kind": "p",
+          "depth": 0,
+          "ca": "Al cap de 24 o 48 hores (o més), quan s’hagi produït una certa separació entre el líquid (suero) i la part cremosa (quallada), agafar el pot on hi havíem afegit nòduls de kefir i un pot on no els havíem afegit. Llavors transferirem els nòduls d’un pot a l’altre seguint aquests passos:",
+          "es": "Al cabo de 24 o 48 horas (o más), cuando se haya producido una cierta separación entre el líquido (suero) y la parte cremosa (cuajada), coger el bote donde habíamos añadido nódulos de kéfir y un bote donde no los habíamos añadido. Entonces transferiremos los nódulos de un bote al otro siguiendo estos pasos:",
+          "en": "After 24 or 48 hours (or more), when a certain separation has occurred between the liquid (whey) and the creamy part (curd), take the jar where we added kefir grains and a jar where we didn't. Then we will transfer the grains from one jar to the other following these steps:"
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "Remenar bé amb una cullera grossa els dos pots per tornar a ajuntar la quallada amb el suero.",
+          "es": "Remover bien con una cuchara grande los dos botes para volver a juntar la cuajada con el suero.",
+          "en": "Stir both jars well with a large spoon to join the curd and the whey back together."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "Colar la llet fermentada (kefir) que conté els nòduls en un pot de cuina fent servir un colador gran “de malla gruesa” amb forats més aviat amples i d’acer inoxidable. Mentre s’aboca el kefir en el pot de cuina a través del colador, utilitzar una cullera grossa per anar “rascant” la superfície del colador i permetent que el kefir es coli amb més facilitat, fent que ens nòduls quedin atrapats al colador. Acabar apretant els nòduls de kefir contra el colador (no es fan malbé si s’aixafen) perquè s’acabi d’escórrer tota la llet.",
+          "es": "Colar la leche fermentada (kéfir) que contiene los nódulos en un bote de cocina utilizando un colador grande de malla gruesa con agujeros más bien amplios y de acero inoxidable. Mientras se vierte el kéfir en el bote de cocina a través del colador, utilizar una cuchara grande para ir “rascando” la superficie del colador y permitiendo que el kéfir se cuele con más facilidad, haciendo que los nódulos queden atrapados en el colador. Acabar apretando los nódulos de kéfir contra el colador (no se estropean si se aplastan) para que acabe de escurrirse toda la leche.",
+          "en": "Strain the fermented milk (kefir) containing the grains into a kitchen jar using a large coarse-mesh stainless steel strainer with rather wide holes. While pouring the kefir into the kitchen jar through the strainer, use a large spoon to “scrape” the surface of the strainer so the kefir drains more easily, leaving the grains trapped in the strainer. Finish by pressing the kefir grains against the strainer (they are not damaged if squashed) so all the milk drains out."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "Afegir els nòduls dins l’altre pot de llet que havia fermentat sense nòduls i deixar-lo fermentar 24 hores més.",
+          "es": "Añadir los nódulos al otro bote de leche que había fermentado sin nódulos y dejarlo fermentar 24 horas más.",
+          "en": "Add the grains to the other jar of milk that had fermented without grains and leave it to ferment 24 hours more."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "Tornar a afegir la llet colada del pot de cuina en el seu pot original, la qual ja està llesta per consumir i no causarà gasos perquè la lactosa haurà pràcticament desaparegut gràcies a les bactèries de la fermentació.",
+          "es": "Volver a añadir la leche colada del bote de cocina en su bote original, la cual ya está lista para consumir y no causará gases porque la lactosa habrá prácticamente desaparecido gracias a las bacterias de la fermentación.",
+          "en": "Pour the strained milk from the kitchen jar back into its original jar; it is now ready to drink and will not cause gas because the lactose will have practically disappeared thanks to the fermentation bacteria."
+        },
+        {
+          "kind": "p",
+          "depth": 0,
+          "ca": "D’aquesta manera, ens anirem bevent primer el kefir del pot on hi han hagut els nòduls durant almenys 24 hores i anirem movent aquests nòduls cap al següent pot. Finalment, quan s’estigui acabant el kefir, en guardarem sempre com a mínim 1 litre sense consumir per barrejar-lo amb la següent tanda de llet no fermentada, per poder reinicialitzar el procés de fermentació indefinidament.",
+          "es": "De esta manera, nos iremos bebiendo primero el kéfir del bote donde han estado los nódulos durante al menos 24 horas e iremos moviendo esos nódulos hacia el siguiente bote. Finalmente, cuando se esté acabando el kéfir, guardaremos siempre como mínimo 1 litro sin consumir para mezclarlo con la siguiente tanda de leche no fermentada, para poder reinicializar el proceso de fermentación indefinidamente.",
+          "en": "This way, we will drink first the kefir from the jar where the grains have been for at least 24 hours and keep moving those grains to the next jar. Finally, when the kefir is running out, we will always keep at least 1 litre unconsumed to mix with the next batch of unfermented milk, so the fermentation process can be restarted indefinitely."
+        },
+        {
+          "kind": "p",
+          "depth": 0,
+          "ca": "El kefir ben fermentat es pot deixar indefinidament a temperatura ambient, perquè l’acidesa justa produïda per les bactèries beneficioses que ja són majoritàries després de la fermentació, evita que qualsevol fong o bactèria perjudicial pugui proliferar.",
+          "es": "El kéfir bien fermentado se puede dejar indefinidamente a temperatura ambiente, porque la acidez justa producida por las bacterias beneficiosas que ya son mayoritarias tras la fermentación evita que cualquier hongo o bacteria perjudicial pueda proliferar.",
+          "en": "Well-fermented kefir can be left indefinitely at room temperature, because the right level of acidity produced by the beneficial bacteria, which already predominate after fermentation, prevents any harmful fungus or bacteria from proliferating."
+        }
+      ]
+    },
+    {
+      "icon": "🥩 :yogurt: 🍊 🥔",
+      "title_ca": "Dieta variada i òptimament saludable",
+      "title_es": "Dieta variada y óptimamente saludable",
+      "title_en": "Varied and optimally healthy diet",
+      "blocks": [
+        {
+          "kind": "p",
+          "depth": 0,
+          "ca": "Aquesta dieta variada conté carbohidrats per esmorzar i dinar juntament amb un sopar ketogènic (amb grassa, sense carbohidrats). És ideal per persones relativament sanes.",
+          "es": "Esta dieta variada contiene carbohidratos para el desayuno y la comida junto con una cena cetogénica (con grasa, sin carbohidratos). Es ideal para personas relativamente sanas.",
+          "en": "This varied diet contains carbohydrates for breakfast and lunch together with a ketogenic dinner (with fat, without carbohydrates). It is ideal for relatively healthy people."
+        },
+        {
+          "kind": "p",
+          "depth": 0,
+          "ca": "De totes formes, per revertir problemes de salut metabòlica o digestiva, normalment és necessari fer una dieta més keto-carnívora (almenys temporalment), substituint les plantes (carbohidrats) pels següents aliments:",
+          "es": "De todas formas, para revertir problemas de salud metabólica o digestiva, normalmente es necesario hacer una dieta más keto-carnívora (al menos temporalmente), sustituyendo las plantas (carbohidratos) por los siguientes alimentos:",
+          "en": "Anyway, to reverse metabolic or digestive health problems, it is usually necessary to follow a more keto-carnivore diet (at least temporarily), replacing plants (carbohydrates) with the following foods:"
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "Augmentar molt els làctics ben fermentats (àcids) si es toleren bé digestivament, sinó optar per mantega ecològica.",
+          "es": "Aumentar mucho los lácteos bien fermentados (ácidos) si se toleran bien digestivamente, si no optar por mantequilla ecológica.",
+          "en": "Greatly increase well-fermented dairy (acidic) if digestively well tolerated, otherwise opt for organic butter."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "Augmentar molt la grassa saturada d’animals de pastura (vedella).",
+          "es": "Aumentar mucho la grasa saturada de animales de pasto (ternera).",
+          "en": "Greatly increase saturated fat from grass-fed animals (beef)."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "Augmentar molt la carn gelatinosa i gelatina (col·làgen).",
+          "es": "Aumentar mucho la carne gelatinosa y la gelatina (colágeno).",
+          "en": "Greatly increase gelatinous meat and gelatin (collagen)."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "Augmentar una miqueta la carn normal (proteïna).",
+          "es": "Aumentar un poquito la carne normal (proteína).",
+          "en": "Slightly increase regular meat (protein)."
+        },
+        {
+          "kind": "h2",
+          "depth": 0,
+          "ca": "Esmorzar",
+          "es": "Desayuno",
+          "en": "Breakfast"
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "**Làctics** ben fermentats (millor **kefir**, sinó **iogurt**). S’hi pot afegir una mica de **gelatina **(col·làgen) en pols, **mel** crua amb “pol·len d’abella” i **xocolata/cacau** 100% pur.",
+          "es": "**Lácteos** bien fermentados (mejor **kéfir**, si no **yogur**). Se puede añadir un poco de **gelatina **(colágeno) en polvo, **miel** cruda con \"polen de abeja” y **chocolate/cacao** 100% puro.",
+          "en": "Well-fermented **dairy** (preferably **kefir**, otherwise **yogurt**). You can add a little powdered **gelatin **(collagen), raw **honey** with “bee pollen” and 100% pure **chocolate/cocoa**."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "**Fruita** (fructosa) madura, barrejant dolça i àcida (llimona, pruna, poma Granny-Smith, kiwi).",
+          "es": "**Fruta** (fructosa) madura, mezclando dulce y ácida (limón, ciruela, manzana Granny-Smith, kiwi).",
+          "en": "Ripe **fruit** (fructose), mixing sweet and acidic (lemon, plum, Granny-Smith apple, kiwi)."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "Opcional: **pa** fermentat de massa mare + poquet **oli de coco** + “tomàquet i formatge” o “mantega, mel crua i xocolata pura”.",
+          "es": "Opcional: **pan** fermentado de masa madre + poquito **aceite de coco** + “tomate y queso” o “mantequilla, miel cruda y chocolate puro”.",
+          "en": "Optional: sourdough-fermented **bread** + a little **coconut oil** + “tomato and cheese” or “butter, raw honey and pure chocolate”."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "_Evitar ajuntar fructosa amb grassa insaturada d’oli d’oliva, alvocat, fruits secs, llavors o incús d’animals._",
+          "es": "_Evitar juntar fructosa con grasa insaturada de aceite de oliva, aguacate, frutos secos, semillas o incluso de animales._",
+          "en": "_Avoid combining fructose with unsaturated fat from olive oil, avocado, nuts, seeds or even animals._"
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "_Si es fa un esmorzar alt amb fructosa (fruita/mel), millor no barrejar-ho amb massa embotits de porc perquè tenen bastanta grassa insaturada i proteïna. Millor deixar-los per sopar._",
+          "es": "_Si se hace un desayuno alto en fructosa (fruta/miel), mejor no mezclarlo con demasiados embutidos de cerdo porque tienen bastante grasa insaturada y proteína. Mejor dejarlos para la cena._",
+          "en": "_If you have a high-fructose breakfast (fruit/honey), it is better not to mix it with too much pork cold cuts because they have quite a lot of unsaturated fat and protein. Better to leave them for dinner._"
+        },
+        {
+          "kind": "h2",
+          "depth": 0,
+          "ca": "Dinar",
+          "es": "Comida",
+          "en": "Lunch"
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "Plantes altes amb **carbohidrats de midó** (arròs integral remullat 24h, patates pelades, carbassa, boniato) + poques plantes amb suficient **fibra**/nutrients però baixes amb antinutrients (millor les de tipus “fruit” o “arrel”: tomàquet, cogombre, albergínia, carbassó, pebrot, pastanaga, ceba, etc). Ben cuinat o fermentat.",
+          "es": "Plantas altas en **carbohidratos de almidón** (arroz integral remojado 24h, patatas peladas, calabaza, boniato) + pocas plantas con suficiente **fibra**/nutrientes pero bajas en antinutrientes (mejor las de tipo “fruto” o “raíz”: tomate, pepino, berenjena, calabacín, pimiento, zanahoria, cebolla, etc.). Bien cocinado o fermentado.",
+          "en": "Plants high in **starch carbohydrates** (brown rice soaked for 24h, peeled potatoes, pumpkin, sweet potato) + a few plants with enough **fiber**/nutrients but low in antinutrients (preferably “fruit” or “root” types: tomato, cucumber, eggplant, zucchini, pepper, carrot, onion, etc.). Well cooked or fermented."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "Col·làgen: gelatina en pols/caldo o **carn gelatinosa** (callos, morros, cap i pota de vedella, peus de porc).",
+          "es": "Colágeno: gelatina en polvo/caldo o **carne gelatinosa** (callos, morros, cabeza y pata de ternera, manitas de cerdo).",
+          "en": "Collagen: powdered gelatin/broth or **gelatinous meat** (tripe, snouts, beef head and trotters, pig's feet)."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "Vinagreta: **vinagre** de sidra de poma (sense filtrar) + culleradeta de **bicarbonat** sòdic alimentari (per reduir acidesa) + **sal **normal o negra + poquet **oli de coco-oliva** verge extra.",
+          "es": "Vinagreta: **vinagre** de sidra de manzana (sin filtrar) + cucharadita de **bicarbonato** sódico alimentario (para reducir la acidez) + **sal **normal o negra + poquito **aceite de coco-oliva** virgen extra.",
+          "en": "Vinaigrette: unfiltered apple cider **vinegar** + a teaspoon of food-grade **baking soda** (to reduce acidity) + regular or black **salt **+ a little extra virgin **coconut-olive oil**."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "Grassa més saturada (vitamina D, omega-3): **mantega/làctics** + **grassa “sebo”** de vedella + **ous eco** amb gema crua.",
+          "es": "Grasa más saturada (vitamina D, omega-3): **mantequilla/lácteos** + **sebo** de ternera + **huevos eco** con yema cruda.",
+          "en": "Mostly saturated fat (vitamin D, omega-3): **butter/dairy** + beef **tallow** + **organic eggs** with raw yolk."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "Opcional: herbes, espècies o infusió.",
+          "es": "Opcional: hierbas, especias o infusión.",
+          "en": "Optional: herbs, spices or infusion."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "_Si es fa molt exercici físic o sinó es menja suficient carn gelatinosa, _**_millor afegir més carn normal (proteïna) per dinar,_**_ tot i així, és preferible deixar la major part de carn per sopar, separada dels carbohidrats._",
+          "es": "_Si se hace mucho ejercicio físico o si no se come suficiente carne gelatinosa, _**_mejor añadir más carne normal (proteína) para la comida,_**_ aun así, es preferible dejar la mayor parte de la carne para la cena, separada de los carbohidratos._",
+          "en": "_If you do a lot of physical exercise or do not eat enough gelatinous meat, _**_it is better to add more regular meat (protein) for lunch,_**_ even so, it is preferable to leave most of the meat for dinner, separated from carbohydrates._"
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "_La major part de grassa saturada millor deixar-la per sopar barrejada només amb proteïna enlloc de amb carbohidrats._",
+          "es": "_La mayor parte de la grasa saturada es mejor dejarla para la cena mezclada solo con proteína en lugar de con carbohidratos._",
+          "en": "_It is better to leave most of the saturated fat for dinner, mixed only with protein instead of with carbohydrates._"
+        },
+        {
+          "kind": "h2",
+          "depth": 0,
+          "ca": "Sopar (o dinar sinó es sopa, ja que la carn/grassa és indispensable, però els carbohidrats no)",
+          "es": "Cena (o comida, si no se cena, ya que la carne/grasa es indispensable, pero los carbohidratos no)",
+          "en": "Dinner (or lunch, if you skip dinner, since meat/fat is essential but carbohydrates are not)"
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "Proteïna: **carn** picada greixosa de **vedella/potro** o carn magra de **porc **(greixosa només si és eco). Pollastre/pavo no és tan necessari. Embotits eco sense conservants.",
+          "es": "Proteína: **carne** picada grasa de **ternera/potro** o carne magra de **cerdo **(grasa solo si es eco). Pollo/pavo no es tan necesario. Embutidos eco sin conservantes.",
+          "en": "Protein: fatty minced **meat** from **beef/foal** or lean **pork **(fatty only if organic). Chicken/turkey is not as necessary. Organic cold cuts without preservatives."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "Grassa més saturada (vitamina D, omega-3): **mantega/làctics** + **grassa “sebo”** de vedella + **ous eco** amb gema crua.",
+          "es": "Grasa más saturada (vitamina D, omega-3): **mantequilla/lácteos** + **sebo** de ternera + **huevos eco** con yema cruda.",
+          "en": "Mostly saturated fat (vitamin D, omega-3): **butter/dairy** + beef **tallow** + **organic eggs** with raw yolk."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "Grassa més insaturada (opcional, poca quantitat): **oli d’oliva** o olives, alvocat, fruits secs (nous de macadàmia).",
+          "es": "Grasa más insaturada (opcional, poca cantidad): **aceite de oliva** o aceitunas, aguacate, frutos secos (nueces de macadamia).",
+          "en": "Mostly unsaturated fat (optional, small amount): **olive oil** or olives, avocado, nuts (macadamia nuts)."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "Un dia a la setmana (extra iode, omega-3, vitamina D): **peix blau** petit salvatge (sardines, caballa o salmó eco en conserva/vidre). El peix blanc és bo si és salvatge i de tamany petit/mitjà, però no té grassa, per tant no té vit.D ni omega-3, però sí iode (és molt car i no estrictament necessari).",
+          "es": "Un día a la semana (extra de yodo, omega-3, vitamina D): **pescado azul** pequeño salvaje (sardinas, caballa o salmón eco en conserva/vidrio). El pescado blanco es bueno si es salvaje y de tamaño pequeño/mediano, pero no tiene grasa, por lo tanto no tiene vit.D ni omega-3, pero sí yodo (es muy caro y no estrictamente necesario).",
+          "en": "One day a week (extra iodine, omega-3, vitamin D): small wild **oily fish** (sardines, mackerel or organic salmon canned/in glass jars). White fish is good if it is wild and small/medium-sized, but it has no fat, so it has no vit.D or omega-3, but it does have iodine (it is very expensive and not strictly necessary)."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "Un cop al mes (extra vitamines): **òrgans** crus (fetge, ronyó o cor). Frescos o “assecats”.",
+          "es": "Una vez al mes (extra de vitaminas): **órganos** crudos (hígado, riñón o corazón). Frescos o “secados”.",
+          "en": "Once a month (extra vitamins): raw **organs** (liver, kidney or heart). Fresh or “dried”."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "Opcional: herbes, espècies o infusió.",
+          "es": "Opcional: hierbas, especias o infusión.",
+          "en": "Optional: herbs, spices or infusion."
+        },
+        {
+          "kind": "li",
+          "depth": 1,
+          "ca": "_Cuinar carn i ous a baixa temperatura amb grassa saturada (de vedella, oli de coco, mantega), evitar fer-ho amb grassa insaturada (oli d’oliva). Mai amb grassa insaturada omega-6 (oli girasol)._",
+          "es": "_Cocinar carne y huevos a baja temperatura con grasa saturada (de ternera, aceite de coco, mantequilla), evitar hacerlo con grasa insaturada (aceite de oliva). Nunca con grasa insaturada omega-6 (aceite de girasol)._",
+          "en": "_Cook meat and eggs at low temperature with saturated fat (from beef, coconut oil, butter), avoid doing so with unsaturated fat (olive oil). Never with omega-6 unsaturated fat (sunflower oil)._"
+        }
+      ]
+    }
+  ]
+}

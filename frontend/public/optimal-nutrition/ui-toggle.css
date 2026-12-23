@@ -1,0 +1,21 @@
+/* Bridge between the static Optimal Nutrition UI and the RAG assistant shell. */
+:root{--ui-switch-h:42px}
+html{scroll-padding-top:calc(var(--top) + var(--ui-switch-h) + 12px)}
+body{padding-top:calc(var(--hb) + var(--ui-switch-h))!important}
+.sec>summary,.hd2,.hd3{scroll-margin-top:calc(var(--top) + var(--ui-switch-h) + 12px)}
+.crumbs,.drawer{top:calc(var(--top) + var(--ui-switch-h))}
+.drawer{height:calc(100vh - var(--top) - var(--ui-switch-h) - 32px)}
+body.nobar .crumbs{transform:translateY(calc((var(--top) + var(--ui-switch-h)) * -1))}
+.ui-switch-bar{
+  position:fixed;z-index:26;top:var(--hb);left:0;right:0;height:var(--ui-switch-h);
+  display:flex;align-items:center;justify-content:center;
+  background:var(--top-bg);border-bottom:1px solid var(--line);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+}
+.ui-switch-btn{
+  display:inline-flex;align-items:center;gap:8px;min-height:30px;padding:4px 14px;
+  border:1px solid var(--brand);border-radius:99px;
+  background:var(--brand);color:var(--on-brand);cursor:pointer;
+  font:700 .82rem "Bricolage Grotesque",system-ui,sans-serif;
+}
+.ui-switch-btn:hover{filter:brightness(1.08)}
