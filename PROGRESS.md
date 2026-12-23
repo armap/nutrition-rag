@@ -37,9 +37,14 @@
 - [x] Real embedding provider wiring for pgvector semantic retrieval (Gemini)
 - [x] Deployment config/docs prepared (Vercel frontend rewrite + backend env notes)
 
+- [x] Live free deployment: Vercel Hobby frontend (`https://optimal-nutrition-rag.vercel.app`),
+  Render free backend (`https://nutrition-rag-api.onrender.com`), Neon Postgres/pgvector;
+  migrations on start, CORS configured, owner Google Doc framework synced (94 chunks)
+
 ## Blocked
 
-- None currently (Google Doc sync and Gemini synthesis verified locally; deployment host/DB not provisioned)
+- None currently. (`nutrition-rag.vercel.app` is taken by another Vercel team; the live
+  custom-named URL is `optimal-nutrition-rag.vercel.app`).
 
 ## Verification (current)
 
@@ -57,6 +62,6 @@
 
 ## Next session
 
-- Provision deployed Postgres/pgvector, backend host, and Vercel project; set `AUTH_SECRET`
-- Apply `python -m db.migrations.run` and run end-to-end deployment smoke test (register → chat → usage)
+- Optional: run a live authenticated chat smoke test (register → chat → usage/traces)
+- Optional: reviewer audit of observability code
 - Add optional full-text PubMed retrieval

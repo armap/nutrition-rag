@@ -4,6 +4,16 @@ This setup gives you a public frontend URL on Vercel, a FastAPI backend on Rende
 and Postgres/pgvector on Neon. Secrets are set in each host's dashboard and are
 never committed.
 
+### Live deployment (free tier)
+
+- Frontend: `https://optimal-nutrition-rag.vercel.app` (Vercel Hobby, project `nutrition-rag`;
+  `nutrition-rag.vercel.app` is already assigned to another team)
+- Backend: `https://nutrition-rag-api.onrender.com` (Render free Blueprint `nutrition-rag`)
+- Database: Neon project `nutrition-rag` (Postgres + pgvector)
+- Additive migrations (`python -m db.migrations.run`) run automatically on backend start via
+  `render.yaml` `startCommand`.
+- Initial owner framework sync completed: 94 chunks indexed from the configured Google Doc.
+
 ## 1. Neon (Postgres + pgvector)
 
 1. Create a free Neon project.
@@ -25,10 +35,11 @@ never committed.
    - `GOOGLE_API_KEY` — free Gemini API key from Google AI Studio
    - `ADMIN_SYNC_TOKEN` — a long random secret of your choice
    - `AUTH_SECRET` — a long random signing key for user session tokens (required in production)
-   - `CORS_ORIGINS` — your Vercel URL, e.g. `https://nutrition-rag.vercel.app`
-     (add more comma-separated origins if needed)
+   - `CORS_ORIGINS` — your exact Vercel URL, e.g.
+     `http://localhost:5173,https://optimal-nutrition-rag.vercel.app`
+     (comma-separated, no spaces)
    - Optional: `NCBI_API_KEY`, `NCBI_EMAIL` if enabling PubMed.
-4. Deploy. Render will run `pip install .` and start Uvicorn on `$PORT`.
+4. Deploy. Render will run `pip install .`, apply additive migrations, and start Uvicorn on `$PORT`.
 5. Check `https://<your-render-app>.onrender.com/health` returns `{"status":"ok"}`.
 
 ### Database migrations (SaaS tables)
