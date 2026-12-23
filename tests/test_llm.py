@@ -49,7 +49,7 @@ def test_synthesize_answer_returns_none_when_model_unavailable(monkeypatch):
         result = synthesize_answer(question="q", chunks=[], pubmed_articles=[], disclaimer="d")
     finally:
         get_settings.cache_clear()
-    assert result is None
+    assert result == (None, None)
 
 
 def test_extract_text_handles_string_and_content_blocks():
@@ -105,6 +105,9 @@ def test_synthesize_answer_uses_injected_model_and_conversation_history(monkeypa
         history=[FakeMessage()],
     )
 
-    assert isinstance(result, ChatResponse)
-    assert result.answer.startswith("Grounded answer")
-    assert result.citations[0].reference == "google-doc:1#chunk-0"
+    assert isinstance(result, tuple) and len(result) == 2
+    response, usage = result
+    assert isinstance(response, ChatResponse)
+    assert response.answer.startswith("Grounded answer")
+    assert response.citations[0].reference == "google-doc:1#chunk-0"
+    assert usage == {}  # FakeResult doesn't have response_metadata

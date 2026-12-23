@@ -1,3 +1,4 @@
+import warnings
 from functools import lru_cache
 from os import getenv
 
@@ -6,10 +7,29 @@ def _split_csv(value: str) -> list[str]:
     return [item.strip() for item in value.split(",") if item.strip()]
 
 
+# Documented development-only fallback. Production requires AUTH_SECRET (see .env.example).
+DEV_AUTH_SECRET = "dev-only-auth-secret-do-not-use-in-production"
+DEV_AUTH_TOKEN_TTL_SECONDS = 24 * 60 * 60
+
+
 class Settings:
     def __init__(self) -> None:
         self.app_name = getenv("APP_NAME", "Nutrition Research Assistant")
         self.app_env = getenv("APP_ENV", "development")
+        auth_secret = getenv("AUTH_SECRET")
+        if self.app_env == "production" and not auth_secret:
+            raise RuntimeError("AUTH_SECRET is required when APP_ENV=production")
+        if not auth_secret:
+            warnings.warn(
+                "AUTH_SECRET is not set; falling back to the insecure development "
+                "signing key. Set AUTH_SECRET before deploying.",
+                RuntimeWarning,
+                stacklevel=2,
+            )
+        self.auth_secret = auth_secret or DEV_AUTH_SECRET
+        self.auth_token_ttl_seconds = int(
+            getenv("AUTH_TOKEN_TTL_SECONDS", str(DEV_AUTH_TOKEN_TTL_SECONDS))
+        )
         self.cors_origins = _split_csv(getenv("CORS_ORIGINS", "http://localhost:5173"))
         self.google_doc_id = getenv(
             "GOOGLE_DOC_ID",
@@ -33,6 +53,11 @@ class Settings:
         self.pubmed_max_results = int(getenv("PUBMED_MAX_RESULTS", "3"))
         self.pubmed_enabled = getenv("PUBMED_ENABLED", "false").lower() == "true"
         self.admin_sync_token = getenv("ADMIN_SYNC_TOKEN")
+
+        # Observability (see docs/observability.md)
+        self.observability_log_prompts = getenv("OBSERVABILITY_LOG_PROMPTS", "false").lower() == "true"
+        self.observability_price_input_per_1m = float(getenv("OBSERVABILITY_PRICE_INPUT_PER_1M", "0"))
+        self.observability_price_output_per_1m = float(getenv("OBSERVABILITY_PRICE_OUTPUT_PER_1M", "0"))
 
 
 @lru_cache(maxsize=1)

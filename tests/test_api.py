@@ -1,8 +1,26 @@
+import pytest
 from fastapi.testclient import TestClient
 
+from app.db.session import get_optional_db
 from app.main import app
+from test_helpers import FakeDB, auth_headers, register_user
 
 client = TestClient(app)
+
+
+@pytest.fixture
+def db():
+    database = FakeDB()
+    app.dependency_overrides[get_optional_db] = lambda: database
+    try:
+        yield database
+    finally:
+        app.dependency_overrides.clear()
+
+
+@pytest.fixture
+def auth(db):
+    return register_user(client)
 
 
 def test_health_check():
@@ -31,8 +49,12 @@ def test_cors_allows_frontend_origin():
     assert response.headers["access-control-allow-origin"] == "http://localhost:5173"
 
 
-def test_chat_stub_returns_safe_no_evidence_response():
-    response = client.post("/api/chat", json={"question": "Is coffee healthy?"})
+def test_chat_stub_returns_safe_no_evidence_response(auth):
+    response = client.post(
+        "/api/chat",
+        json={"question": "Is coffee healthy?"},
+        headers=auth_headers(auth["token"]),
+    )
 
     assert response.status_code == 200
     data = response.json()
@@ -43,62 +65,40 @@ def test_chat_stub_returns_safe_no_evidence_response():
     assert "not medical advice" in data["disclaimer"].lower()
 
 
-def test_chat_rejects_empty_question():
-    response = client.post("/api/chat", json={"question": ""})
+def test_chat_rejects_empty_question(auth):
+    response = client.post(
+        "/api/chat",
+        json={"question": ""},
+        headers=auth_headers(auth["token"]),
+    )
 
     assert response.status_code == 422
 
 
-def test_chat_returns_framework_citations_when_chunks_found():
-    from app.api.routes import get_optional_db
+def test_chat_returns_framework_citations_when_chunks_found(db, auth):
     from app.db.models import Chunk, Conversation, Message
 
-    class FakeSession:
-        def __init__(self):
-            self.added = []
-            self.committed = False
-            self._counter = 0
+    db.add(
+        Chunk(
+            id="chunk-1",
+            document_id="google-doc:1",
+            source_id="google-doc:1",
+            chunk_index=0,
+            text="Protein supports muscle repair.",
+            metadata_json={
+                "title": "Owner Nutrition Framework",
+                "url": "https://docs.google.com/document/d/1/edit",
+                "reference": "google-doc:1#chunk-0",
+                "kind": "framework",
+            },
+        )
+    )
 
-        def scalars(self, _query):
-            return [
-                Chunk(
-                    document_id="google-doc:1",
-                    source_id="google-doc:1",
-                    chunk_index=0,
-                    text="Protein supports muscle repair.",
-                    metadata_json={
-                        "title": "Owner Nutrition Framework",
-                        "url": "https://docs.google.com/document/d/1/edit",
-                        "reference": "google-doc:1#chunk-0",
-                        "kind": "framework",
-                    },
-                )
-            ]
-
-        def get(self, _model, _pk):
-            return None
-
-        def add(self, obj):
-            if getattr(obj, "id", None) is None:
-                self._counter += 1
-                obj.id = f"{obj.__class__.__name__.lower()}-{self._counter}"
-            self.added.append(obj)
-
-        def flush(self):
-            pass
-
-        def commit(self):
-            self.committed = True
-
-        def rollback(self):
-            self.rolled_back = True
-
-    session = FakeSession()
-    app.dependency_overrides[get_optional_db] = lambda: session
-    try:
-        response = client.post("/api/chat", json={"question": "How much protein?"})
-    finally:
-        app.dependency_overrides.clear()
+    response = client.post(
+        "/api/chat",
+        json={"question": "How much protein?"},
+        headers=auth_headers(auth["token"]),
+    )
 
     assert response.status_code == 200
     data = response.json()
@@ -107,41 +107,37 @@ def test_chat_returns_framework_citations_when_chunks_found():
     assert data["citations"][0]["kind"] == "framework"
     assert data["citations"][0]["reference"] == "google-doc:1#chunk-0"
     assert "not medical advice" in data["disclaimer"].lower()
-    assert data["conversation_id"] == "conversation-1"
-    assert session.committed is True
-    messages = [o for o in session.added if isinstance(o, Message)]
+    assert data["conversation_id"] is not None
+    messages = [o for o in db.objects.values() if isinstance(o, Message)]
     assert [m.role for m in messages] == ["user", "assistant"]
     assert messages[1].citations_json[0]["reference"] == "google-doc:1#chunk-0"
-    conversations = [o for o in session.added if isinstance(o, Conversation)]
+    conversations = [o for o in db.objects.values() if isinstance(o, Conversation)]
     assert len(conversations) == 1
+    assert conversations[0].workspace_id == auth["workspace"]["id"]
+    assert conversations[0].user_id == auth["user"]["id"]
 
 
-def test_get_conversation_returns_messages():
-    from app.api.routes import get_optional_db
+def test_get_conversation_returns_messages(db, auth):
     from app.db.models import Conversation, Message
 
-    class FakeSession:
-        def get(self, model, pk):
-            if model is Conversation and pk == "conv-1":
-                return Conversation(id="conv-1")
-            return None
+    workspace_id = auth["workspace"]["id"]
+    user_id = auth["user"]["id"]
+    db.add(Conversation(id="conv-1", workspace_id=workspace_id, user_id=user_id))
+    db.add(Message(conversation_id="conv-1", role="user", content="Hi", citations_json=[]))
+    db.add(
+        Message(
+            conversation_id="conv-1",
+            role="assistant",
+            content="Hello",
+            citations_json=[{"kind": "framework", "title": "Doc", "source": "s"}],
+        )
+    )
+    db.commit()
 
-        def scalars(self, _query):
-            return [
-                Message(conversation_id="conv-1", role="user", content="Hi", citations_json=[]),
-                Message(
-                    conversation_id="conv-1",
-                    role="assistant",
-                    content="Hello",
-                    citations_json=[{"kind": "framework", "title": "Doc", "source": "s"}],
-                ),
-            ]
-
-    app.dependency_overrides[get_optional_db] = lambda: FakeSession()
-    try:
-        response = client.get("/api/conversations/conv-1")
-    finally:
-        app.dependency_overrides.clear()
+    response = client.get(
+        "/api/conversations/conv-1",
+        headers=auth_headers(auth["token"]),
+    )
 
     assert response.status_code == 200
     data = response.json()
@@ -150,52 +146,18 @@ def test_get_conversation_returns_messages():
     assert data["messages"][1]["citations"][0]["source"] == "s"
 
 
-def test_get_conversation_404_when_missing():
-    from app.api.routes import get_optional_db
-
-    class FakeSession:
-        def get(self, _model, _pk):
-            return None
-
-    app.dependency_overrides[get_optional_db] = lambda: FakeSession()
-    try:
-        response = client.get("/api/conversations/missing")
-    finally:
-        app.dependency_overrides.clear()
+def test_get_conversation_404_when_missing(auth):
+    response = client.get(
+        "/api/conversations/missing",
+        headers=auth_headers(auth["token"]),
+    )
 
     assert response.status_code == 404
 
 
-def test_chat_includes_pubmed_citations_when_enabled(monkeypatch):
-    from app.api.routes import get_optional_db
-    from app.research.pubmed import PubMedArticle
+def test_chat_includes_pubmed_citations_when_enabled(monkeypatch, db, auth):
     from app.core.config import get_settings
-
-    class FakeSession:
-        def __init__(self):
-            self.added = []
-            self._counter = 0
-
-        def scalars(self, _query):
-            return []
-
-        def get(self, _model, _pk):
-            return None
-
-        def add(self, obj):
-            if getattr(obj, "id", None) is None:
-                self._counter += 1
-                obj.id = f"{obj.__class__.__name__.lower()}-{self._counter}"
-            self.added.append(obj)
-
-        def flush(self):
-            pass
-
-        def commit(self):
-            pass
-
-        def rollback(self):
-            pass
+    from app.research.pubmed import PubMedArticle
 
     monkeypatch.setenv("PUBMED_ENABLED", "true")
     get_settings.cache_clear()
@@ -212,12 +174,13 @@ def test_chat_includes_pubmed_citations_when_enabled(monkeypatch):
             )
         ],
     )
-
-    app.dependency_overrides[get_optional_db] = lambda: FakeSession()
     try:
-        response = client.post("/api/chat", json={"question": "fiber and gut health"})
+        response = client.post(
+            "/api/chat",
+            json={"question": "fiber and gut health"},
+            headers=auth_headers(auth["token"]),
+        )
     finally:
-        app.dependency_overrides.clear()
         get_settings.cache_clear()
 
     assert response.status_code == 200

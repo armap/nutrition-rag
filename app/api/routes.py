@@ -1,3 +1,5 @@
+import time
+
 from fastapi import APIRouter, Depends, Header, HTTPException
 from sqlalchemy.orm import Session
 
@@ -8,10 +10,25 @@ from app.api.schemas import (
     ConversationHistoryResponse,
     ConversationMessage,
 )
+from app.auth.dependencies import (
+    get_current_user,
+    get_workspace_member,
+    primary_membership_for_user,
+)
+from app.auth.store import list_memberships
+from app.billing.plans import consume_query
 from app.core.config import get_settings
-from app.db.chat_store import get_conversation_messages, get_recent_conversation_messages, save_chat_turn
+from app.db.chat_store import (
+    ConversationForbiddenError,
+    ConversationNotFoundError,
+    get_conversation_messages,
+    save_chat_turn,
+)
+from app.db.models import User, Workspace
 from app.db.session import get_optional_db
 from app.ingestion.index_framework import index_owner_framework_text
+from app.observability import record_chat_trace
+from app.observability.otel import chat_spans, set_span_attributes
 from app.research.pubmed import search_pubmed_articles
 from app.research.pubmed_cache import get_cached_articles, set_cached_articles
 from app.retrieval.llm import synthesize_answer
@@ -67,11 +84,21 @@ def sync_framework(x_admin_token: str | None = Header(default=None, alias="X-Adm
 @router.get("/api/conversations/{conversation_id}", response_model=ConversationHistoryResponse)
 def get_conversation(
     conversation_id: str,
+    user: User = Depends(get_current_user),
     db: Session | None = Depends(get_optional_db),
 ) -> ConversationHistoryResponse:
     if db is None:
         raise HTTPException(status_code=503, detail="Database is not configured")
-    messages = get_conversation_messages(db, conversation_id)
+    allowed_workspace_ids = {m.workspace_id for m in list_memberships(db, user.id)}
+    try:
+        messages = get_conversation_messages(
+            db,
+            conversation_id,
+            workspace_ids=allowed_workspace_ids,
+            user_id=user.id,
+        )
+    except ConversationForbiddenError as exc:
+        raise HTTPException(status_code=403, detail="Conversation belongs to another workspace") from exc
     if messages is None:
         raise HTTPException(status_code=404, detail="Conversation not found")
     return ConversationHistoryResponse(
@@ -173,51 +200,170 @@ def _build_answer(*, question: str, chunks, pubmed_articles) -> ChatResponse:
 @router.post("/api/chat", response_model=ChatResponse)
 def chat(
     request: ChatRequest,
+    user: User = Depends(get_current_user),
     db: Session | None = Depends(get_optional_db),
 ) -> ChatResponse:
+    if db is None:
+        raise HTTPException(status_code=503, detail="Database is not configured")
+
+    if request.workspace_id is not None:
+        membership = get_workspace_member(request.workspace_id, user=user, db=db)
+    else:
+        membership = primary_membership_for_user(db, user.id)
+    workspace = db.get(Workspace, membership.workspace_id)
+    if workspace is None:
+        raise HTTPException(status_code=404, detail="Workspace not found")
+    workspace_id = workspace.id
+    user_id = user.id
+
     settings = get_settings()
-    history = get_recent_conversation_messages(db, request.conversation_id) if db else []
-    query = _retrieval_query(request.question, history)
+    initial_workflow = "rag_pubmed" if settings.pubmed_enabled else "simple_rag"
 
-    chunks = retrieve_framework_chunks(db, query) if db else []
-    pubmed_articles = []
-    if settings.pubmed_enabled:
+    # One trace per chat attempt, including 403/404/429 failures once the workspace is known.
+    with record_chat_trace(
+        workspace_id=workspace_id,
+        user_id=user_id,
+        question=request.question,
+        db=db,
+        conversation_id=request.conversation_id,
+        workflow=initial_workflow,
+    ) as td:
         try:
-            pubmed_articles = None
-            if db is not None:
-                pubmed_articles = get_cached_articles(db, query, settings.pubmed_max_results)
-            if pubmed_articles is None:
-                pubmed_articles = search_pubmed_articles(query)
-                if db is not None:
-                    set_cached_articles(db, query, settings.pubmed_max_results, pubmed_articles)
-        except Exception:
-            pubmed_articles = []  # fail safe; never fabricate evidence
+            # Validate conversation ownership/existence BEFORE consuming any quota.
+            if request.conversation_id:
+                try:
+                    stored_messages = get_conversation_messages(
+                        db,
+                        request.conversation_id,
+                        workspace_id=workspace_id,
+                        user_id=user_id,
+                    )
+                except ConversationForbiddenError as exc:
+                    raise HTTPException(
+                        status_code=403, detail="Conversation belongs to another workspace or user"
+                    ) from exc
+                if stored_messages is None:
+                    raise HTTPException(status_code=404, detail="Conversation not found")
+                history = stored_messages[-6:]
+            else:
+                history = []
 
-    response = None
-    if chunks or pubmed_articles:
-        try:
-            response = synthesize_answer(
-                question=request.question,
-                chunks=chunks,
-                pubmed_articles=pubmed_articles,
-                disclaimer=DISCLAIMER,
-                history=history,
-            )
-        except Exception:
-            response = None
-    if response is None:
-        response = _build_answer(question=request.question, chunks=chunks, pubmed_articles=pubmed_articles)
-
-    if db is not None:
-        try:
-            response.conversation_id = save_chat_turn(
-                db,
-                conversation_id=request.conversation_id,
-                question=request.question,
-                response=response,
-            )
+            if not consume_query(db, workspace):
+                raise HTTPException(
+                    status_code=429,
+                    detail=(
+                        f"Monthly query limit of {workspace.monthly_query_limit} reached "
+                        f"for the {workspace.plan} plan."
+                    ),
+                )
             db.commit()
+
+            query = _retrieval_query(request.question, history)
+
+            with chat_spans(workspace_id, user_id, td.trace_id, initial_workflow) as spans:
+                started = time.perf_counter()
+                chunks = retrieve_framework_chunks(db, query)
+                td.timing.retrieval_ms = int((time.perf_counter() - started) * 1000)
+                td.timing.documents_retrieved = len(chunks)
+                set_span_attributes(
+                    spans.get("retrieval"),
+                    **{
+                        "retrieval.duration_ms": td.timing.retrieval_ms,
+                        "retrieval.documents_retrieved": td.timing.documents_retrieved,
+                    },
+                )
+
+                started = time.perf_counter()
+                pubmed_articles = []
+                if settings.pubmed_enabled:
+                    try:
+                        pubmed_articles = None
+                        if db is not None:
+                            pubmed_articles = get_cached_articles(db, query, settings.pubmed_max_results)
+                        if pubmed_articles is None:
+                            pubmed_articles = search_pubmed_articles(query)
+                            if db is not None:
+                                set_cached_articles(db, query, settings.pubmed_max_results, pubmed_articles)
+                    except Exception:
+                        pubmed_articles = []  # fail safe; never fabricate evidence
+                td.timing.pubmed_ms = int((time.perf_counter() - started) * 1000)
+                td.timing.pubmed_articles = len(pubmed_articles)
+                set_span_attributes(
+                    spans.get("pubmed"),
+                    **{
+                        "pubmed.duration_ms": td.timing.pubmed_ms,
+                        "pubmed.articles_found": td.timing.pubmed_articles,
+                    },
+                )
+
+                response = None
+                if chunks or pubmed_articles:
+                    started = time.perf_counter()
+                    try:
+                        # synthesize_answer returns (ChatResponse, usage_dict) or (None, None)
+                        synth_result = synthesize_answer(
+                            question=request.question,
+                            chunks=chunks,
+                            pubmed_articles=pubmed_articles,
+                            disclaimer=DISCLAIMER,
+                            history=history,
+                        )
+                        if synth_result and synth_result[0] is not None:
+                            response, usage = synth_result
+                            td.status = "ok"
+                            if usage:
+                                td.timing.input_tokens = usage.get("input_tokens")
+                                td.timing.output_tokens = usage.get("output_tokens")
+                            td.generation_model = settings.llm_model
+                        else:
+                            td.status = "fallback"
+                    except Exception:
+                        response = None
+                        td.status = "fallback"
+                    finally:
+                        td.timing.generation_ms = int((time.perf_counter() - started) * 1000)
+                        set_span_attributes(
+                            spans.get("generation"),
+                            **{
+                                "generation.model": td.generation_model,
+                                "generation.duration_ms": td.timing.generation_ms,
+                                "generation.input_tokens": td.timing.input_tokens,
+                                "generation.output_tokens": td.timing.output_tokens,
+                            },
+                        )
+
+                if not chunks and not pubmed_articles:
+                    td.workflow = "no_evidence"
+                if response is None:
+                    response = _build_answer(
+                        question=request.question, chunks=chunks, pubmed_articles=pubmed_articles
+                    )
+                    td.status = "fallback"
+
+                try:
+                    response.conversation_id = save_chat_turn(
+                        db,
+                        conversation_id=request.conversation_id,
+                        question=request.question,
+                        response=response,
+                        workspace_id=workspace_id,
+                        user_id=user_id,
+                    )
+                    db.commit()
+                    set_span_attributes(spans.get("persistence"), **{"persistence.saved": True})
+                except ConversationForbiddenError as exc:
+                    db.rollback()
+                    raise HTTPException(
+                        status_code=403, detail="Conversation belongs to another workspace"
+                    ) from exc
+                except ConversationNotFoundError as exc:
+                    db.rollback()
+                    raise HTTPException(status_code=404, detail="Conversation not found") from exc
+                except Exception:
+                    db.rollback()
+                    raise
+                return response
         except Exception:
-            db.rollback()
+            # Context manager records status="error" and error_type on exit.
+            td.workflow = "error"
             raise
-    return response

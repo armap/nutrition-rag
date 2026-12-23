@@ -24,11 +24,21 @@ never committed.
      that service account as Viewer.
    - `GOOGLE_API_KEY` — free Gemini API key from Google AI Studio
    - `ADMIN_SYNC_TOKEN` — a long random secret of your choice
+   - `AUTH_SECRET` — a long random signing key for user session tokens (required in production)
    - `CORS_ORIGINS` — your Vercel URL, e.g. `https://nutrition-rag.vercel.app`
      (add more comma-separated origins if needed)
    - Optional: `NCBI_API_KEY`, `NCBI_EMAIL` if enabling PubMed.
 4. Deploy. Render will run `pip install .` and start Uvicorn on `$PORT`.
 5. Check `https://<your-render-app>.onrender.com/health` returns `{"status":"ok"}`.
+
+### Database migrations (SaaS tables)
+
+Apply the additive, idempotent migrations against production `DATABASE_URL`
+(never destructive; tracked in `schema_migrations`):
+
+```bash
+python -m db.migrations.run
+```
 
 ### First framework sync
 
@@ -55,6 +65,26 @@ If you use a different embedding model or vector dimension later, reindex with
 5. Deploy. Your public URL will be `https://<project>.vercel.app`.
 6. Make sure Render's `CORS_ORIGINS` includes that exact URL, then redeploy the
    backend if you changed it.
+
+## Observability (optional)
+
+Every `/api/chat` request emits a structured JSON trace (`docs/observability.md`) with timing,
+retrieval counts, model/token usage, latency, and (when prices are configured) an estimated cost.
+Raw questions are **redacted by default** (only `query_sha256` is stored); enable
+`OBSERVABILITY_LOG_PROMPTS=true` only if your privacy policy allows storing user text.
+Workspace admins can inspect traces via `GET /api/workspaces/{id}/traces`, and platform admins
+via `GET /api/admin/traces` (`X-Admin-Token`).
+
+- **OpenTelemetry (vendor-neutral):** install the `[observability]` extra, set `OTEL_ENABLED=true`
+  and `OTEL_EXPORTER_OTLP_ENDPOINT` to any OTLP collector (Grafana Tempo, Jaeger, Honeycomb,
+  Datadog). Traces carry workspace/workflow/token attributes, never raw prompts.
+- **LangSmith (optional):** LangChain-native run debugging. Off by default; set
+  `LANGSMITH_TRACING=true`, `LANGSMITH_API_KEY`, `LANGSMITH_PROJECT`. Cloud retention is 14 days
+  (base) / 180 days (extended), traces are billed with retention upgrades, free Developer tier
+  caps at 5,000 traces/month without a payment method, and prompts/answers leave your host —
+  use self-hosted/BYOC or keep disabled for sensitive data.
+- **Ragas (offline only):** `evals/evaluate_rag.py` evaluates `faithfulness`, `context_precision`,
+  `context_recall`, `response_relevancy` on a curated dataset; never run it in the request path.
 
 ## Notes
 

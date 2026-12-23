@@ -1,0 +1,18 @@
+[
+  {
+    "question": "Quina proteïna he de menjar al dia?",
+    "contexts": [
+      "Marc nutricional del propietari: la ingesta de proteïna s'ha d'adaptar al pes corporal i al nivell d'activitat, prioritzant fonts alimentàries completes i naturals."
+    ],
+    "answer": "Segons el marc propi, la quantitat de proteïna depèn del pes corporal i de l'activitat, i cal prioritzar fonts completes i naturals.",
+    "ground_truth": "La ingesta de proteïna s'adapta al pes corporal i al nivell d'activitat, prioritzant fonts alimentàries completes i naturals."
+  },
+  {
+    "question": "Com fermento el kefir de llet de forma òptima?",
+    "contexts": [
+      "Marc nutricional del propietari: el kefir es fermenta amb grans de kefir a temperatura ambient durant 18 a 24 hores, i després es refrigera."
+    ],
+    "answer": "El marc propi indica fermentar amb grans de kefir a temperatura ambient durant 18-24 hores i refrigerar després.",
+    "ground_truth": "Fermentar amb grans de kefir a temperatura ambient 18-24 hores i refrigerar després."
+  }
+]

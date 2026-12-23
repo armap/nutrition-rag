@@ -25,6 +25,11 @@
 - [x] Added PubMed E-utilities lookup behind `PUBMED_ENABLED` flag
 - [x] Added protected admin sync endpoint (`POST /api/admin/sync-framework`, `X-Admin-Token`)
 - [x] Added frontend chat UI with predefined questions, citations, and follow-up conversation ID
+- [x] Agreed SaaS architecture contract (`docs/saas-architecture.md`): shared owner framework + workspaces, scrypt/HMAC auth, plan quotas
+- [x] Added SaaS database schema (`users`, `workspaces`, `memberships`, `sessions`, `workspace_usage`, `subscriptions`; scoped `conversations`) and additive idempotent SQL migrations with ledger/runner (`db/migrations/`, `docs/schema.md`)
+- [x] Implemented auth API (register/login/logout/me), workspace/usage/billing endpoints, Bearer-protected `/api/chat` with tenant isolation and monthly quota enforcement (429)
+- [x] Added frontend auth flow, typed API client, workspace switcher, and quota indicator with Vitest tests
+- [x] Added request-level observability (`docs/observability.md`): per-request core trace (JSON log + `request_traces` table), real phase timings, token usage, optional cost estimate, redacted query by default, admin/workspace trace endpoints, optional OpenTelemetry and LangSmith, offline Ragas eval harness (`evals/`)
 
 ## In progress
 
@@ -36,8 +41,22 @@
 
 - None currently (Google Doc sync and Gemini synthesis verified locally; deployment host/DB not provisioned)
 
+## Verification (current)
+
+- `.venv/bin/pytest -q` → 111 passed
+- `cd frontend && npm test -- --run`, `npm run build`, `npm run lint` → 23 tests passed, build/lint clean
+
+## Reviewer audit & follow-ups
+
+- Read-only reviewer audit completed; critical/high findings (quota charged before conversation
+  validation, atomic quota update, explicit multi-workspace chat context, login timing/password
+  length) assigned back to backend/frontend agents and tracked in `docs/saas-architecture.md`.
+- Deferred hardening: HttpOnly cookie sessions / CSP, auth rate limiting & "log out all sessions",
+  DB CHECK constraints for plan/role/status, concurrent quota test on live Postgres, optional
+  full-text PubMed retrieval.
+
 ## Next session
 
-- Provision deployed Postgres/pgvector, backend host, and Vercel project
-- Run end-to-end deployment smoke test
+- Provision deployed Postgres/pgvector, backend host, and Vercel project; set `AUTH_SECRET`
+- Apply `python -m db.migrations.run` and run end-to-end deployment smoke test (register → chat → usage)
 - Add optional full-text PubMed retrieval

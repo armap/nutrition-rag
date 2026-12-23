@@ -127,11 +127,11 @@ def _invoke_with_retry(model, messages: list[tuple[str, str]], *, attempts: int 
     raise last
 
 
-def synthesize_answer(*, question: str, chunks, pubmed_articles, disclaimer: str, history: list | None = None) -> ChatResponse | None:
-    """Return an LLM-synthesized evidence-grounded answer, or None if LLM unavailable."""
+def synthesize_answer(*, question: str, chunks, pubmed_articles, disclaimer: str, history: list | None = None) -> tuple[ChatResponse, dict] | tuple[None, None]:
+    """Return an LLM-synthesized evidence-grounded answer and token usage, or (None, None) if LLM unavailable."""
     model = get_chat_model()
     if model is None:
-        return None
+        return None, None
 
     citations: list[Citation] = []
     evidence_kinds: list[str] = []
@@ -189,4 +189,20 @@ def synthesize_answer(*, question: str, chunks, pubmed_articles, disclaimer: str
     prompt = messages[1][1].format(history=history_text, question=question, evidence=evidence)
     result = _invoke_with_retry(model, [("system", messages[0][1]), ("human", prompt)])
     content = _extract_text(getattr(result, "content", result))
-    return ChatResponse(answer=content.strip(), citations=citations, evidence_kinds=evidence_kinds, disclaimer=disclaimer)
+
+    # Extract token usage from response metadata (provider-specific)
+    usage = {}
+    if hasattr(result, "response_metadata"):
+        meta = result.response_metadata
+        # Common fields across providers
+        usage["input_tokens"] = meta.get("token_usage", {}).get("prompt_tokens") or meta.get("prompt_tokens")
+        usage["output_tokens"] = meta.get("token_usage", {}).get("completion_tokens") or meta.get("completion_tokens")
+    elif hasattr(result, "usage_metadata"):
+        # LangChain standard
+        usage["input_tokens"] = result.usage_metadata.get("input_tokens")
+        usage["output_tokens"] = result.usage_metadata.get("output_tokens")
+
+    return (
+        ChatResponse(answer=content.strip(), citations=citations, evidence_kinds=evidence_kinds, disclaimer=disclaimer),
+        usage,
+    )

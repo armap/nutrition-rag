@@ -117,3 +117,67 @@
   .error-msg { background: #3f1d1d; border-color: #7a271a; }
   .error-msg .message-content { color: #fda29b; }
 }
+
+/* Auth & workspace controls */
+.auth-app { justify-content: center; min-height: 100svh; }
+.auth-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 460px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--bg) 92%, var(--code-bg));
+}
+.auth-title { font-size: 28px; letter-spacing: -0.6px; margin: 0; }
+.auth-tabs { display: flex; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+.auth-tab {
+  font: inherit;
+  font-size: 14px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+.auth-tab.active {
+  border-color: var(--accent-border);
+  background: var(--accent-bg);
+  color: var(--text-h);
+}
+.auth-form { display: flex; flex-direction: column; gap: 14px; }
+.field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--text-h); }
+.auth-submit { align-self: stretch; }
+.form-error {
+  font-size: 14px;
+  color: #b42318;
+  border: 1px solid #fecdca;
+  background: #fef3f2;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.auth-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.header-controls { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; flex-shrink: 0; }
+.workspace-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+.workspace-switcher { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text); }
+.select { width: auto; padding: 8px 12px; font-size: 13px; }
+.usage { font-size: 12px; color: var(--text); }
+.usage-exhausted { color: #b54708; font-weight: 600; }
+.usage-error { color: #b42318; }
+.header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.header-actions .secondary { padding: 8px 12px; font-size: 13px; }
+.user-name { font-size: 13px; color: var(--text); }
+
+@media (max-width: 720px) {
+  .header-controls { align-items: flex-start; }
+  .workspace-bar, .header-actions { justify-content: flex-start; }
+}
+@media (prefers-color-scheme: dark) {
+  .form-error { background: #3f1d1d; border-color: #7a271a; color: #fda29b; }
+  .usage-exhausted { color: #fec84b; }
+}
