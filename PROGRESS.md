@@ -42,6 +42,8 @@
   migrations on start, CORS configured, owner Google Doc framework synced (94 chunks)
 - [x] Shared public guest mode (`POST /api/auth/guest`, 10 queries/month cap) with
   "Continua com a convidat" UI and account upgrade CTA
+- [x] Optimal Nutrition UI integrated as default view (`/optimal-nutrition/` iframe) with
+  toggle buttons in both directions; mode persisted in `localStorage` and `?ui=` URL param
 
 ## Blocked
 

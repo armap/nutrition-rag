@@ -16,6 +16,9 @@ never committed.
 - Guest mode enabled: `POST /api/auth/guest` issues a browser session for a shared public
   workspace capped at 10 queries/month (`GUEST_QUERY_LIMIT`); registered accounts get private
   workspaces with 50 queries/month.
+- Optimal Nutrition UI (`optimal-nutrition/` repo) served statically from `frontend/public/optimal-nutrition/`
+  as the default landing view; a toggle bar switches to the RAG assistant and back. Mode persisted in
+  `localStorage` and `?ui=` query param.
 
 ## 1. Neon (Postgres + pgvector)
 
