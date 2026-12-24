@@ -47,7 +47,8 @@
 - [x] Floating bottom-right robot launcher toggles a minimal AI chat window
   (`/?widget=1&lang=ca|es|en`); title localized in CA/ES/EN, no login/quota/disclaimer text;
   backed by unauthenticated, unlimited plain-text `POST /api/public/chat`
-  (`docs/public-chat.md`), with no markdown, links, citations, or disclaimers in answers
+  (`docs/public-chat.md`), with no markdown, links, citations, or disclaimers in answers;
+  localized "Pensant…" / "Pensando…" / "Thinking…" indicator shown while awaiting a reply
 
 ## Blocked
 
@@ -57,7 +58,7 @@
 ## Verification (current)
 
 - `.venv/bin/pytest -q` → 122 passed
-- `cd frontend && npm test -- --run`, `npm run build`, `npm run lint` → 32 tests passed,
+- `cd frontend && npm test -- --run`, `npm run build`, `npm run lint` → 33 tests passed,
   build/lint clean
 
 ## Reviewer audit & follow-ups
