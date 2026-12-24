@@ -48,7 +48,11 @@
   (`/?widget=1&lang=ca|es|en`); title localized in CA/ES/EN, no login/quota/disclaimer text;
   backed by unauthenticated, unlimited plain-text `POST /api/public/chat`
   (`docs/public-chat.md`), with no markdown, links, citations, or disclaimers in answers;
-  localized "Pensant…" / "Pensando…" / "Thinking…" indicator shown while awaiting a reply
+  localized "Pensant…" / "Pensando…" / "Thinking…" indicator shown while awaiting a reply;
+  chat window enlarged to most of the screen with 21 rotating trilingual predefined
+  questions under the title (derived from all document sections); public chat retrieves
+  ALL framework chunks relevance-ranked and answers comprehensively in multi-paragraph
+  plain prose without refusing when related guidance exists
 
 ## Blocked
 
@@ -57,8 +61,8 @@
 
 ## Verification (current)
 
-- `.venv/bin/pytest -q` → 122 passed
-- `cd frontend && npm test -- --run`, `npm run build`, `npm run lint` → 33 tests passed,
+- `.venv/bin/pytest -q` → 130 passed
+- `cd frontend && npm test -- --run`, `npm run build`, `npm run lint` → 37 tests passed,
   build/lint clean
 
 ## Reviewer audit & follow-ups

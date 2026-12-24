@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
 import { api } from './api'
+import { PREDEFINED_QUESTIONS } from './predefinedQuestions'
 import './ChatWidget.css'
 
 export type WidgetLang = 'ca' | 'es' | 'en'
@@ -38,6 +39,7 @@ type Props = {
 
 export function ChatWidget({ initialLang = 'ca' }: Props) {
   const [lang, setLang] = useState<WidgetLang>(initialLang)
+  const [questionIndex, setQuestionIndex] = useState(0)
   const [messages, setMessages] = useState<WidgetMessage[]>([])
   const [input, setInput] = useState('')
   const [sending, setSending] = useState(false)
@@ -90,11 +92,42 @@ export function ChatWidget({ initialLang = 'ca' }: Props) {
     }
   }
 
+  const currentQuestion = PREDEFINED_QUESTIONS[questionIndex][lang]
+
   return (
     <div className="chat-widget">
       <header className="chat-widget-header">
         <h1 className="chat-widget-title">{TITLES[lang]}</h1>
       </header>
+
+      <div className="chat-widget-question-bar">
+        <button
+          type="button"
+          className="chat-widget-question-text"
+          onClick={() => void sendQuestion(currentQuestion)}
+        >
+          {currentQuestion}
+        </button>
+        <button
+          type="button"
+          className="chat-widget-next-question"
+          aria-label="Next question"
+          onClick={() =>
+            setQuestionIndex((index) => (index + 1) % PREDEFINED_QUESTIONS.length)
+          }
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+            <path
+              d="M4 12h15m-6-6 6 6-6 6"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
+      </div>
 
       <div className="chat-widget-messages" role="log" aria-live="polite">
         {messages.map((message) => (

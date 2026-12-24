@@ -2,6 +2,7 @@ import { act, cleanup, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ChatWidget, type WidgetLang } from './ChatWidget'
+import { PREDEFINED_QUESTIONS } from './predefinedQuestions'
 import { TOKEN_STORAGE_KEY } from './api'
 
 function jsonResponse(body: unknown, status = 200): Response {
@@ -33,13 +34,117 @@ describe('ChatWidget', () => {
     ['ca', "Assistent d'IA nutricional"],
     ['es', 'Asistente de IA nutricional'],
     ['en', 'Nutritional AI Assistant'],
-  ])('renders the %s title and no other static text', (lang, title) => {
+  ])('renders the %s title, one predefined question and no other static text', (lang, title) => {
     const { container } = render(<ChatWidget initialLang={lang} />)
+    const firstQuestion = PREDEFINED_QUESTIONS[0][lang]
 
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(title)
-    expect(container.textContent).toBe(title)
+    expect(screen.getByRole('button', { name: firstQuestion })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Next question' })).toBeInTheDocument()
+    expect(container.textContent).toBe(title + firstQuestion)
     expect(screen.getByRole('textbox')).toHaveValue('')
     expect(screen.getByRole('button', { name: 'Send' })).toBeDisabled()
+  })
+
+  it('advances the single visible question on arrow clicks and wraps around', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<ChatWidget initialLang="ca" />)
+    const nextButton = screen.getByRole('button', { name: 'Next question' })
+
+    expect(container.textContent).toBe(
+      "Assistent d'IA nutricional" + PREDEFINED_QUESTIONS[0].ca,
+    )
+    expect(screen.queryByRole('button', { name: PREDEFINED_QUESTIONS[1].ca })).not.toBeInTheDocument()
+
+    await user.click(nextButton)
+    expect(screen.getByRole('button', { name: PREDEFINED_QUESTIONS[1].ca })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: PREDEFINED_QUESTIONS[0].ca })).not.toBeInTheDocument()
+    expect(container.textContent).toBe(
+      "Assistent d'IA nutricional" + PREDEFINED_QUESTIONS[1].ca,
+    )
+
+    for (let index = 2; index < PREDEFINED_QUESTIONS.length; index += 1) {
+      await user.click(nextButton)
+      expect(screen.getByRole('button', { name: PREDEFINED_QUESTIONS[index].ca })).toBeInTheDocument()
+    }
+
+    await user.click(nextButton)
+    expect(screen.getByRole('button', { name: PREDEFINED_QUESTIONS[0].ca })).toBeInTheDocument()
+    expect(container.textContent).toBe(
+      "Assistent d'IA nutricional" + PREDEFINED_QUESTIONS[0].ca,
+    )
+  })
+
+  it('does not send a request when clicking the arrow button', async () => {
+    const user = userEvent.setup()
+    const fetchMock = mockApi(() => jsonResponse({ answer: 'Resposta' }))
+
+    render(<ChatWidget initialLang="en" />)
+    await user.click(screen.getByRole('button', { name: 'Next question' }))
+    await user.click(screen.getByRole('button', { name: 'Next question' }))
+
+    expect(fetchMock).not.toHaveBeenCalled()
+    expect(screen.queryByRole('status')).not.toBeInTheDocument()
+  })
+
+  it('submits the visible localized question when clicking its text', async () => {
+    const user = userEvent.setup()
+    const answer = 'Resposta a la pregunta predefinida.'
+    const fetchMock = mockApi((url) => {
+      if (url === '/api/public/chat') {
+        return jsonResponse({ answer, conversation_id: 'pub-conv-q' })
+      }
+      throw new Error(`Unexpected request: ${url}`)
+    })
+
+    render(<ChatWidget initialLang="es" />)
+    const nextButton = screen.getByRole('button', { name: 'Next question' })
+    await user.click(nextButton)
+    const expectedQuestion = PREDEFINED_QUESTIONS[1].es
+    await user.click(screen.getByRole('button', { name: expectedQuestion }))
+
+    expect(await screen.findByText(answer)).toBeInTheDocument()
+    expect(document.querySelector('.chat-widget-message.user')).toHaveTextContent(expectedQuestion)
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    const [url, init] = fetchMock.mock.calls[0]
+    expect(url).toBe('/api/public/chat')
+    expect(init?.method).toBe('POST')
+    expect(init?.headers).toEqual({ 'Content-Type': 'application/json' })
+    expect(JSON.parse(String(init?.body))).toEqual({
+      question: expectedQuestion,
+      conversation_id: null,
+    })
+  })
+
+  it('updates the displayed question in place when the language changes', async () => {
+    const user = userEvent.setup()
+    render(<ChatWidget initialLang="ca" />)
+    await user.click(screen.getByRole('button', { name: 'Next question' }))
+    await user.click(screen.getByRole('button', { name: 'Next question' }))
+    const index = 2
+
+    expect(screen.getByRole('button', { name: PREDEFINED_QUESTIONS[index].ca })).toBeInTheDocument()
+
+    act(() => {
+      window.dispatchEvent(
+        new MessageEvent('message', {
+          data: { type: 'nutrition-lang', lang: 'es' },
+          origin: window.location.origin,
+        }),
+      )
+    })
+    expect(screen.getByRole('button', { name: PREDEFINED_QUESTIONS[index].es })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: PREDEFINED_QUESTIONS[index].ca })).not.toBeInTheDocument()
+
+    act(() => {
+      window.dispatchEvent(
+        new MessageEvent('message', {
+          data: { type: 'nutrition-lang', lang: 'en' },
+          origin: window.location.origin,
+        }),
+      )
+    })
+    expect(screen.getByRole('button', { name: PREDEFINED_QUESTIONS[index].en })).toBeInTheDocument()
   })
 
   it('switches the title on same-origin nutrition-lang messages and ignores other origins', () => {

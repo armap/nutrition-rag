@@ -27,12 +27,20 @@ Response:
 
 ## Evidence and safety
 
-The endpoint reuses `retrieve_framework_chunks` (Postgres/pgvector with keyword
-fallback), optional cached PubMed lookup (`PUBMED_ENABLED`), and
-`synthesize_answer(..., plain=True)` in `app/retrieval/llm.py`. The plain prompt
-forbids formatting, links, citations, and disclaimers, and
+The endpoint uses `retrieve_all_framework_chunks` (Postgres/pgvector similarity
+with keyword ranking fallback, preserving every indexed framework chunk in
+relevance order without a top-3 cutoff), optional cached PubMed lookup
+(`PUBMED_ENABLED`), and `synthesize_answer(..., plain=True)` in
+`app/retrieval/llm.py`. Unlike `/api/chat`, which retrieves a small top-k set,
+the public chat sends the full owner framework to the model so broad questions
+about diet, weight, and health are answered comprehensively from the whole
+document. The comprehensive plain prompt asks for complete, multi-paragraph
+plain prose covering all directly relevant framework guidance, never refuses
+when related guidance exists in the framework, and treats PubMed metadata as
+supplementary only. It forbids formatting, links, citations, and disclaimers;
 `sanitize_plain_text` strips any residual markdown, URLs, bracket markers,
-reference sections, and disclaimer sentences as a defensive second layer.
+reference sections, and disclaimer sentences while preserving paragraph breaks
+as a defensive second layer.
 
 When no evidence is retrieved or the LLM fails, the endpoint returns a short honest
 plain-text message and never fabricates references or evidence.

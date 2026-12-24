@@ -25,7 +25,11 @@ def _keyword_retrieve(chunks: list[Chunk], question: str, *, limit: int) -> list
     return [chunk for _, _, chunk in scored[:limit]]
 
 
-def _vector_retrieve(session: Session, question: str, *, limit: int) -> list[Chunk] | None:
+def _all_indexed_chunks(session: Session) -> list[Chunk]:
+    return list(session.scalars(select(Chunk).join(Document, Chunk.document_id == Document.id)))
+
+
+def _vector_retrieve(session: Session, question: str, *, limit: int | None) -> list[Chunk] | None:
     embedder = get_embedding_client()
     if embedder is None:
         return None
@@ -36,9 +40,24 @@ def _vector_retrieve(session: Session, question: str, *, limit: int) -> list[Chu
         .join(Document, Chunk.document_id == Document.id)
         .where(Chunk.embedding.is_not(None))
         .order_by(Chunk.embedding.cosine_distance(q))
-        .limit(limit)
     )
+    if limit is not None:
+        stmt = stmt.limit(limit)
     return list(session.scalars(stmt))
+
+
+def _keyword_rank_all(chunks: list[Chunk], question: str) -> list[Chunk]:
+    """Rank every chunk by keyword relevance, preserving unmatched chunks too."""
+    terms = _terms(question)
+    if not terms:
+        return list(chunks)
+    scored: list[tuple[int, int, Chunk]] = []
+    for chunk in chunks:
+        haystack = chunk.text.lower()
+        score = sum(haystack.count(term) for term in terms)
+        scored.append((score, -chunk.chunk_index, chunk))
+    scored.sort(key=lambda item: (item[0], item[1]), reverse=True)
+    return [chunk for _, _, chunk in scored]
 
 
 def retrieve_framework_chunks(session: Session, question: str, *, limit: int = 3) -> list[Chunk]:
@@ -54,5 +73,23 @@ def retrieve_framework_chunks(session: Session, question: str, *, limit: int = 3
     if vector:
         return vector
 
-    chunks = list(session.scalars(select(Chunk).join(Document, Chunk.document_id == Document.id)))
-    return _keyword_retrieve(chunks, question, limit=limit)
+    return _keyword_retrieve(_all_indexed_chunks(session), question, limit=limit)
+
+
+def retrieve_all_framework_chunks(session: Session, question: str) -> list[Chunk]:
+    """Retrieve ALL indexed framework chunks, ranked by relevance and never truncated.
+
+    Uses pgvector cosine similarity when available (appending any chunks without
+    embeddings), otherwise ranks every chunk by keyword overlap while keeping
+    unmatched chunks. Used by the public chat so no part of the owner framework
+    is omitted from the answer.
+    """
+    chunks = _all_indexed_chunks(session)
+    try:
+        ranked = _vector_retrieve(session, question, limit=None)
+    except Exception:
+        ranked = None
+    if ranked:
+        seen = {chunk.id for chunk in ranked}
+        return ranked + [chunk for chunk in chunks if chunk.id not in seen]
+    return _keyword_rank_all(chunks, question)

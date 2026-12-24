@@ -13,8 +13,9 @@
 .ai-launcher svg{transition:transform .18s ease}
 
 .ai-chat-window{
-  position:fixed;right:20px;bottom:88px;z-index:55;
-  width:min(92vw,390px);height:min(70vh,540px);
+  position:fixed;left:auto;top:auto;right:20px;bottom:88px;z-index:55;
+  width:min(94vw,1000px);
+  height:calc(100vh - 120px);height:calc(100dvh - 120px);
   overflow:hidden;border:1px solid var(--line);border-radius:18px;
   background:var(--surf);box-shadow:0 20px 60px -14px var(--shadow2);
   animation:ai-chat-in .18s ease-out;
@@ -26,7 +27,10 @@
 
 @media(max-width:480px){
   .ai-launcher{right:14px;bottom:14px}
-  .ai-chat-window{right:14px;bottom:82px}
+  .ai-chat-window{
+    left:12px;right:12px;bottom:84px;width:auto;
+    height:calc(100vh - 100px);height:calc(100dvh - 100px);
+  }
 }
 @media(prefers-reduced-motion:reduce){
   .ai-launcher,.ai-launcher svg{transition:none}

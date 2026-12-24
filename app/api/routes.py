@@ -35,7 +35,7 @@ from app.observability.otel import chat_spans, set_span_attributes
 from app.research.pubmed import search_pubmed_articles
 from app.research.pubmed_cache import get_cached_articles, set_cached_articles
 from app.retrieval.llm import sanitize_plain_text, synthesize_answer
-from app.retrieval.service import retrieve_framework_chunks
+from app.retrieval.service import retrieve_all_framework_chunks, retrieve_framework_chunks
 
 router = APIRouter()
 
@@ -393,7 +393,7 @@ def public_chat(
 
     if db is not None:
         try:
-            chunks = retrieve_framework_chunks(db, request.question)
+            chunks = retrieve_all_framework_chunks(db, request.question)
         except Exception:
             chunks = []
 

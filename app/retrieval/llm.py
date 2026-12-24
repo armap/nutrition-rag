@@ -20,18 +20,23 @@ Rules:
 - Do not give medical advice. Include a brief non-medical-advice note in plain language.
 - Prefer concise, practical explanations grounded in the cited evidence."""
 
-PLAIN_SYSTEM_PROMPT = """You are a nutrition research assistant answering inside a simple plain-text chat widget.
-Answer using ONLY the evidence provided.
+PUBLIC_CHAT_SYSTEM_PROMPT = """You are a nutrition research assistant answering inside a simple plain-text chat widget.
+Answer using ONLY the evidence provided, with the OWNER FRAMEWORK EVIDENCE as the primary source.
 
 Rules:
-- Write a concise, natural prose answer in one short paragraph of a few sentences.
+- Use ALL relevant information from the provided OWNER FRAMEWORK EVIDENCE that directly answers the question. Do not stop early, do not skim, and do not omit relevant sections of the document.
+- Write a complete, detailed, comprehensive answer in natural human-readable plain prose, in the same language as the question. Multiple paragraphs are allowed and encouraged whenever the framework covers several relevant points; cover every directly relevant point from the document.
+- Never refuse to answer or claim that the evidence is insufficient when the framework contains related guidance, including general diet questions such as the best diet to lose weight or avoid overweight. If a specific detail genuinely is not in the framework, simply leave that detail out instead of inventing it; do not add a refusal or disclaimer.
+- Treat PUBMED EVIDENCE (metadata only) as supplementary context; it must not displace, override, or shorten the framework guidance, and metadata-only results are never a reason to refuse.
 - Use NO markdown or formatting: no bold, italics, underscores, hashes/headings, backticks, bullet points, numbered lists, or tables.
-- Use NO links, URLs, or bracket citation markers (such as [PMID:...] or [google-doc:...#chunk-...]).
+- Use NO links, URLs, Google Doc links, or bracket citation markers (such as [PMID:...] or [google-doc:...#chunk-...]).
 - Do NOT include a References, Cites, Fonts, or Sources section, and do NOT add a disclaimer or medical-advice note.
 - Do NOT start with "Based on the provided evidence" or similar preambles; answer directly.
-- Do not fabricate references, studies, facts, or citations.
-- If evidence is missing or incomplete, say plainly that you don't have enough evidence to answer.
+- Do not fabricate references, studies, facts, or citations; use only the provided framework evidence (and PubMed metadata if provided).
 - If evidence conflicts, say so plainly in prose."""
+
+# Plain-text chat uses the comprehensive public prompt.
+PLAIN_SYSTEM_PROMPT = PUBLIC_CHAT_SYSTEM_PROMPT
 
 
 _URL_RE = re.compile(
@@ -44,13 +49,15 @@ _CITATION_MARKER_RE = re.compile(
     r"\b(?:pmid\s*[:#-]?\s*\d+|doi\s*[:#]\s*\S+|google-doc:[^\s,.;)]+|chunk-\d+)\b",
     re.IGNORECASE,
 )
-_HEADING_RE = re.compile(r"^\s*#{1,6}\s*", re.MULTILINE)
-_LIST_MARKER_RE = re.compile(r"^\s*(?:[-*+•]|\d+[.)])\s+", re.MULTILINE)
-_TABLE_SEPARATOR_RE = re.compile(r"^\s*\|?[\s:|-]+\|?\s*$", re.MULTILINE)
-_BLOCKQUOTE_RE = re.compile(r"^\s*>\s?", re.MULTILINE)
+# Line-based patterns use [ \t] rather than \s so they never consume blank-line
+# paragraph breaks while stripping markdown.
+_HEADING_RE = re.compile(r"^[ \t]*#{1,6}[ \t]*", re.MULTILINE)
+_LIST_MARKER_RE = re.compile(r"^[ \t]*(?:[-*+•]|\d+[.)])[ \t]+", re.MULTILINE)
+_TABLE_SEPARATOR_RE = re.compile(r"^[ \t]*\|?[ \t]*:?-{2,}[ \t:|-]*\|?[ \t]*$", re.MULTILINE)
+_BLOCKQUOTE_RE = re.compile(r"^[ \t]*>[ \t]?", re.MULTILINE)
 _SECTION_RE = re.compile(
-    r"(?:^|\n)\s*(?:#{1,6}\s*)?"
-    r"(?:references?|citations?|cites?|fonts?|sources?|bibliography)\s*(?::|\s*$)",
+    r"(?:^|\n)[ \t]*(?:#{1,6}[ \t]*)?"
+    r"(?:references?|citations?|cites?|fonts?|sources?|bibliography)[ \t]*(?::|[ \t]*$)",
     re.IGNORECASE,
 )
 _PREAMBLE_RE = re.compile(
@@ -94,15 +101,24 @@ def sanitize_plain_text(text: str) -> str:
     for token in ("**", "__", "`", "*", "_", "#"):
         cleaned = cleaned.replace(token, "")
 
-    # Collapse layout to a single prose paragraph before sentence-level filtering.
-    cleaned = " ".join(cleaned.split())
-    cleaned = _PREAMBLE_RE.sub("", cleaned)
-    sentences = [
-        sentence.strip()
-        for sentence in re.split(r"(?<=[.!?])\s+", cleaned)
-        if sentence.strip() and not _DISCLAIMER_RE.search(sentence)
-    ]
-    return " ".join(sentences).strip()
+    # Preserve multi-paragraph prose: collapse soft line wraps within a paragraph,
+    # keep blank-line paragraph breaks, and filter disclaimers sentence by sentence.
+    cleaned = cleaned.replace("\r\n", "\n").replace("\r", "\n")
+    cleaned = "\n".join(" ".join(line.split()) for line in cleaned.split("\n"))
+    cleaned = re.sub(r"\n{3,}", "\n\n", cleaned)
+    paragraphs: list[str] = []
+    for paragraph in re.split(r"\n{2,}", cleaned):
+        paragraph = re.sub(r"[ \t]*\n[ \t]*", " ", paragraph).strip()
+        paragraph = _PREAMBLE_RE.sub("", paragraph).strip()
+        sentences = [
+            sentence.strip()
+            for sentence in re.split(r"(?<=[.!?])\s+", paragraph)
+            if sentence.strip() and not _DISCLAIMER_RE.search(sentence)
+        ]
+        text = " ".join(sentences).strip()
+        if text:
+            paragraphs.append(text)
+    return "\n\n".join(paragraphs)
 
 
 def _extract_text(content) -> str:
@@ -274,16 +290,19 @@ def synthesize_answer(
             history_text = "Recent conversation:\n" + "\n".join(recent) + "\n\n"
 
     system_prompt = PLAIN_SYSTEM_PROMPT if plain else SYSTEM_PROMPT
+    no_evidence_instruction = " If there is no evidence, say you don't have enough evidence."
     human_template = (
         "{history}Question:\n{question}\n\nEvidence:\n{evidence}\n\n"
         + (
-            "Write a short, direct plain-prose answer. Do not include markdown, links, "
-            "citation markers, headings, disclaimers, or a preamble. "
-            "If there is no evidence, say you don't have enough evidence."
+            "Write a complete, comprehensive plain-prose answer using ALL relevant "
+            "OWNER FRAMEWORK EVIDENCE that directly answers the question; cover every "
+            "directly relevant point, in multiple paragraphs if needed. Do not include "
+            "markdown, links, citation markers, headings, lists, disclaimers, or a preamble. "
+            "Never refuse to answer when the framework contains related guidance."
             if plain
-            else "Write the answer. Cite evidence by reference labels like [PMID:...] or [google-doc:...#chunk-...]. "
-            "If there is no evidence, say you don't have enough evidence."
+            else "Write the answer. Cite evidence by reference labels like [PMID:...] or [google-doc:...#chunk-...]."
         )
+        + (no_evidence_instruction if not (chunks or pubmed_articles) else "")
     )
     # Avoid depending on init_chat_model; invoke with simple formatted messages.
     prompt = human_template.format(history=history_text, question=question, evidence=evidence)
