@@ -41,7 +41,7 @@
   gap: 8px;
   width: 100%;
   padding: 8px 16px;
-  border-bottom: 1px solid var(--border);
+  border-top: 1px solid var(--border);
   background: var(--bg);
   box-sizing: border-box;
 }
@@ -69,6 +69,7 @@
   background: var(--code-bg);
 }
 
+.chat-widget-prev-question,
 .chat-widget-next-question {
   flex: none;
   width: 32px;
@@ -85,6 +86,7 @@
 }
 
 .chat-widget-question-text:focus-visible,
+.chat-widget-prev-question:focus-visible,
 .chat-widget-next-question:focus-visible {
   outline: 2px solid var(--accent-border);
   outline-offset: 2px;
@@ -120,6 +122,7 @@
   overflow-wrap: anywhere;
   line-height: 1.5;
   font-size: 15px;
+  text-align: left;
 }
 
 .chat-widget-message.user {
@@ -147,6 +150,7 @@
   opacity: 0.8;
   line-height: 1.5;
   font-size: 15px;
+  text-align: left;
 }
 
 .chat-widget-thinking-dots {

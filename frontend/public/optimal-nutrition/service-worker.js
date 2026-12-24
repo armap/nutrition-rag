@@ -1,4 +1,4 @@
-const CACHE_NAME = "optimal-nutrition-shell-v11";
+const CACHE_NAME = "optimal-nutrition-shell-v12";
 const BASE_URL = new URL("./", self.location.href);
 const APP_FILES = [
   "./",

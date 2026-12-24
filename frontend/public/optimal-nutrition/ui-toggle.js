@@ -32,10 +32,21 @@
     postLang(lang);
   });
 
-  launcher.addEventListener('click', function () {
+  launcher.addEventListener('click', function (e) {
+    e.stopPropagation();
     var open = chatWindow.hidden;
     chatWindow.hidden = !open;
     launcher.setAttribute('aria-expanded', String(open));
+  });
+
+  // Clicking anywhere outside the chat window (and not on the launcher)
+  // closes/minimizes it the same way as tapping the robot button again.
+  document.addEventListener('click', function (e) {
+    if (chatWindow.hidden) return;
+    if (e.target && launcher.contains(e.target)) return;
+    if (e.target && chatWindow.contains(e.target)) return;
+    chatWindow.hidden = true;
+    launcher.setAttribute('aria-expanded', 'false');
   });
 
   function syncLang() {

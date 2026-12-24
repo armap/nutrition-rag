@@ -40,6 +40,7 @@ describe('ChatWidget', () => {
 
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(title)
     expect(screen.getByRole('button', { name: firstQuestion })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Previous question' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Next question' })).toBeInTheDocument()
     expect(container.textContent).toBe(title + firstQuestion)
     expect(screen.getByRole('textbox')).toHaveValue('')
@@ -81,8 +82,12 @@ describe('ChatWidget', () => {
 
     render(<ChatWidget initialLang="en" />)
     await user.click(screen.getByRole('button', { name: 'Next question' }))
-    await user.click(screen.getByRole('button', { name: 'Next question' }))
+    await user.click(screen.getByRole('button', { name: 'Previous question' }))
+    await user.click(screen.getByRole('button', { name: 'Previous question' }))
 
+    expect(
+      screen.getByRole('button', { name: PREDEFINED_QUESTIONS[PREDEFINED_QUESTIONS.length - 1].en }),
+    ).toBeInTheDocument()
     expect(fetchMock).not.toHaveBeenCalled()
     expect(screen.queryByRole('status')).not.toBeInTheDocument()
   })

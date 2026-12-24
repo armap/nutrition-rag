@@ -100,7 +100,44 @@ export function ChatWidget({ initialLang = 'ca' }: Props) {
         <h1 className="chat-widget-title">{TITLES[lang]}</h1>
       </header>
 
+      <div className="chat-widget-messages" role="log" aria-live="polite">
+        {messages.map((message) => (
+          <div key={message.id} className={`chat-widget-message ${message.role}`}>
+            {message.content}
+          </div>
+        ))}
+        {sending && (
+          <div className="chat-widget-thinking" role="status">
+            <span className="chat-widget-thinking-dots" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
+            {THINKING[lang]}
+          </div>
+        )}
+      </div>
+
       <div className="chat-widget-question-bar">
+        <button
+          type="button"
+          className="chat-widget-prev-question"
+          aria-label="Previous question"
+          onClick={() =>
+            setQuestionIndex((index) => (index - 1 + PREDEFINED_QUESTIONS.length) % PREDEFINED_QUESTIONS.length)
+          }
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+            <path
+              d="M15 18l-6-6 6-6"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
         <button
           type="button"
           className="chat-widget-question-text"
@@ -127,24 +164,6 @@ export function ChatWidget({ initialLang = 'ca' }: Props) {
             />
           </svg>
         </button>
-      </div>
-
-      <div className="chat-widget-messages" role="log" aria-live="polite">
-        {messages.map((message) => (
-          <div key={message.id} className={`chat-widget-message ${message.role}`}>
-            {message.content}
-          </div>
-        ))}
-        {sending && (
-          <div className="chat-widget-thinking" role="status">
-            <span className="chat-widget-thinking-dots" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-            </span>
-            {THINKING[lang]}
-          </div>
-        )}
       </div>
 
       <form className="chat-widget-composer" onSubmit={handleSubmit}>
