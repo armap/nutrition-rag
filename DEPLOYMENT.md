@@ -6,7 +6,7 @@ never committed.
 
 ### Live deployment (free tier)
 
-- Frontend: `https://optimal-nutrition-rag.vercel.app` (Vercel Hobby, project `nutrition-rag`;
+- Frontend: `https://eubiotic-nutrition.vercel.app` (Vercel Hobby, project `nutrition-rag`;
   `nutrition-rag.vercel.app` is already assigned to another team)
 - Backend: `https://nutrition-rag-api.onrender.com` (Render free Blueprint `nutrition-rag`)
 - Database: Neon project `nutrition-rag` (Postgres + pgvector)
@@ -17,8 +17,9 @@ never committed.
   workspace capped at 10 queries/month (`GUEST_QUERY_LIMIT`); registered accounts get private
   workspaces with 50 queries/month.
 - Optimal Nutrition UI (`optimal-nutrition/` repo) served statically from `frontend/public/optimal-nutrition/`
-  as the default landing view; a toggle bar switches to the RAG assistant and back. Mode persisted in
-  `localStorage` and `?ui=` query param.
+  as the full-screen landing view. A floating robot button at bottom right opens a minimal AI chat
+  widget (`/?widget=1&lang=ca|es|en`) backed by the unauthenticated, unlimited plain-text
+  `POST /api/public/chat` endpoint (`docs/public-chat.md`).
 
 ## 1. Neon (Postgres + pgvector)
 
@@ -42,7 +43,7 @@ never committed.
    - `ADMIN_SYNC_TOKEN` — a long random secret of your choice
    - `AUTH_SECRET` — a long random signing key for user session tokens (required in production)
    - `CORS_ORIGINS` — your exact Vercel URL, e.g.
-     `http://localhost:5173,https://optimal-nutrition-rag.vercel.app`
+     `http://localhost:5173,https://eubiotic-nutrition.vercel.app`
      (comma-separated, no spaces)
    - Optional: `NCBI_API_KEY`, `NCBI_EMAIL` if enabling PubMed.
 4. Deploy. Render will run `pip install .`, apply additive migrations, and start Uvicorn on `$PORT`.

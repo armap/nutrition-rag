@@ -37,23 +37,27 @@
 - [x] Real embedding provider wiring for pgvector semantic retrieval (Gemini)
 - [x] Deployment config/docs prepared (Vercel frontend rewrite + backend env notes)
 
-- [x] Live free deployment: Vercel Hobby frontend (`https://optimal-nutrition-rag.vercel.app`),
+- [x] Live free deployment: Vercel Hobby frontend (`https://eubiotic-nutrition.vercel.app`),
   Render free backend (`https://nutrition-rag-api.onrender.com`), Neon Postgres/pgvector;
   migrations on start, CORS configured, owner Google Doc framework synced (94 chunks)
 - [x] Shared public guest mode (`POST /api/auth/guest`, 10 queries/month cap) with
   "Continua com a convidat" UI and account upgrade CTA
-- [x] Optimal Nutrition UI integrated as default view (`/optimal-nutrition/` iframe) with
-  toggle buttons in both directions; mode persisted in `localStorage` and `?ui=` URL param
+- [x] Optimal Nutrition UI as full-screen landing view (`/optimal-nutrition/` iframe) with
+  matching PWA icons/manifest/service worker at root and full-height mobile drawer
+- [x] Floating bottom-right robot launcher toggles a minimal AI chat window
+  (`/?widget=1&lang=ca|es|en`); title localized in CA/ES/EN, no login/quota/disclaimer text;
+  backed by unauthenticated, unlimited plain-text `POST /api/public/chat`
+  (`docs/public-chat.md`), with no markdown, links, citations, or disclaimers in answers
 
 ## Blocked
 
 - None currently. (`nutrition-rag.vercel.app` is taken by another Vercel team; the live
-  custom-named URL is `optimal-nutrition-rag.vercel.app`).
+  custom-named URL is `eubiotic-nutrition.vercel.app`).
 
 ## Verification (current)
 
-- `.venv/bin/pytest -q` → 114 passed
-- `cd frontend && npm test -- --run`, `npm run build`, `npm run lint` → 25 tests passed,
+- `.venv/bin/pytest -q` → 122 passed
+- `cd frontend && npm test -- --run`, `npm run build`, `npm run lint` → 32 tests passed,
   build/lint clean
 
 ## Reviewer audit & follow-ups
