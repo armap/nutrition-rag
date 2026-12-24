@@ -10,6 +10,12 @@ const TITLES: Record<WidgetLang, string> = {
   en: 'Nutritional AI Assistant',
 }
 
+const THINKING: Record<WidgetLang, string> = {
+  ca: 'Pensant…',
+  es: 'Pensando…',
+  en: 'Thinking…',
+}
+
 const LANG_MESSAGE_TYPE = 'nutrition-lang'
 
 type WidgetMessage = {
@@ -96,6 +102,16 @@ export function ChatWidget({ initialLang = 'ca' }: Props) {
             {message.content}
           </div>
         ))}
+        {sending && (
+          <div className="chat-widget-thinking" role="status">
+            <span className="chat-widget-thinking-dots" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
+            {THINKING[lang]}
+          </div>
+        )}
       </div>
 
       <form className="chat-widget-composer" onSubmit={handleSubmit}>

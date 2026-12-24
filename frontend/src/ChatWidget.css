@@ -67,6 +67,64 @@
   background: var(--code-bg);
 }
 
+.chat-widget-thinking {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 85%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--code-bg);
+  color: var(--text-h);
+  opacity: 0.8;
+  line-height: 1.5;
+  font-size: 15px;
+}
+
+.chat-widget-thinking-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.chat-widget-thinking-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: chat-widget-pulse 1.2s infinite ease-in-out;
+}
+
+.chat-widget-thinking-dots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.chat-widget-thinking-dots i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes chat-widget-pulse {
+  0%,
+  60%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-widget-thinking-dots i {
+    animation: none;
+    opacity: 0.7;
+  }
+}
+
 .chat-widget-composer {
   flex: none;
   display: flex;

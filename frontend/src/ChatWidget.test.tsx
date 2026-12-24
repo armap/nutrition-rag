@@ -11,7 +11,7 @@ function jsonResponse(body: unknown, status = 200): Response {
   })
 }
 
-function mockApi(handler: (url: string, init?: RequestInit) => Response) {
+function mockApi(handler: (url: string, init?: RequestInit) => Response | Promise<Response>) {
   const fetchMock = vi.fn<typeof fetch>((input, init) =>
     Promise.resolve(handler(String(input), init)),
   )
@@ -186,5 +186,38 @@ describe('ChatWidget', () => {
       })
     })
     expect(screen.getAllByText('Resposta')).toHaveLength(2)
+  })
+
+  it('shows a localized thinking message while waiting and hides it once the answer arrives', async () => {
+    const user = userEvent.setup()
+    let resolveResponse: (response: Response) => void = () => {}
+    mockApi(
+      () =>
+        new Promise<Response>((resolve) => {
+          resolveResponse = resolve
+        }),
+    )
+
+    render(<ChatWidget initialLang="ca" />)
+    expect(screen.queryByRole('status')).not.toBeInTheDocument()
+
+    await user.type(screen.getByRole('textbox'), 'Quina proteïna?{Enter}')
+    expect(await screen.findByRole('status')).toHaveTextContent('Pensant…')
+
+    act(() => {
+      window.dispatchEvent(
+        new MessageEvent('message', {
+          data: { type: 'nutrition-lang', lang: 'es' },
+          origin: window.location.origin,
+        }),
+      )
+    })
+    expect(screen.getByRole('status')).toHaveTextContent('Pensando…')
+
+    await act(async () => {
+      resolveResponse(jsonResponse({ answer: 'Resposta final', conversation_id: 'c1' }))
+    })
+    expect(await screen.findByText('Resposta final')).toBeInTheDocument()
+    expect(screen.queryByRole('status')).not.toBeInTheDocument()
   })
 })
