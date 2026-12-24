@@ -13,7 +13,6 @@
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <meta name="description" content="Fonaments de nutrició òptimament saludable: macro-nutrients, micro-nutrients, anti-nutrients i recomanacions.">
 <title>Fonaments de nutrició òptimament saludable</title>
-<link rel="stylesheet" href="./ui-toggle.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap" rel="stylesheet">
@@ -143,6 +142,7 @@ main{max-width:none;margin:0;padding:16px 0 90px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
+<link rel="stylesheet" href="./ui-toggle.css">
 </head>
 <body>
 <header class="top"><div class="top-in">
@@ -290,19 +290,40 @@ else if(location.hash)reveal(location.hash.slice(1),true);
 addEventListener('hashchange',()=>reveal(location.hash.slice(1),true));
 }
 const installButton=$('#installApp'),installGuide=$('#installGuide'),installInstructions=$('#installInstructions');
-let deferredInstall=null;
 const isInstalled=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 if(isInstalled)installButton.hidden=true;
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e});
-addEventListener('appinstalled',()=>{deferredInstall=null;installButton.hidden=true});
 $('#installClose').onclick=()=>installGuide.close();
-installButton.onclick=async()=>{
- if(deferredInstall){const promptEvent=deferredInstall;deferredInstall=null;await promptEvent.prompt();const result=await promptEvent.userChoice;if(result&&result.outcome==='accepted')installButton.hidden=true;return}
+function showInstallGuide(){
  const ua=navigator.userAgent||'',key=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'installIOS':/Android/.test(ua)?'installAndroid':/Macintosh|Mac OS X/.test(ua)?'installMac':'installOther';
  const translations=JSON.parse($('#i18n').textContent)._ui;installInstructions.textContent=(translations[document.documentElement.lang]||translations.en)[key]||translations.en[key];
  if(typeof installGuide.showModal==='function')installGuide.showModal();else installGuide.setAttribute('open','');
-};
-if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js',{scope:'./'}).catch(()=>{}));
+}
+if(window.parent&&window.parent!==window){
+ let installRequested=false;
+ addEventListener('message',e=>{
+  if(e.origin!==location.origin||e.source!==window.parent||!e.data)return;
+  if(e.data.type==='nutrition-install-result'){
+   installRequested=false;
+   if(e.data.installed)installButton.hidden=true;
+  }else if(e.data.type==='nutrition-install-guide'&&installRequested){
+   installRequested=false;
+   showInstallGuide();
+  }
+ });
+ installButton.onclick=()=>{
+  installRequested=true;
+  window.parent.postMessage({type:'nutrition-install-app'},location.origin);
+ };
+}else{
+ let deferredInstall=null;
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e});
+ addEventListener('appinstalled',()=>{deferredInstall=null;installButton.hidden=true});
+ installButton.onclick=async()=>{
+  if(deferredInstall){const promptEvent=deferredInstall;deferredInstall=null;await promptEvent.prompt();const result=await promptEvent.userChoice;if(result&&result.outcome==='accepted')installButton.hidden=true;return}
+  showInstallGuide();
+ };
+ if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js',{scope:'./'}).catch(()=>{}));
+}
 
 boot();
 </script>
