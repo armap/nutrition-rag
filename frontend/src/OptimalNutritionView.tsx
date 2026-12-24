@@ -1,16 +1,11 @@
 import { useEffect, useRef } from 'react'
-import { UI_SWITCH_MESSAGE_TYPE, type UiMode } from './uiMode.ts'
 
 type BeforeInstallPromptEvent = Event & {
   prompt: () => Promise<void>
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>
 }
 
-type Props = {
-  onSwitchMode: (mode: UiMode) => void
-}
-
-export function OptimalNutritionView({ onSwitchMode }: Props) {
+export function OptimalNutritionView() {
   const frameRef = useRef<HTMLIFrameElement>(null)
   const deferredPromptRef = useRef<BeforeInstallPromptEvent | null>(null)
 
@@ -40,11 +35,6 @@ export function OptimalNutritionView({ onSwitchMode }: Props) {
       const frameWindow = frameRef.current?.contentWindow
       if (event.source !== frameWindow) return
 
-      if (event.data?.type === UI_SWITCH_MESSAGE_TYPE && event.data?.mode === 'rag') {
-        onSwitchMode('rag')
-        return
-      }
-
       if (event.data?.type === 'nutrition-install-app') {
         const promptEvent = deferredPromptRef.current
         if (promptEvent) {
@@ -66,7 +56,7 @@ export function OptimalNutritionView({ onSwitchMode }: Props) {
     }
     window.addEventListener('message', handleMessage)
     return () => window.removeEventListener('message', handleMessage)
-  }, [onSwitchMode])
+  }, [])
 
   return (
     <iframe

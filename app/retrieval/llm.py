@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 import time
 
 from langchain_core.language_models.chat_models import BaseChatModel
@@ -18,6 +19,90 @@ Rules:
 - If evidence conflicts, explain the conflict.
 - Do not give medical advice. Include a brief non-medical-advice note in plain language.
 - Prefer concise, practical explanations grounded in the cited evidence."""
+
+PLAIN_SYSTEM_PROMPT = """You are a nutrition research assistant answering inside a simple plain-text chat widget.
+Answer using ONLY the evidence provided.
+
+Rules:
+- Write a concise, natural prose answer in one short paragraph of a few sentences.
+- Use NO markdown or formatting: no bold, italics, underscores, hashes/headings, backticks, bullet points, numbered lists, or tables.
+- Use NO links, URLs, or bracket citation markers (such as [PMID:...] or [google-doc:...#chunk-...]).
+- Do NOT include a References, Cites, Fonts, or Sources section, and do NOT add a disclaimer or medical-advice note.
+- Do NOT start with "Based on the provided evidence" or similar preambles; answer directly.
+- Do not fabricate references, studies, facts, or citations.
+- If evidence is missing or incomplete, say plainly that you don't have enough evidence to answer.
+- If evidence conflicts, say so plainly in prose."""
+
+
+_URL_RE = re.compile(
+    r"(?:https?://|www\.)\S+|\b(?:docs\.google\.com|pubmed\.ncbi\.nlm\.nih\.gov|doi\.org)/\S+",
+    re.IGNORECASE,
+)
+_MARKDOWN_LINK_RE = re.compile(r"!?\[([^\]]*)\]\([^)]*\)")
+_BRACKET_MARKER_RE = re.compile(r"\[[^\]]*\]")
+_CITATION_MARKER_RE = re.compile(
+    r"\b(?:pmid\s*[:#-]?\s*\d+|doi\s*[:#]\s*\S+|google-doc:[^\s,.;)]+|chunk-\d+)\b",
+    re.IGNORECASE,
+)
+_HEADING_RE = re.compile(r"^\s*#{1,6}\s*", re.MULTILINE)
+_LIST_MARKER_RE = re.compile(r"^\s*(?:[-*+•]|\d+[.)])\s+", re.MULTILINE)
+_TABLE_SEPARATOR_RE = re.compile(r"^\s*\|?[\s:|-]+\|?\s*$", re.MULTILINE)
+_BLOCKQUOTE_RE = re.compile(r"^\s*>\s?", re.MULTILINE)
+_SECTION_RE = re.compile(
+    r"(?:^|\n)\s*(?:#{1,6}\s*)?"
+    r"(?:references?|citations?|cites?|fonts?|sources?|bibliography)\s*(?::|\s*$)",
+    re.IGNORECASE,
+)
+_PREAMBLE_RE = re.compile(
+    r"\b(?:based on|according to|using)\s+(?:the\s+)?"
+    r"(?:provided|retrieved|available|given|current|supplied)\s+evidence\s*[,:]?\s*",
+    re.IGNORECASE,
+)
+_DISCLAIMER_RE = re.compile(
+    r"(not medical advice|not (?:intended as|constitute|be considered|provide) medical advice|"
+    r"informational purposes only|not a substitute for (?:medical|professional)|"
+    r"consult (?:a |your |with )?(?:qualified |healthcare |health |medical |registered )?"
+    r"(?:health professional|healthcare provider|medical professional|doctor|physician|dietitian|professional)|"
+    r"seek (?:medical|professional|qualified) advice|"
+    r"for personal(?:ized)? (?:medical |nutrition |health )?guidance|"
+    r"limited to retrieved evidence|may be incomplete|"
+    r"if evidence conflicts|not (?:intended to )?diagnose|"
+    r"always (?:talk to|check with|consult))",
+    re.IGNORECASE,
+)
+
+
+def sanitize_plain_text(text: str) -> str:
+    """Strip markdown, links, citations, headings, and disclaimers from LLM prose.
+
+    Defensive second layer behind PLAIN_SYSTEM_PROMPT for the plain-text widget.
+    """
+    if not text:
+        return ""
+
+    cleaned = _MARKDOWN_LINK_RE.sub(r"\1", text)
+    cleaned = _URL_RE.sub("", cleaned)
+    cleaned = _BRACKET_MARKER_RE.sub("", cleaned)
+    cleaned = _CITATION_MARKER_RE.sub("", cleaned)
+    cleaned = _SECTION_RE.split(cleaned, maxsplit=1)[0]
+    cleaned = re.sub(r"```[a-zA-Z0-9]*", "", cleaned)
+    cleaned = _TABLE_SEPARATOR_RE.sub("", cleaned)
+    cleaned = _HEADING_RE.sub("", cleaned)
+    cleaned = _LIST_MARKER_RE.sub("", cleaned)
+    cleaned = _BLOCKQUOTE_RE.sub("", cleaned)
+    cleaned = cleaned.replace("|", " ")
+    for token in ("**", "__", "`", "*", "_", "#"):
+        cleaned = cleaned.replace(token, "")
+
+    # Collapse layout to a single prose paragraph before sentence-level filtering.
+    cleaned = " ".join(cleaned.split())
+    cleaned = _PREAMBLE_RE.sub("", cleaned)
+    sentences = [
+        sentence.strip()
+        for sentence in re.split(r"(?<=[.!?])\s+", cleaned)
+        if sentence.strip() and not _DISCLAIMER_RE.search(sentence)
+    ]
+    return " ".join(sentences).strip()
 
 
 def _extract_text(content) -> str:
@@ -127,8 +212,20 @@ def _invoke_with_retry(model, messages: list[tuple[str, str]], *, attempts: int 
     raise last
 
 
-def synthesize_answer(*, question: str, chunks, pubmed_articles, disclaimer: str, history: list | None = None) -> tuple[ChatResponse, dict] | tuple[None, None]:
-    """Return an LLM-synthesized evidence-grounded answer and token usage, or (None, None) if LLM unavailable."""
+def synthesize_answer(
+    *,
+    question: str,
+    chunks,
+    pubmed_articles,
+    disclaimer: str,
+    history: list | None = None,
+    plain: bool = False,
+) -> tuple[ChatResponse, dict] | tuple[None, None]:
+    """Return an LLM-synthesized evidence-grounded answer and token usage, or (None, None) if LLM unavailable.
+
+    When ``plain=True`` the prompt asks for plain prose without formatting, links,
+    citations, or disclaimers, and the resulting answer is sanitized defensively.
+    """
     model = get_chat_model()
     if model is None:
         return None, None
@@ -176,19 +273,24 @@ def synthesize_answer(*, question: str, chunks, pubmed_articles, disclaimer: str
         if recent:
             history_text = "Recent conversation:\n" + "\n".join(recent) + "\n\n"
 
-    messages = [
-        ("system", SYSTEM_PROMPT),
-        (
-            "human",
-            "{history}Question:\n{question}\n\nEvidence:\n{evidence}\n\n"
-            "Write the answer. Cite evidence by reference labels like [PMID:...] or [google-doc:...#chunk-...]. "
-            "If there is no evidence, say you don't have enough evidence.",
-        ),
-    ]
+    system_prompt = PLAIN_SYSTEM_PROMPT if plain else SYSTEM_PROMPT
+    human_template = (
+        "{history}Question:\n{question}\n\nEvidence:\n{evidence}\n\n"
+        + (
+            "Write a short, direct plain-prose answer. Do not include markdown, links, "
+            "citation markers, headings, disclaimers, or a preamble. "
+            "If there is no evidence, say you don't have enough evidence."
+            if plain
+            else "Write the answer. Cite evidence by reference labels like [PMID:...] or [google-doc:...#chunk-...]. "
+            "If there is no evidence, say you don't have enough evidence."
+        )
+    )
     # Avoid depending on init_chat_model; invoke with simple formatted messages.
-    prompt = messages[1][1].format(history=history_text, question=question, evidence=evidence)
-    result = _invoke_with_retry(model, [("system", messages[0][1]), ("human", prompt)])
+    prompt = human_template.format(history=history_text, question=question, evidence=evidence)
+    result = _invoke_with_retry(model, [("system", system_prompt), ("human", prompt)])
     content = _extract_text(getattr(result, "content", result))
+    if plain:
+        content = sanitize_plain_text(content)
 
     # Extract token usage from response metadata (provider-specific)
     usage = {}
@@ -203,6 +305,11 @@ def synthesize_answer(*, question: str, chunks, pubmed_articles, disclaimer: str
         usage["output_tokens"] = result.usage_metadata.get("output_tokens")
 
     return (
-        ChatResponse(answer=content.strip(), citations=citations, evidence_kinds=evidence_kinds, disclaimer=disclaimer),
+        ChatResponse(
+            answer=content.strip(),
+            citations=citations,
+            evidence_kinds=evidence_kinds,
+            disclaimer="" if plain else disclaimer,
+        ),
         usage,
     )

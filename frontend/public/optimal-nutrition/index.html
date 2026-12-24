@@ -142,7 +142,7 @@ main{max-width:none;margin:0;padding:16px 0 90px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
-<link rel="stylesheet" href="./ui-toggle.css?v=2">
+<link rel="stylesheet" href="./ui-toggle.css?v=3">
 </head>
 <body>
 <header class="top"><div class="top-in">
@@ -154,7 +154,6 @@ main{max-width:none;margin:0;padding:16px 0 90px}
 <svg class="i-e" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9l5-5 5 5M7 15l5 5 5-5"/></svg>
 </button>
 </div></header>
-<div class="ui-switch-bar" role="region" aria-label="Canvi d'interfície"><button class="ui-switch-btn" id="switchToRag" type="button">Canvia a l'assistent RAG →</button></div>
 <div class="crumbs" id="crumbs" aria-hidden="true"><div class="cr cr1" hidden></div><div class="cr cr2" hidden></div><div class="cr cr3" hidden></div></div>
 <div class="layout">
 <aside class="drawer" id="drawer" aria-label="Índex">
@@ -172,6 +171,10 @@ main{max-width:none;margin:0;padding:16px 0 90px}
 <p id="installInstructions"></p>
 <button class="btn" id="installClose" type="button" data-ui="installClose">Tancar</button>
 </dialog>
+<div class="ai-chat-window" id="aiChatWindow" hidden><iframe id="aiChatFrame" title="Nutritional AI Assistant" src="/?widget=1&amp;lang=ca"></iframe></div>
+<button class="ai-launcher" id="aiLauncher" type="button" aria-label="AI Assistant" aria-controls="aiChatWindow" aria-expanded="false">
+<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v2.5"/><circle cx="12" cy="2.3" r="1" fill="currentColor" stroke="none"/><rect x="4" y="5.5" width="16" height="12" rx="3.5"/><circle cx="9" cy="11.3" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="11.3" r="1.1" fill="currentColor" stroke="none"/><path d="M9 14.6h6M2 10v3M22 10v3M8 17.5v2a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-2"/></svg>
+</button>
 <script type="application/json" id="i18n">{"_ui":{"ca":{"title":"Fonaments de nutrició òptimament saludable","top":"Torna a dalt de tot","index":"Índex","openIdx":"Obre l'índex","closeIdx":"Tanca l'índex","nav":"Apartats","lang":"Idioma","fold":"Plega-ho tot","unfold":"Desplega-ho tot","yes":"sí","no":"no","desc":"Fonaments de nutrició òptimament saludable: macro-nutrients, micro-nutrients, anti-nutrients i recomanacions.","theme":"Tema","themeAuto":"Auto","themeLight":"Clar","themeDark":"Fosc","installApp":"Instal·la l’app","installTitle":"Instal·la aquesta web com una app","installClose":"Tancar","installIOS":"A l’iPhone o l’iPad: obre aquesta pàgina a Safari, toca Compartir i selecciona «Afegeix a la pantalla d’inici».","installAndroid":"A Android: tria «Instal·la l’app» o «Afegeix a la pantalla d’inici» al menú del navegador.","installMac":"A Mac: a Safari, tria Fitxer > Afegeix al Dock; a Chrome o Edge, usa la icona d’instal·lació o el menú del navegador.","installOther":"Obre el menú del navegador i tria l’opció d’instal·lació o «Afegeix a la pantalla d’inici»."},"es":{"title":"Fundamentos de nutrición óptimamente saludable","top":"Volver arriba","index":"Índice","openIdx":"Abrir el índice","closeIdx":"Cerrar el índice","nav":"Apartados","lang":"Idioma","fold":"Plegar todo","unfold":"Desplegar todo","yes":"sí","no":"no","desc":"Fundamentos de nutrición óptimamente saludable: macro-nutrientes, micro-nutrientes, anti-nutrientes y recomendaciones.","theme":"Tema","themeAuto":"Auto","themeLight":"Claro","themeDark":"Oscuro","installApp":"Instalar como app","installTitle":"Instala esta web como una app","installClose":"Cerrar","installIOS":"En iPhone o iPad: abre esta página en Safari, toca Compartir y elige «Añadir a pantalla de inicio».","installAndroid":"En Android: elige «Instalar aplicación» o «Añadir a pantalla de inicio» en el menú del navegador.","installMac":"En Mac: en Safari, selecciona Archivo > Añadir al Dock; en Chrome o Edge, usa el icono de instalación o el menú del navegador.","installOther":"Abre el menú del navegador y busca «Instalar aplicación» o «Añadir a pantalla de inicio»."},"en":{"title":"Fundamentals of optimally healthy nutrition","top":"Back to top","index":"Index","openIdx":"Open the index","closeIdx":"Close the index","nav":"Sections","lang":"Language","fold":"Collapse all","unfold":"Expand all","yes":"yes","no":"no","desc":"Fundamentals of optimally healthy nutrition: macro-nutrients, micro-nutrients, anti-nutrients and recommendations.","theme":"Theme","themeAuto":"Auto","themeLight":"Light","themeDark":"Dark","installApp":"Install as app","installTitle":"Install this website as an app","installClose":"Close","installIOS":"On iPhone or iPad: open this page in Safari, tap Share, then choose “Add to Home Screen.”","installAndroid":"On Android: choose “Install app” or “Add to Home screen” from your browser’s menu.","installMac":"On Mac: in Safari, choose File > Add to Dock; in Chrome or Edge, use the install icon or browser menu.","installOther":"Open your browser menu and look for “Install app” or “Add to Home screen.”"}}}</script>
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -327,6 +330,6 @@ if(window.parent&&window.parent!==window){
 
 boot();
 </script>
-<script src="./ui-toggle.js?v=2"></script>
+<script src="./ui-toggle.js?v=3"></script>
 </body>
 </html>

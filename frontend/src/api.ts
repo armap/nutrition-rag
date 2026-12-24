@@ -28,6 +28,16 @@ export type ChatResponse = {
   conversation_id?: string | null
 }
 
+export type PublicChatRequest = {
+  question: string
+  conversation_id?: string | null
+}
+
+export type PublicChatResponse = {
+  answer: string
+  conversation_id?: string | null
+}
+
 export type ConversationMessage = {
   role: string
   content: string
@@ -327,6 +337,17 @@ export const api = {
         conversation_id: input.conversation_id ?? null,
         ...(input.workspace_id !== undefined ? { workspace_id: input.workspace_id } : {}),
       },
+    })
+  },
+
+  publicChat(input: PublicChatRequest): Promise<PublicChatResponse> {
+    return request<PublicChatResponse>('/api/public/chat', {
+      method: 'POST',
+      body: {
+        question: input.question,
+        conversation_id: input.conversation_id ?? null,
+      },
+      auth: false,
     })
   },
 

@@ -1,4 +1,5 @@
 import time
+from uuid import uuid4
 
 from fastapi import APIRouter, Depends, Header, HTTPException
 from sqlalchemy.orm import Session
@@ -9,6 +10,8 @@ from app.api.schemas import (
     Citation,
     ConversationHistoryResponse,
     ConversationMessage,
+    PublicChatRequest,
+    PublicChatResponse,
 )
 from app.auth.dependencies import (
     get_current_user,
@@ -31,7 +34,7 @@ from app.observability import record_chat_trace
 from app.observability.otel import chat_spans, set_span_attributes
 from app.research.pubmed import search_pubmed_articles
 from app.research.pubmed_cache import get_cached_articles, set_cached_articles
-from app.retrieval.llm import synthesize_answer
+from app.retrieval.llm import sanitize_plain_text, synthesize_answer
 from app.retrieval.service import retrieve_framework_chunks
 
 router = APIRouter()
@@ -53,6 +56,10 @@ def _no_evidence_response() -> ChatResponse:
         evidence_kinds=[],
         disclaimer=DISCLAIMER,
     )
+
+
+PUBLIC_NO_EVIDENCE_ANSWER = "I don't have enough evidence to answer that question right now."
+PUBLIC_UNAVAILABLE_ANSWER = "I'm unable to generate an answer right now. Please try again later."
 
 
 @router.get("/health")
@@ -367,3 +374,53 @@ def chat(
             # Context manager records status="error" and error_type on exit.
             td.workflow = "error"
             raise
+
+
+@router.post("/api/public/chat", response_model=PublicChatResponse)
+def public_chat(
+    request: PublicChatRequest,
+    db: Session | None = Depends(get_optional_db),
+) -> PublicChatResponse:
+    """Unauthenticated, unmetered plain-text chat for the embedded widget.
+
+    Stateless by design: conversation_id is echoed back (or generated) without
+    creating conversations, messages, usage records, or request traces.
+    """
+    conversation_id = request.conversation_id or str(uuid4())
+    settings = get_settings()
+    chunks = []
+    pubmed_articles = []
+
+    if db is not None:
+        try:
+            chunks = retrieve_framework_chunks(db, request.question)
+        except Exception:
+            chunks = []
+
+        if settings.pubmed_enabled:
+            try:
+                pubmed_articles = get_cached_articles(db, request.question, settings.pubmed_max_results)
+                if pubmed_articles is None:
+                    pubmed_articles = search_pubmed_articles(request.question)
+                    set_cached_articles(db, request.question, settings.pubmed_max_results, pubmed_articles)
+            except Exception:
+                pubmed_articles = []  # fail safe; never fabricate evidence
+
+    if not chunks and not pubmed_articles:
+        return PublicChatResponse(answer=PUBLIC_NO_EVIDENCE_ANSWER, conversation_id=conversation_id)
+
+    try:
+        synth_result = synthesize_answer(
+            question=request.question,
+            chunks=chunks,
+            pubmed_articles=pubmed_articles,
+            disclaimer="",
+            plain=True,
+        )
+        if synth_result and synth_result[0] is not None:
+            answer = sanitize_plain_text(synth_result[0].answer)
+            if answer:
+                return PublicChatResponse(answer=answer, conversation_id=conversation_id)
+    except Exception:
+        pass  # fail safe; never fabricate an answer
+    return PublicChatResponse(answer=PUBLIC_UNAVAILABLE_ANSWER, conversation_id=conversation_id)

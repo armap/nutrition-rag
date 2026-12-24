@@ -30,6 +30,16 @@ class ChatResponse(BaseModel):
     conversation_id: str | None = None
 
 
+class PublicChatRequest(BaseModel):
+    question: str = Field(min_length=1)
+    conversation_id: str | None = None
+
+
+class PublicChatResponse(BaseModel):
+    answer: str
+    conversation_id: str | None = None
+
+
 class ConversationMessage(BaseModel):
     role: str
     content: str
