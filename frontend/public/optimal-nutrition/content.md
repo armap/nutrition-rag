@@ -18,7 +18,7 @@ EDITING GUIDE — this note is hidden on the website.
 - **Excés de carbohidrats refinats (sucre blanc, bolleria, ultraprocessats), sobretot si es barregen amb grassa omega-6 i no es complementen amb fibra vegetal o carn.**
 - **Excés de fibra vegetal, sobretot crua o no fermentada perquè conté més antinutrients.**
 
-### Macro-nutrients no calòrics “anabòlics” (reparen cèl·lules i construeixen múscul però no proporcionen gaire energia)
+### Macro-nutrients “reparadors” (reparen cèl·lules i construeixen múscul però no proporcionen gaire energia)
 
 - **Proteïna** **essencial** (carn, peix, ous, làctics):
 
@@ -31,7 +31,7 @@ EDITING GUIDE — this note is hidden on the website.
   - **Microbiota intestinal:** El col·làgen alimenta a les bactèries beneficioses de l’intestí i redueix la disbiosis intestinal.
   - **Equilibri proteic (metionina/glicina)**: Com més proteïna essencial (metionina) mengem, més col·làgen (glicina) utilitza/gasta el nostre cos. Per tant, menjar col·làgen de gelatina és indispensable per equilibrar la proteïna de la carn que mengem i evitar dèficit de glicina. Un dèficit de glicina causat per excés de proteïna metionina causa inflamació i envelliment. Demostrat en estudis clínics. La solució no és menjar menys carn (proteïna indispensable per la salut), sinó menjarla combinada amb col·làgen de gelatina o carn gelatinosa.
 
-### Macro-nutrients calòrics “catabòlics” (energia per les cèl·lules)
+### Macro-nutrients “energètics” (energia per les cèl·lules)
 
 - **Grassa**: Benefici metabòlic: Energia sense necessitar insulina. Benefici digestiu: Estimula secreció de Bilis, lo que ajuda a regular la microbiota intestinal i evitar SIBO (Small Intestine Bacterial Overgrowth).
 

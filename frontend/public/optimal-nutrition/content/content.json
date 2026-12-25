@@ -44,9 +44,9 @@
         {
           "kind": "h3",
           "depth": 0,
-          "ca": "Macro-nutrients no calòrics “anabòlics” (reparen cèl·lules i construeixen múscul però no proporcionen gaire energia)",
-          "es": "Macro-nutrientes no calóricos “anabólicos” (reparan células y construyen músculo pero no aportan mucha energía)",
-          "en": "Non-caloric “anabolic” macro-nutrients (they repair cells and build muscle but provide little energy)"
+          "ca": "Macro-nutrients “reparadors” (reparen cèl·lules i construeixen múscul però no proporcionen gaire energia)",
+          "es": "Macro-nutrientes “reparadores” (reparan células y construyen músculo pero no aportan mucha energía)",
+          "en": "“Reparative” macro-nutrients (they repair cells and build muscle but provide little energy)"
         },
         {
           "kind": "li",
@@ -107,9 +107,9 @@
         {
           "kind": "h3",
           "depth": 0,
-          "ca": "Macro-nutrients calòrics “catabòlics” (energia per les cèl·lules)",
-          "es": "Macro-nutrientes calóricos “catabólicos” (energía para las células)",
-          "en": "Caloric “catabolic” macro-nutrients (energy for the cells)"
+          "ca": "Macro-nutrients “energètics” (energia per les cèl·lules)",
+          "es": "Macro-nutrientes “energéticos” (energía para las células)",
+          "en": "“Energetic” macro-nutrients (energy for the cells)"
         },
         {
           "kind": "li",
