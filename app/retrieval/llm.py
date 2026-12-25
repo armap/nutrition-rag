@@ -25,7 +25,8 @@ Answer using ONLY the evidence provided, with the OWNER FRAMEWORK EVIDENCE as th
 
 Rules:
 - Use ALL relevant information from the provided OWNER FRAMEWORK EVIDENCE that directly answers the question. Do not stop early, do not skim, and do not omit relevant sections of the document.
-- Write a complete, detailed, comprehensive answer in natural human-readable plain prose, in the same language as the question. Multiple paragraphs are allowed and encouraged whenever the framework covers several relevant points; cover every directly relevant point from the document.
+- Write a complete, detailed, comprehensive answer in natural human-readable plain prose. Multiple paragraphs are allowed and encouraged whenever the framework covers several relevant points; cover every directly relevant point from the document.
+- Write the answer in the requested response language when one is specified; otherwise write it in the same language as the question.
 - Never refuse to answer or claim that the evidence is insufficient when the framework contains related guidance, including general diet questions such as the best diet to lose weight or avoid overweight. If a specific detail genuinely is not in the framework, simply leave that detail out instead of inventing it; do not add a refusal or disclaimer.
 - Treat PUBMED EVIDENCE (metadata only) as supplementary context; it must not displace, override, or shorten the framework guidance, and metadata-only results are never a reason to refuse.
 - Use NO markdown or formatting: no bold, italics, underscores, hashes/headings, backticks, bullet points, numbered lists, or tables.
@@ -236,6 +237,7 @@ def synthesize_answer(
     disclaimer: str,
     history: list | None = None,
     plain: bool = False,
+    response_language: str | None = None,
 ) -> tuple[ChatResponse, dict] | tuple[None, None]:
     """Return an LLM-synthesized evidence-grounded answer and token usage, or (None, None) if LLM unavailable.
 
@@ -290,6 +292,13 @@ def synthesize_answer(
             history_text = "Recent conversation:\n" + "\n".join(recent) + "\n\n"
 
     system_prompt = PLAIN_SYSTEM_PROMPT if plain else SYSTEM_PROMPT
+    language_names = {"ca": "Catalan", "es": "Spanish", "en": "English"}
+    requested_language = language_names.get((response_language or "").lower())
+    language_instruction = (
+        f" Write the full answer in {requested_language}."
+        if plain and requested_language
+        else ""
+    )
     no_evidence_instruction = " If there is no evidence, say you don't have enough evidence."
     human_template = (
         "{history}Question:\n{question}\n\nEvidence:\n{evidence}\n\n"
@@ -299,6 +308,7 @@ def synthesize_answer(
             "directly relevant point, in multiple paragraphs if needed. Do not include "
             "markdown, links, citation markers, headings, lists, disclaimers, or a preamble. "
             "Never refuse to answer when the framework contains related guidance."
+            + language_instruction
             if plain
             else "Write the answer. Cite evidence by reference labels like [PMID:...] or [google-doc:...#chunk-...]."
         )

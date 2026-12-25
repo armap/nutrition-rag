@@ -118,6 +118,7 @@ describe('ChatWidget', () => {
     expect(JSON.parse(String(init?.body))).toEqual({
       question: expectedQuestion,
       conversation_id: null,
+      language: 'es',
     })
   })
 
@@ -261,6 +262,7 @@ describe('ChatWidget', () => {
     expect(JSON.parse(String(init?.body))).toEqual({
       question: 'Quina proteïna?',
       conversation_id: null,
+      language: 'en',
     })
 
     const assistant = document.querySelector('.chat-widget-message.assistant')
@@ -293,6 +295,7 @@ describe('ChatWidget', () => {
       expect(JSON.parse(String(calls[1][1]?.body))).toEqual({
         question: 'Segona pregunta',
         conversation_id: 'pub-conv-7',
+        language: 'en',
       })
     })
     expect(screen.getAllByText('Resposta')).toHaveLength(2)

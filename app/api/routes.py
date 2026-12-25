@@ -58,8 +58,20 @@ def _no_evidence_response() -> ChatResponse:
     )
 
 
-PUBLIC_NO_EVIDENCE_ANSWER = "I don't have enough evidence to answer that question right now."
-PUBLIC_UNAVAILABLE_ANSWER = "I'm unable to generate an answer right now. Please try again later."
+PUBLIC_NO_EVIDENCE_ANSWER = {
+    "en": "I don't have enough evidence to answer that question right now.",
+    "es": "No tengo suficiente evidencia para responder a esa pregunta ahora mismo.",
+    "ca": "No tinc prou evidència per respondre aquesta pregunta ara mateix.",
+}
+PUBLIC_UNAVAILABLE_ANSWER = {
+    "en": "I'm unable to generate an answer right now. Please try again later.",
+    "es": "No puedo generar una respuesta ahora mismo. Inténtalo de nuevo más tarde.",
+    "ca": "No puc generar una resposta ara mateix. Torna-ho a provar més tard.",
+}
+
+
+def _public_message(messages: dict[str, str], language: str | None) -> str:
+    return messages.get((language or "en").lower(), messages["en"])
 
 
 @router.get("/health")
@@ -407,7 +419,10 @@ def public_chat(
                 pubmed_articles = []  # fail safe; never fabricate evidence
 
     if not chunks and not pubmed_articles:
-        return PublicChatResponse(answer=PUBLIC_NO_EVIDENCE_ANSWER, conversation_id=conversation_id)
+        return PublicChatResponse(
+            answer=_public_message(PUBLIC_NO_EVIDENCE_ANSWER, request.language),
+            conversation_id=conversation_id,
+        )
 
     try:
         synth_result = synthesize_answer(
@@ -416,6 +431,7 @@ def public_chat(
             pubmed_articles=pubmed_articles,
             disclaimer="",
             plain=True,
+            response_language=request.language,
         )
         if synth_result and synth_result[0] is not None:
             answer = sanitize_plain_text(synth_result[0].answer)
@@ -423,4 +439,7 @@ def public_chat(
                 return PublicChatResponse(answer=answer, conversation_id=conversation_id)
     except Exception:
         pass  # fail safe; never fabricate an answer
-    return PublicChatResponse(answer=PUBLIC_UNAVAILABLE_ANSWER, conversation_id=conversation_id)
+    return PublicChatResponse(
+        answer=_public_message(PUBLIC_UNAVAILABLE_ANSWER, request.language),
+        conversation_id=conversation_id,
+    )

@@ -31,6 +31,7 @@ export type ChatResponse = {
 export type PublicChatRequest = {
   question: string
   conversation_id?: string | null
+  language?: 'ca' | 'es' | 'en' | null
 }
 
 export type PublicChatResponse = {
@@ -346,6 +347,7 @@ export const api = {
       body: {
         question: input.question,
         conversation_id: input.conversation_id ?? null,
+        ...(input.language ? { language: input.language } : {}),
       },
       auth: false,
     })

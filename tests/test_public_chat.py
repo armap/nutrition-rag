@@ -95,6 +95,12 @@ def test_public_chat_works_without_authorization_header(db):
     assert not [o for o in db.objects.values() if isinstance(o, (Conversation, Message, WorkspaceUsage, RequestTrace))]
 
 
+def test_public_chat_localizes_no_evidence_answer(db):
+    response = client.post("/api/public/chat", json={"question": "Is coffee healthy?", "language": "es"})
+    assert response.status_code == 200
+    assert response.json()["answer"] == "No tengo suficiente evidencia para responder a esa pregunta ahora mismo."
+
+
 def test_public_chat_no_quota_or_usage_consumption(db):
     auth = register_user(client)
     workspace = db.get(Workspace, auth["workspace"]["id"])
@@ -116,7 +122,7 @@ def test_public_chat_uses_plain_prompt_and_sanitizes_llm_output(monkeypatch, db)
     model = _fake_model()
     monkeypatch.setattr(llm, "get_chat_model", lambda: model)
 
-    response = client.post("/api/public/chat", json={"question": "How much protein?"})
+    response = client.post("/api/public/chat", json={"question": "How much protein?", "language": "en"})
 
     assert response.status_code == 200
     answer = response.json()["answer"]
@@ -125,6 +131,7 @@ def test_public_chat_uses_plain_prompt_and_sanitizes_llm_output(monkeypatch, db)
     assert model.messages[0] == ("system", llm.PLAIN_SYSTEM_PROMPT)
     assert "Cite evidence by reference labels" not in model.messages[1][1]
     assert "no links" in model.messages[0][1].lower()
+    assert "Write the full answer in English." in model.messages[1][1]
 
 
 def test_public_chat_conversation_id_round_trip(monkeypatch, db):

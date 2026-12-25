@@ -33,6 +33,7 @@ class ChatResponse(BaseModel):
 class PublicChatRequest(BaseModel):
     question: str = Field(min_length=1)
     conversation_id: str | None = None
+    language: Literal["ca", "es", "en"] | None = None
 
 
 class PublicChatResponse(BaseModel):

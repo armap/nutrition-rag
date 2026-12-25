@@ -67,6 +67,7 @@ export function ChatWidget({ initialLang = 'ca' }: Props) {
       const data = await api.publicChat({
         question: trimmed,
         conversation_id: conversationIdRef.current,
+        language: lang,
       })
       if (data.conversation_id) conversationIdRef.current = data.conversation_id
       setMessages((prev) => [
