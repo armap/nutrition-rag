@@ -92,6 +92,10 @@
   outline-offset: 2px;
 }
 
+.chat-widget-next-question svg {
+  transform: scaleX(-1);
+}
+
 @media (max-width: 480px) {
   .chat-widget-question-bar {
     padding: 6px 12px;

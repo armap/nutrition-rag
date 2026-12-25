@@ -155,7 +155,7 @@ export function ChatWidget({ initialLang = 'ca' }: Props) {
         >
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
             <path
-              d="M4 12h15m-6-6 6 6-6 6"
+              d="M15 18l-6-6 6-6"
               fill="none"
               stroke="currentColor"
               strokeWidth="2"
