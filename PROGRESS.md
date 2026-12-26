@@ -79,3 +79,36 @@
 - Optional: run a live authenticated chat smoke test (register → chat → usage/traces)
 - Optional: reviewer audit of observability code
 - Add optional full-text PubMed retrieval
+
+
+## Agentic engineering and CI update — 2026-12-26
+
+- [x] Added GitHub Actions CI workflow on `chatgpt` (push, PR to main, manual dispatch).
+- [x] CI provisions PostgreSQL 16 with pgvector, installs Python 3.14 and Node.js 22,
+  applies migrations, and runs the root `make check` gate.
+- [x] Added the unified `make check` gate for backend/frontend tests, TypeScript
+  type checking, frontend linting, and production frontend build.
+- [x] Documented lead-agent orchestration, specialized sub-agent responsibilities,
+  strict path ownership, isolated concurrent work, and ACID-inspired Git discipline
+  in `AGENTS.md`.
+- [x] Added `ARCHITECTURE.md` as the high-level system map; detailed SaaS/API and
+  agent file-ownership contract remains in `docs/saas-architecture.md`.
+- [ ] Initial CI run #3 failed in backend pytest: 4 failures, 127 passed. PostgreSQL
+  service startup, dependency installation, frontend dependency installation, and
+  database migrations all succeeded. Failure cause: CI globally set
+  `EMBEDDING_PROVIDER=hash`, which activated vector retrieval/embedding in tests
+  that expect provider-free keyword/indexing behavior.
+- [x] Corrected CI test configuration to leave `EMBEDDING_PROVIDER` empty by
+  default. Vector-specific tests continue to inject a deterministic fake embedder.
+- [ ] Awaiting rerun of CI after the correction; do not mark CI verification green
+  until the completed run and all job steps have been inspected.
+
+### CI failure details
+
+- Failed run: https://github.com/armap/nutrition-rag/actions/runs/51970349720
+- Failed command: `python -m pytest -q` via `make check`.
+- Failures: `tests/test_indexer.py::test_index_source_document_persists_source_document_chunks_and_run`
+  and three tests in `tests/test_retrieval.py`.
+- This was a test-environment configuration error, not a PostgreSQL startup or
+  migration failure. The CI configuration enabled hash embeddings globally,
+  contrary to the test suite's default provider-free assumptions.

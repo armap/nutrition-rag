@@ -1,69 +1,147 @@
-# Nutrition Research Assistant
+# Nutrition Research Assistant — Agent Operating Contract
 
-## Project Purpose
+## Mission and product context
 
-Build a web application that answers nutrition-related questions using the owner's nutrition framework document (Google Doc) and relevant external scientific research.
+Build and maintain a nutrition research assistant that answers from the owner's
+nutrition framework (a Google Doc) and relevant external scientific evidence.
+The owner-maintained Google Doc is the source of truth for the framework. Do not
+replace it with user uploads, Markdown content stores, or an alternate CMS.
 
-## Technology
+The assistant must distinguish owner-framework statements, peer-reviewed
+scientific evidence, and expert/social commentary. Cite only sources actually
+retrieved, never fabricate references, disclose uncertainty and conflicting
+evidence, and do not present research as individual medical advice.
 
-- Language: Python 3.14
-- Frontend: React, TypeScript, Vite
-- Database: PostgreSQL with pgvector
-- Version control: Git and GitHub
+## Technology and architecture
 
-## Core Requirements
+- Backend: Python 3.14, FastAPI, SQLAlchemy 2, psycopg.
+- Frontend: React, TypeScript, Vite.
+- Data: PostgreSQL with pgvector.
+- Retrieval and synthesis: framework RAG, optional scientific retrieval
+  (including PubMed E-utilities), and configured LLM/embedding providers.
+- Deployment topology and service boundaries: see `ARCHITECTURE.md`,
+  `docs/saas-architecture.md`, and `DEPLOYMENT.md`.
 
-- Ingest the owner's nutrition framework from the configured Google Doc (no user document uploads).
-- Index framework content for retrieval-augmented generation (RAG).
-- Suggest questions based on the framework and common nutrition topics.
-- Allow users to ask their own questions and follow-ups.
-- Ground answers in retrieved evidence.
-- Distinguish framework claims, external research, and clearly labeled expert/social sources.
-- Provide references for scientific claims (e.g., PubMed PMID/URL) and never fabricate references.
+## Read-before-work protocol
 
-## Engineering Constraints
+Before changing anything:
 
-- Prioritize reliable and reproducible results.
-- Never fabricate scientific references or citations; only cite retrieved sources.
-- Clearly communicate uncertainty and conflicting evidence.
-- Do not present research findings as medical advice.
-- Keep secrets and API keys out of Git (use environment variables or secret stores; never commit secrets).
+1. Read this file and `PROGRESS.md`.
+2. Read `ARCHITECTURE.md` and the relevant detailed contract in
+   `docs/saas-architecture.md`, `docs/schema.md`, or other applicable docs.
+3. Inspect the current branch, working scope, recent commits, and relevant
+   implementation/tests. Treat repository state as authoritative; do not rely
+   on stale chat summaries.
+4. Identify file ownership and dependencies before delegating or editing.
+5. State a concise plan for substantial changes, including files, tests,
+   risks, and documentation/state updates.
 
-## Working Agreements
+## Main-agent orchestration and sub-agent delegation
 
-- Read this file before making changes.
-- Explain the implementation plan before substantial changes.
-- Prefer small, verifiable changes.
-- Run focused tests while iterating and the complete verification gate before declaring work complete.
-- Do not claim completion without inspecting actual command output and exit status.
-- Treat CI failures as actionable feedback; do not skip or weaken checks merely to obtain a passing result.
+The lead agent is the orchestrator and integrator. Use the specialized
+sub-agents defined in `.opencode/agents/` when work benefits from parallel
+expertise:
 
-## Verification
+- `backend`: API, business logic, retrieval and backend tests.
+- `database`: schema, SQLAlchemy models, migrations and schema documentation.
+- `frontend`: React, TypeScript, UI and frontend tests.
+- `reviewer`: read-only security, correctness, architecture and test review.
 
-Verification is an executable feedback loop. Before declaring a code task complete:
+Delegation rules:
 
-1. Run relevant focused tests while iterating.
-2. Run `make test` for the complete backend and frontend test suites.
-3. Run `make typecheck` and `make lint`.
-4. Run `make build` to verify the production frontend build.
-5. Run `make check` after the final code change. This is the unified gate for tests, type checking, linting, and production build.
-6. Inspect command output and exit status. Fix failures caused by the change and rerun affected checks; do not hide, skip, or weaken checks merely to obtain a green result.
-7. Report exact commands and outcomes. Distinguish passed, failed, and not-run checks, and explain environmental blockers.
-8. Never claim that tests, type checking, linting, migrations, or builds passed unless the corresponding command was actually executed and its successful result observed.
+1. Give each sub-agent a bounded task, explicit owned paths, acceptance criteria,
+   relevant architecture contracts, and required verification commands.
+2. Do not delegate overlapping write scopes concurrently. If tasks depend on
+   one another, sequence them and pass the resulting contract/commit context.
+3. The reviewer is read-only and must not edit files.
+4. The lead owns cross-cutting integration, CI, `AGENTS.md`,
+   `ARCHITECTURE.md`, `PROGRESS.md`, deployment coordination, and final
+   verification.
+5. Sub-agent results are proposals until the lead reviews the diff, reconciles
+   interfaces, runs integration checks, and updates project state.
+6. Do not claim a sub-agent was invoked unless the execution environment
+   actually provided and ran that delegation.
 
-### Verification commands and coverage
+## File ownership and isolation
 
-- `make test`: backend pytest suite and frontend Vitest suite.
-- `make typecheck`: frontend TypeScript project check (`tsc -b`). No Python static type checker is currently configured.
-- `make lint`: frontend ESLint checks. No Python linter is currently configured.
-- `make build`: frontend production build (`tsc -b && vite build`).
-- `make check`: runs tests, type checking, linting, and production build.
+Follow the detailed ownership table in `docs/saas-architecture.md`. In
+particular, database, backend, and frontend agents must stay within their
+assigned paths. Coordinate shared interfaces through the architecture
+contract; do not solve cross-agent conflicts by silently editing another
+agent's files.
 
-Run commands from the repository root. CI installs Python and frontend dependencies, starts PostgreSQL with pgvector, applies database migrations, and runs `make check`. CI uses isolated test credentials and deterministic hash embeddings; it must not require production API keys or Google service-account credentials.
+Only one writer should modify a given file/path at a time. Parallel work is
+allowed only across disjoint scopes. The lead serializes integration changes
+and resolves conflicts explicitly.
 
-### CI feedback loop
+## ACID-inspired change and Git discipline
 
-- GitHub Actions workflow: `.github/workflows/ci.yml`.
-- CI runs on pushes to `main` and `chatgpt`, pull requests targeting `main`, and manual dispatch.
-- A passing CI run verifies the configured automated checks in GitHub's runner environment. It does not by itself prove production credentials, third-party integrations, deployment configuration, or live user journeys work.
-- Report a workflow as passed only after inspecting its completed run and successful job conclusion.
+Apply these principles to every logical change:
+
+- **Atomicity:** keep a logical feature/fix and its required tests, docs, and
+  configuration together. Prefer one coherent commit for a cross-file
+  change; do not leave half-applied architecture or verification changes.
+- **Consistency:** preserve API, schema, retrieval, security, and agent
+  ownership contracts. Update tests and all affected documentation/state in
+  the same logical change.
+- **Isolation:** use separate branches/worktrees or strictly disjoint agent
+  scopes for concurrent work. Never let agents write the same paths
+  concurrently. Integrate only after review.
+- **Durability:** persist decisions and completed work in the appropriate
+  repository files, not only in chat. Update `PROGRESS.md` for meaningful
+  changes, `ARCHITECTURE.md` / detailed contracts for architectural changes,
+  and this file when operating rules change.
+
+A Git commit is the durable unit of an integrated logical change. Do not
+rewrite shared branch history or merge to `main` unless explicitly asked.
+Never claim a local working-tree change when only the remote GitHub branch was
+modified.
+
+## Engineering constraints
+
+- Prefer small, reversible, testable changes over broad rewrites.
+- Keep secrets, credentials, tokens and personal data out of Git.
+- Do not weaken, skip, xfail, or delete tests merely to obtain a green CI run.
+- Fix the underlying cause when a check exposes a regression or invalid test
+  environment.
+- Preserve additive, idempotent and non-destructive database migration
+  practices. Never drop production data or rewrite vector data without
+  explicit approval.
+- Avoid introducing dependencies/frameworks without a concrete need.
+
+## Verification and feedback loop
+
+Verification is executable feedback, not an assertion. Use focused tests
+while iterating, then run the complete repository gate after the final change.
+
+From the repository root:
+
+- `make test`: backend pytest and frontend Vitest suites.
+- `make typecheck`: TypeScript project check (`tsc -b`). No Python static
+  type checker is currently configured.
+- `make lint`: frontend ESLint. No Python linter is currently configured.
+- `make build`: frontend production build.
+- `make check`: tests, type checking, linting and production build.
+
+CI must use isolated, deterministic test configuration and services. Do not
+require production API keys, Google service-account credentials, or live
+third-party services for ordinary unit/integration tests. Tests that need a
+specific embedding/LLM implementation should inject a deterministic fake or
+explicitly opt into a dedicated integration-test configuration; do not enable
+a provider globally if it changes unrelated unit-test behavior.
+
+Before reporting completion:
+
+1. Inspect the exact commands, logs and exit statuses.
+2. Fix failures caused by the change; rerun affected checks and then the full
+   gate.
+3. Report passed, failed, and not-run checks separately, including any
+   environment blockers.
+4. Never say a test, type check, lint, migration, build, or workflow passed
+   unless its successful execution was observed.
+5. Distinguish CI verification from production smoke tests and live external
+   integration verification.
+
+## Project state
+
+Read and update `PROGRESS.md` as part of every meaningful integrated change.

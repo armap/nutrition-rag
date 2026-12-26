@@ -40,7 +40,9 @@ jobs:
       AUTH_SECRET: ci-only-test-secret-not-for-production
       ADMIN_SYNC_TOKEN: ci-only-admin-token
       DATABASE_URL: postgresql+psycopg://nutrition:nutrition@localhost:5432/nutrition_rag_test
-      EMBEDDING_PROVIDER: hash
+      # Keep the default test suite provider-free. Tests that exercise vector
+      # retrieval inject a deterministic fake embedder explicitly.
+      EMBEDDING_PROVIDER: ""
       PUBMED_ENABLED: "false"
       GOOGLE_APPLICATION_CREDENTIALS_JSON: ""
       GOOGLE_API_KEY: ""
