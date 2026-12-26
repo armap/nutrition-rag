@@ -131,3 +131,16 @@
 - [x] Updated live references in `AGENTS.md`, `docs/architecture.md`, and
   `docs/observability.md`. The earlier rename entry above is retained as historical
   change record, not as a current file reference.
+
+
+## Agent documentation simplification — 2026-12-26
+
+- [x] Kept the exact verification commands and agent-facing feedback rules in
+  `AGENTS.md`, as required by the harness instructions.
+- [x] Removed the duplicate verification/CI contract from `docs/architecture.md`;
+  the architecture document now describes system boundaries and links to the
+  instruction file for verification.
+- [x] Reduced `docs/architecture.md` to a concise system map, cross-system
+  invariants, ownership, and links to detailed contracts. Detailed schema,
+  observability, public-chat, and deployment specifications remain in their
+  dedicated documents.

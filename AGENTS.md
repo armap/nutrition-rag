@@ -1,147 +1,90 @@
-# Nutrition Research Assistant — Agent Operating Contract
+# Nutrition Research Assistant — Agent Instructions
 
-## Mission and product context
+## Mission
 
-Build and maintain a nutrition research assistant that answers from the owner's
-nutrition framework (a Google Doc) and relevant external scientific evidence.
-The owner-maintained Google Doc is the source of truth for the framework. Do not
-replace it with user uploads, Markdown content stores, or an alternate CMS.
+Build an evidence-grounded conversational nutrition research assistant. The owner's
+Google Doc is the source of truth for the nutrition framework. Distinguish that
+framework from peer-reviewed research and expert/social commentary. Cite only
+retrieved sources, disclose uncertainty and conflicting evidence, and do not present
+research as individual medical advice. End users do not upload or manage the framework.
 
-The assistant must distinguish owner-framework statements, peer-reviewed
-scientific evidence, and expert/social commentary. Cite only sources actually
-retrieved, never fabricate references, disclose uncertainty and conflicting
-evidence, and do not present research as individual medical advice.
-
-## Technology and architecture
+## Project map
 
 - Backend: Python 3.14, FastAPI, SQLAlchemy 2, psycopg.
 - Frontend: React, TypeScript, Vite.
-- Data: PostgreSQL with pgvector.
-- Retrieval and synthesis: framework RAG, optional scientific retrieval
-  (including PubMed E-utilities), and configured LLM/embedding providers.
-- System topology and cross-service contracts: see `docs/architecture.md`;
-  deployment configuration and operations: see `DEPLOYMENT.md`.
+- Data: PostgreSQL + pgvector.
+- Architecture and cross-service invariants: `docs/architecture.md`.
+- Database contract: `docs/schema.md`.
+- Observability and evaluation: `docs/observability.md`, `evals/`.
+- Public guest/chat contract: `docs/public-chat.md`.
+- Deployment and operations: `DEPLOYMENT.md`.
+- Durable task state: `PROGRESS.md`.
 
-## Read-before-work protocol
+## Start-of-task protocol
 
-Before changing anything:
+1. Read `AGENTS.md` and `PROGRESS.md`.
+2. Read `docs/architecture.md` and the detailed contracts relevant to the task.
+3. Inspect the current branch, recent commits, implementation, tests, and working state.
+4. Identify file ownership, dependencies, and integration risks before editing or delegating.
+5. For substantial work, state a short plan: scope, owned files, checks, and documentation/state updates.
 
-1. Read this file and `PROGRESS.md`.
-2. Read `docs/architecture.md` and the relevant detailed contract in
-   `docs/schema.md`, `docs/observability.md`, or other applicable docs.
-3. Inspect the current branch, working scope, recent commits, and relevant
-   implementation/tests. Treat repository state as authoritative; do not rely
-   on stale chat summaries.
-4. Identify file ownership and dependencies before delegating or editing.
-5. State a concise plan for substantial changes, including files, tests,
-   risks, and documentation/state updates.
+## Orchestration and ownership
 
-## Main-agent orchestration and sub-agent delegation
+The lead agent plans, delegates, integrates, reviews, and performs final verification.
+Use the specialized agents in `.opencode/agents/` when available:
 
-The lead agent is the orchestrator and integrator. Use the specialized
-sub-agents defined in `.opencode/agents/` when work benefits from parallel
-expertise:
+- `backend`: API, business logic, retrieval, backend tests.
+- `database`: models, migrations, schema.
+- `frontend`: React, TypeScript, UI, frontend tests.
+- `reviewer`: read-only security, correctness, architecture, and test review.
 
-- `backend`: API, business logic, retrieval and backend tests.
-- `database`: schema, SQLAlchemy models, migrations and schema documentation.
-- `frontend`: React, TypeScript, UI and frontend tests.
-- `reviewer`: read-only security, correctness, architecture and test review.
+Give each agent a bounded task, explicit paths, contracts, acceptance criteria, and
+verification commands. Never assign overlapping concurrent write scopes. The reviewer
+does not edit. Treat delegated work as a proposal until the lead reviews and integrates it.
+Do not claim delegation unless an agent was actually run.
 
-Delegation rules:
+Follow the ownership table in `docs/architecture.md`. Only one writer may modify a
+path at a time; coordinate shared interfaces through the architecture contract.
 
-1. Give each sub-agent a bounded task, explicit owned paths, acceptance criteria,
-   relevant architecture contracts, and required verification commands.
-2. Do not delegate overlapping write scopes concurrently. If tasks depend on
-   one another, sequence them and pass the resulting contract/commit context.
-3. The reviewer is read-only and must not edit files.
-4. The lead owns cross-cutting integration, CI, `AGENTS.md`,
-   `docs/architecture.md`, `PROGRESS.md`, deployment coordination, and final
-   verification.
-5. Sub-agent results are proposals until the lead reviews the diff, reconciles
-   interfaces, runs integration checks, and updates project state.
-6. Do not claim a sub-agent was invoked unless the execution environment
-   actually provided and ran that delegation.
+## Change discipline
 
-## File ownership and isolation
+Apply ACID-inspired Git discipline:
 
-Follow the detailed ownership table in `docs/architecture.md`. In
-particular, database, backend, and frontend agents must stay within their
-assigned paths. Coordinate shared interfaces through the architecture
-contract; do not solve cross-agent conflicts by silently editing another
-agent's files.
+- **Atomicity:** commit a coherent logical change with its required tests and docs.
+- **Consistency:** preserve schema, API, security, retrieval, and ownership invariants.
+- **Isolation:** use separate branches/worktrees or disjoint write scopes; serialize integration.
+- **Durability:** record meaningful decisions and completed work in repository files.
 
-Only one writer should modify a given file/path at a time. Parallel work is
-allowed only across disjoint scopes. The lead serializes integration changes
-and resolves conflicts explicitly.
-
-## ACID-inspired change and Git discipline
-
-Apply these principles to every logical change:
-
-- **Atomicity:** keep a logical feature/fix and its required tests, docs, and
-  configuration together. Prefer one coherent commit for a cross-file
-  change; do not leave half-applied architecture or verification changes.
-- **Consistency:** preserve API, schema, retrieval, security, and agent
-  ownership contracts. Update tests and all affected documentation/state in
-  the same logical change.
-- **Isolation:** use separate branches/worktrees or strictly disjoint agent
-  scopes for concurrent work. Never let agents write the same paths
-  concurrently. Integrate only after review.
-- **Durability:** persist decisions and completed work in the appropriate
-  repository files, not only in chat. Update `PROGRESS.md` for meaningful
-  changes, `docs/architecture.md` / detailed contracts for architectural changes,
-  and this file when operating rules change.
-
-A Git commit is the durable unit of an integrated logical change. Do not
-rewrite shared branch history or merge to `main` unless explicitly asked.
-Never claim a local working-tree change when only the remote GitHub branch was
-modified.
+Update `PROGRESS.md` for meaningful work. Update architecture or detailed contracts
+when their invariants/interfaces change; update these instructions when agent workflow
+changes. Do not rewrite shared history or merge to `main` unless explicitly authorized.
 
 ## Engineering constraints
 
-- Prefer small, reversible, testable changes over broad rewrites.
-- Keep secrets, credentials, tokens and personal data out of Git.
-- Do not weaken, skip, xfail, or delete tests merely to obtain a green CI run.
-- Fix the underlying cause when a check exposes a regression or invalid test
-  environment.
-- Preserve additive, idempotent and non-destructive database migration
-  practices. Never drop production data or rewrite vector data without
-  explicit approval.
-- Avoid introducing dependencies/frameworks without a concrete need.
+- Prefer small, reversible, testable changes.
+- Keep secrets, credentials, and personal data out of Git.
+- Never weaken, skip, xfail, or delete tests just to obtain a green run.
+- Fix root causes rather than masking failures.
+- Migrations must be additive, idempotent, and non-destructive. Never drop production
+  data or rewrite vector data without explicit approval.
+- Avoid dependencies without a concrete need.
 
-## Verification and feedback loop
+## Verification and feedback
 
-Verification is executable feedback, not an assertion. Use focused tests
-while iterating, then run the complete repository gate after the final change.
+Run focused checks while iterating. Before completion, run the full gate:
 
-From the repository root:
+- **Tests:** `make test` — backend pytest and frontend Vitest.
+- **Type check:** `make typecheck` — TypeScript `tsc -b`. No Python type checker is configured.
+- **Lint:** `make lint` — frontend ESLint. No Python linter is configured.
+- **Build:** `make build` — frontend production build.
+- **Full verification:** `make check` — tests, type check, lint, and build.
 
-- `make test`: backend pytest and frontend Vitest suites.
-- `make typecheck`: TypeScript project check (`tsc -b`). No Python static
-  type checker is currently configured.
-- `make lint`: frontend ESLint. No Python linter is currently configured.
-- `make build`: frontend production build.
-- `make check`: tests, type checking, linting and production build.
+Inspect command output and exit status. Fix failures caused by the change, then rerun
+affected checks and the full gate. Report passed, failed, and not-run checks separately.
+Never claim a check passed unless its successful execution was observed. CI success does
+not establish that production credentials, live integrations, deployment configuration,
+or production user journeys work.
 
-CI must use isolated, deterministic test configuration and services. Do not
-require production API keys, Google service-account credentials, or live
-third-party services for ordinary unit/integration tests. Tests that need a
-specific embedding/LLM implementation should inject a deterministic fake or
-explicitly opt into a dedicated integration-test configuration; do not enable
-a provider globally if it changes unrelated unit-test behavior.
-
-Before reporting completion:
-
-1. Inspect the exact commands, logs and exit statuses.
-2. Fix failures caused by the change; rerun affected checks and then the full
-   gate.
-3. Report passed, failed, and not-run checks separately, including any
-   environment blockers.
-4. Never say a test, type check, lint, migration, build, or workflow passed
-   unless its successful execution was observed.
-5. Distinguish CI verification from production smoke tests and live external
-   integration verification.
-
-## Project state
-
-Read and update `PROGRESS.md` as part of every meaningful integrated change.
+CI tests must use isolated, deterministic configuration. Ordinary tests must not require
+production secrets or live third-party services. Inject deterministic fakes for provider-
+specific behavior or run it under an explicit integration-test configuration.
