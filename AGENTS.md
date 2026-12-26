@@ -21,6 +21,29 @@ research as individual medical advice. End users do not upload or manage the fra
 - Deployment and operations: `DEPLOYMENT.md`.
 - Durable task state and handoff: `PROGRESS.md`.
 
+## Startup readiness checklist
+
+A fresh session can operate this repository from the files here alone.
+
+### Start commands
+- Bootstrap from scratch: `make setup` (creates `.venv` if absent, installs backend and frontend dependencies, copies `.env.example` to `.env` only if missing, runs `make check`).
+- Local Postgres + pgvector (optional, requires Docker): `make db-up`, then `make db-migrate`.
+- Development servers: `make dev` (API on `http://localhost:8000`, Vite on `http://localhost:5173` with `/api` proxied to the API); split into `make dev-backend` and `make dev-frontend` if needed.
+- Full verification: `make check` (backend pytest, frontend Vitest, TypeScript typecheck, ESLint, Vite build).
+
+### Current state
+- Runtime pinned by `.python-version` (3.14.11) and `frontend/package-lock.json`.
+- `.env` holds local secrets and is never committed; `make dev-backend` loads it when present.
+- CI (`.github/workflows/ci.yml`) uses Python 3.14, Node 22, PostgreSQL 16 + pgvector, applies migrations, then runs `make check`.
+
+### Project structure
+- `app/` — FastAPI backend (API, auth, billing, ingestion, retrieval, research, observability).
+- `frontend/src/` — React/TypeScript client (`ChatWidget.tsx` is the floating chat).
+- `frontend/public/optimal-nutrition/` — static Optimal Nutrition UI.
+- `db/migrations/` — additive, idempotent SQL migrations and runner.
+- `tests/`, `frontend/src/*.test.tsx` — backend and frontend tests.
+- `docs/`, `DEPLOYMENT.md`, `DECISIONS.md`, `PROGRESS.md` — contracts, operations, decisions, handoff.
+
 ## Session routines
 
 ### Clock in — before starting work

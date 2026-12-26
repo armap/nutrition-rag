@@ -37,6 +37,9 @@
 - [x] Added `DECISIONS.md` with the small set of durable product, evidence, tenancy, architecture, and data/testing decisions.
 - [x] Added explicit clock-in and clock-out routines to `AGENTS.md`, including state recovery, baseline/final verification, handoff updates, and commit hygiene.
 - [x] Reduced repeated invariant statements in `DECISIONS.md`; it now records decisions and rationale while `docs/architecture.md` remains the current system/invariant reference.
+- [x] Added `make setup`, `make dev` (with `dev-backend`/`dev-frontend`), `make db-up`, and `make db-migrate` to `Makefile`; `PYTHON` now auto-detects `.venv/bin/python` so `make check` works without activating a virtual environment.
+- [x] Added a **Startup readiness checklist** section to `AGENTS.md` with start commands, current state, and project structure.
+- [x] Refactored `DEPLOYMENT.md` to be minimal but complete and documented confirmed auto-deploy (Vercel + Render, GitHub `main`) with the migration/deploy/CI implications.
 
 ## In progress
 
@@ -73,8 +76,9 @@
   build/lint clean
 - GitHub Actions `make check` passed after correcting the CI environment to leave
   `EMBEDDING_PROVIDER` unset by default; vector-specific tests inject a deterministic fake embedder.
-- The documentation-only continuity update on `chatgpt` has not yet been run through
-  `make check`; verify before merging.
+- On branch `OpenCode`, `make check` → passed (131 backend tests, 37 frontend tests, `tsc -b`, ESLint, Vite build); `make setup` → passed; `make dev` smoke check → API `/health` 200, Vite `:5173` 200, `/api/message` proxied correctly.
+- Baseline before this branch's `Makefile` change: `make check` failed with `make: python: No such file or directory` because the default `PYTHON` was not the project's `.venv`.
+- Clean-clone acceptance check on `OpenCode` (no `.venv`, `.env`, or `node_modules`): `make setup` → passed (created `.venv`, installed backend deps and 281 npm packages, copied `.env.example` to `.env`, then `make check` passed: 131 backend + 37 frontend tests, typecheck, lint, build; `git status` clean). `make dev` from that clone → API `/health` 200, Vite `:5173` 200, `/api/message` proxied correctly.
 
 ## Reviewer audit & follow-ups
 
@@ -87,7 +91,8 @@
 
 ## Next session
 
-- Run `make check` on the current branch and record the actual result.
+- Optional: verify `make db-up` + `make db-migrate` against local Postgres with Docker (not exercised in the clean-clone check).
+- Fix the `httpx2` entry in `pyproject.toml`'s `dev` extra so `pip install -e '.[dev]'` works without explicit `pytest httpx`; `make setup` currently installs them explicitly.
 - Optional: run a live authenticated chat smoke test (register → chat → usage/traces)
 - Optional: reviewer audit of observability code
 - Add optional full-text PubMed retrieval
