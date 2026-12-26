@@ -14,19 +14,31 @@ research as individual medical advice. End users do not upload or manage the fra
 - Frontend: React, TypeScript, Vite.
 - Data: PostgreSQL + pgvector.
 - Architecture and cross-service invariants: `docs/architecture.md`.
+- Durable design decisions: `DECISIONS.md`.
 - Database contract: `docs/schema.md`.
 - Observability and evaluation: `docs/observability.md`, `evals/`.
 - Public guest/chat contract: `docs/public-chat.md`.
 - Deployment and operations: `DEPLOYMENT.md`.
-- Durable task state: `PROGRESS.md`.
+- Durable task state and handoff: `PROGRESS.md`.
 
-## Start-of-task protocol
+## Session routines
 
-1. Read `AGENTS.md` and `PROGRESS.md`.
+### Clock in — before starting work
+
+1. Read `AGENTS.md`, `PROGRESS.md`, and `DECISIONS.md`.
 2. Read `docs/architecture.md` and the detailed contracts relevant to the task.
-3. Inspect the current branch, recent commits, implementation, tests, and working state.
-4. Identify file ownership, dependencies, and integration risks before editing or delegating.
-5. For substantial work, state a short plan: scope, owned files, checks, and documentation/state updates.
+3. Inspect the current branch, recent commits, working-tree state, and relevant implementation/tests.
+4. Run `make check` to establish the starting verification state. If it fails, record the baseline failures and distinguish them from regressions caused by the task.
+5. Resume from `PROGRESS.md`'s **Next session** section; reconcile it with the actual Git and code state before acting.
+6. For substantial work, define a short plan: scope, owned files, dependencies, checks, and documentation/state updates.
+
+### Clock out — before ending a work session
+
+1. Update `PROGRESS.md` using its existing sections. Record completed work, work still in progress, blockers, verification results, and concrete next actions. Do not add new top-level sections without a clear need.
+2. Update `DECISIONS.md` only when the work creates or changes a durable architectural, product, security, data, or operational decision. Record the decision and why; do not log routine implementation choices.
+3. Run `make check` after the final changes. If it cannot be run or fails, record that accurately; never imply the repository is fully verified.
+4. Review `git diff` and `git status`; ensure no unrelated changes, secrets, or unfinished generated files are included.
+5. Commit each coherent, verified unit of work with a message that explains the change. If work is incomplete or verification fails, leave a clear handoff in `PROGRESS.md` rather than claiming completion.
 
 ## Orchestration and ownership
 
