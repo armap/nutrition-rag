@@ -35,7 +35,8 @@
 - [x] Documented lead-agent orchestration, sub-agent responsibilities, file ownership, isolated concurrent work, and ACID-inspired Git discipline in `AGENTS.md`.
 - [x] Consolidated the system map in `docs/architecture.md`, renamed the architecture document, removed the redundant root `ARCHITECTURE.md`, and updated references.
 - [x] Added `DECISIONS.md` with the small set of durable product, evidence, tenancy, architecture, and data/testing decisions.
-- [x] Added explicit clock-in and clock-out routines to `AGENTS.md), including state recovery, baseline/final verification, handoff updates, and commit hygiene.
+- [x] Added explicit clock-in and clock-out routines to `AGENTS.md`, including state recovery, baseline/final verification, handoff updates, and commit hygiene.
+- [x] Reduced repeated invariant statements in `DECISIONS.md`; it now records decisions and rationale while `docs/architecture.md` remains the current system/invariant reference.
 
 ## In progress
 

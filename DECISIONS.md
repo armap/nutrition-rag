@@ -13,22 +13,17 @@ not imply that every decision was made on the date this file was introduced.
 and RAG orchestration layer, and PostgreSQL + pgvector for persistent relational and
 vector data.
 
-**Why:** The backend remains the authority for authentication, workspace authorization,
-quotas, ingestion, retrieval, and response generation. The frontend is a presentation
-client, not a security boundary.
-
-**Constraint:** Do not move authorization or quota enforcement into the browser.
+**Why:** This separation keeps presentation independent from application policy and
+allows the backend to coordinate authentication, retrieval, ingestion, and response
+generation.
 
 ## D2 — The owner's Google Doc is the canonical nutrition framework
 
 **Decision:** Maintain one owner-controlled Google Doc as the source of truth for the
 shared nutrition framework. End users do not upload or edit this corpus.
 
-**Why:** There must be one governed framework rather than tenant-specific copies or
-user-managed competing versions.
-
-**Constraint:** Framework ingestion is a privileged backend operation; the indexed
-framework corpus is global and read-only to end users.
+**Why:** A single governed source avoids competing tenant-specific copies and keeps
+framework maintenance under the owner's control.
 
 ## D3 — Preserve evidence provenance and distinguish evidence classes
 
@@ -38,20 +33,13 @@ expert/social commentary distinguishable throughout retrieval and answer generat
 **Why:** These sources have different authority and evidentiary status. Combining them
 without provenance would misrepresent the strength or origin of a claim.
 
-**Constraint:** Cite retrieved sources, preserve provenance, and disclose uncertainty
-or conflicting evidence. Do not present research output as individual medical advice.
-
 ## D4 — Isolate tenant activity while sharing the framework corpus
 
 **Decision:** Workspaces scope user activity and SaaS records, while the owner framework
-corpus remains global. Membership validation is server-side; conversations remain
-private to their creating user.
+corpus remains global. Conversations remain private to their creating user.
 
-**Why:** This avoids duplicating the canonical corpus for every tenant while preserving
-authorization and conversation privacy.
-
-**Constraint:** Never trust a client-supplied workspace ID as authorization. Quota
-updates must be atomic, and invalid or unauthorized requests must not consume quota.
+**Why:** Sharing one canonical framework avoids corpus duplication while workspace
+scoping preserves separation of tenant activity and user conversations.
 
 ## D5 — Evolve the database additively and keep ordinary tests deterministic
 
@@ -61,7 +49,3 @@ production credentials.
 
 **Why:** Safe deployments must preserve existing data, and CI must provide repeatable
 feedback without depending on external provider availability.
-
-**Constraint:** Do not drop or rewrite production data without explicit approval.
-Provider-specific tests should inject deterministic fakes; live integrations belong
-in explicitly configured integration or smoke tests.
