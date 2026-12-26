@@ -115,12 +115,12 @@
   contrary to the test suite's default provider-free assumptions.
 
 
-## Documentation path correction — 2026-12-26
+## Documentation path correction
 
 - [x] Renamed `docs/saas-architecture.md` to `docs/architecture.md` and updated repository documentation references. The architecture contract content is unchanged.
 
 
-## Architecture documentation consolidation — 2026-12-26
+## Architecture documentation consolidation
 
 - [x] Consolidated the system purpose, runtime topology, trust boundaries, and CI
   responsibilities into the single authoritative `docs/architecture.md`.
@@ -133,7 +133,7 @@
   change record, not as a current file reference.
 
 
-## Agent documentation simplification — 2026-12-26
+## Agent documentation simplification
 
 - [x] Kept the exact verification commands and agent-facing feedback rules in
   `AGENTS.md`, as required by the harness instructions.
