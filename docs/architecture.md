@@ -46,7 +46,7 @@ classes, and disclose uncertainty or conflicting evidence.
 | backend | `app/api/**`, `app/auth/**`, `app/billing/**`, `app/core/**`, `app/retrieval/**`, backend tests, `pyproject.toml` |
 | frontend | `frontend/**` |
 | reviewer | read-only |
-| lead | `AGENTS.md`, `docs/architecture.md`, `docs/observability.md`, `PROGRESS.md`, deployment/configuration, integration and final verification |
+| lead | `AGENTS.md`, `DECISIONS.md`, `docs/architecture.md`, `docs/observability.md`, `PROGRESS.md`, deployment/configuration, integration and final verification |
 
 Do not edit outside an assigned scope without coordinating with the lead. Only one
 writer may modify a path at a time. The lead owns cross-agent integration and resolves
@@ -54,11 +54,12 @@ interface conflicts.
 
 ## Detailed contracts
 
+- `DECISIONS.md`: durable product and engineering decisions, with rationale.
 - `docs/schema.md`: relational schema, constraints, and migration guarantees.
 - `docs/observability.md`: traces, privacy, OpenTelemetry, LangSmith, and Ragas.
 - `docs/public-chat.md`: guest/public chat behavior and API contract.
 - `DEPLOYMENT.md`: deployment topology, environment variables, and operations.
-- `AGENTS.md`: agent workflow and exact verification commands.
-- `PROGRESS.md`: current status, decisions, completed work, and next steps.
+- `AGENTS.md`: agent workflow, session routines, and exact verification commands.
+- `PROGRESS.md`: current status, verification state, handoff, and next actions.
 
 GitHub Actions runs the repository's `make check` gate in an isolated CI environment.
