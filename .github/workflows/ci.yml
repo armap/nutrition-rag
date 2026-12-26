@@ -1,3 +1,4 @@
+# CI workflow for isolated, reproducible repository verification.
 name: CI
 
 on:
