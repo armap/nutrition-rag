@@ -43,9 +43,21 @@ See `PROGRESS.md` for completed work, current tasks, and blockers.
 
 ## Verification
 
-Before declaring a task complete:
+Verification is an executable feedback loop, not a statement of intent. Before declaring any code task complete:
 
-1. Run `pytest`.
-2. Check that all tests pass.
-3. Report any failures honestly.
-4. Never claim tests passed without running them.
+1. Run the relevant focused tests while iterating.
+2. Run the complete test suite with `make test`.
+3. Run `make typecheck` and `make lint`.
+4. Run the full verification target `make check` after the final code change.
+5. Inspect the command output and exit status. Fix failures caused by the change and rerun the affected checks; do not hide, skip, or weaken checks merely to obtain a green result.
+6. Report the exact commands run and their outcomes. Distinguish passed, failed, and not-run checks, and explain environmental blockers.
+7. Never claim that tests, type checking, linting, or full verification passed unless the corresponding command was actually executed and its successful result observed.
+
+### Verification commands and current coverage
+
+- `make test`: backend pytest suite and frontend Vitest suite.
+- `make typecheck`: frontend TypeScript project check (`tsc -b`). The repository does not currently configure a Python static type checker; do not describe Python tests or syntax compilation as Python type checking.
+- `make lint`: frontend ESLint checks. A Python linter is not currently configured; do not claim Python lint coverage.
+- `make check`: runs tests, type checking, and linting as one required final gate.
+
+Run commands from the repository root. The Makefile uses `.venv/bin/python` for backend checks and npm for the frontend. If the virtual environment or frontend dependencies are missing, report that prerequisite rather than silently substituting a different environment.
