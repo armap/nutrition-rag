@@ -19,16 +19,16 @@ evidence, and do not present research as individual medical advice.
 - Data: PostgreSQL with pgvector.
 - Retrieval and synthesis: framework RAG, optional scientific retrieval
   (including PubMed E-utilities), and configured LLM/embedding providers.
-- Deployment topology and service boundaries: see `ARCHITECTURE.md`,
-  `docs/architecture.md`, and `DEPLOYMENT.md`.
+- System topology and cross-service contracts: see `docs/architecture.md`;
+  deployment configuration and operations: see `DEPLOYMENT.md`.
 
 ## Read-before-work protocol
 
 Before changing anything:
 
 1. Read this file and `PROGRESS.md`.
-2. Read `ARCHITECTURE.md` and the relevant detailed contract in
-   `docs/architecture.md`, `docs/schema.md`, or other applicable docs.
+2. Read `docs/architecture.md` and the relevant detailed contract in
+   `docs/schema.md`, `docs/observability.md`, or other applicable docs.
 3. Inspect the current branch, working scope, recent commits, and relevant
    implementation/tests. Treat repository state as authoritative; do not rely
    on stale chat summaries.
@@ -55,7 +55,7 @@ Delegation rules:
    one another, sequence them and pass the resulting contract/commit context.
 3. The reviewer is read-only and must not edit files.
 4. The lead owns cross-cutting integration, CI, `AGENTS.md`,
-   `ARCHITECTURE.md`, `PROGRESS.md`, deployment coordination, and final
+   `docs/architecture.md`, `PROGRESS.md`, deployment coordination, and final
    verification.
 5. Sub-agent results are proposals until the lead reviews the diff, reconciles
    interfaces, runs integration checks, and updates project state.
@@ -89,7 +89,7 @@ Apply these principles to every logical change:
   concurrently. Integrate only after review.
 - **Durability:** persist decisions and completed work in the appropriate
   repository files, not only in chat. Update `PROGRESS.md` for meaningful
-  changes, `ARCHITECTURE.md` / detailed contracts for architectural changes,
+  changes, `docs/architecture.md` / detailed contracts for architectural changes,
   and this file when operating rules change.
 
 A Git commit is the durable unit of an integrated logical change. Do not

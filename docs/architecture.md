@@ -1,7 +1,65 @@
-# SaaS Architecture Contract (v1)
+# System Architecture and Engineering Contracts
 
-This document is the shared interface between the `database`, `backend`, and `frontend` agents.
-All agents must implement against this contract exactly and only modify their owned paths.
+This is the authoritative architecture document for the Nutrition Research Assistant.
+It describes the system topology, product/data boundaries, and the interfaces shared
+by the backend, database, and frontend agents. All agents must implement against
+these contracts and respect the ownership boundaries below.
+
+## Purpose and architectural principles
+
+The application is an evidence-grounded conversational nutrition research assistant.
+The owner's Google Doc is the source of truth for the nutrition framework; external
+scientific research (including optional PubMed retrieval) supplements it, while expert
+and social commentary remains a separately identified evidence class. Responses must
+use retrieved sources, preserve citations, disclose uncertainty and conflicting evidence,
+and avoid presenting research as individual medical advice.
+
+Core principles:
+
+- Keep the owner-maintained framework as one global, read-only corpus; end users do
+  not upload or manage framework documents.
+- Enforce workspace tenancy for user accounts, conversations, usage, and subscriptions.
+- Keep authorization decisions on the backend; never trust client-supplied tenant IDs
+  without membership validation.
+- Preserve source provenance and distinguish framework, scientific, and expert evidence.
+- Prefer additive, idempotent database changes and deterministic automated verification.
+- Keep provider-specific integrations optional where practical; ordinary tests must not
+  depend on live third-party services or production credentials.
+
+## System topology
+
+- **Web client:** React + TypeScript + Vite. It owns presentation and calls the API;
+  it does not make authorization or quota decisions.
+- **Application API:** FastAPI. It owns authentication, workspace authorization,
+  quota enforcement, chat orchestration, ingestion administration, and API contracts.
+- **Persistence:** PostgreSQL with pgvector. Relational records store users, workspaces,
+  conversations, source metadata, ingestion state, usage, and traces; pgvector supports
+  semantic retrieval.
+- **Framework ingestion:** a privileged backend sync reads the configured owner Google
+  Doc, creates source/document/chunk records, and indexes the corpus. End users cannot
+  modify this corpus.
+- **Retrieval and synthesis:** the backend retrieves framework evidence and, when enabled,
+  external scientific evidence, then passes grounded context to the configured LLM.
+  Citation metadata and conversation state are returned/persisted by the API.
+- **External services:** Google Docs and configured LLM/embedding providers support
+  ingestion and synthesis; PubMed E-utilities is optional and feature-flagged.
+- **Operations:** deployment topology is documented in `DEPLOYMENT.md`; request tracing
+  and offline RAG evaluation are specified in `docs/observability.md` and `evals/`.
+- **Continuous integration:** GitHub Actions provisions an isolated PostgreSQL/pgvector
+  service, applies migrations, and runs the repository's `make check` gate via
+  `.github/workflows/ci.yml`.
+
+## Data and trust boundaries
+
+The owner framework corpus is global and read-only to end users. Workspace membership
+is the tenant boundary for accounts and user activity. Conversations are private to
+their creating user even when other users belong to the same workspace. The backend
+derives and validates workspace access; a client-provided workspace identifier is
+never sufficient authorization.
+
+The detailed relational schema, constraints, and migration guarantees live in
+`docs/schema.md`. This document defines the cross-service architecture and contracts;
+it does not duplicate the schema reference or deployment runbook.
 
 ## Product model
 
@@ -22,7 +80,7 @@ All agents must implement against this contract exactly and only modify their ow
 | backend | `app/main.py`, `app/core/config.py`, `app/api/**`, `app/auth/**`, `app/billing/**`, `app/db/chat_store.py`, `app/retrieval/service.py`, `pyproject.toml`, `tests/test_*.py` except DB-owned tests |
 | frontend | `frontend/**` |
 | reviewer | read-only |
-| lead (orchestrator) | `docs/saas-architecture.md`, `PROGRESS.md`, `DEPLOYMENT.md`, `render.yaml`, `.env.example`, integration & final verification |
+| lead (orchestrator) | `docs/architecture.md`, `docs/observability.md`, `PROGRESS.md`, `DEPLOYMENT.md`, `render.yaml`, `.env.example`, integration & final verification |
 
 ## Database schema contract (SQLAlchemy 2.0, `app/db/models.py`)
 
@@ -114,11 +172,33 @@ Quota check increments `workspace_usage` once per successful (or attempted, if q
 - Existing chat UI behavior (predefined Catalan questions, citations, evidence badges, disclaimer,
   loading/error states, follow-up `conversation_id`) preserved.
 
-## Verification gates
+## Verification and CI contract
 
-1. `database`: additive migration applies to a clean Postgres DB and to an existing DB;
-   `.venv/bin/pytest -q` on DB-owned tests passes.
-2. `backend`: `.venv/bin/pytest -q` (full suite) passes; new auth/tenant/quota tests included.
-3. `frontend`: `npm run build` and `npm run lint` pass; frontend tests pass if added.
-4. `reviewer` (read-only): audit tenant isolation, auth, citation safety, and cross-boundary contract.
-5. `lead`: integrate, run all checks, update `PROGRESS.md` / `.env.example` / `DEPLOYMENT.md`.
+The root `Makefile` is the canonical local verification interface:
+
+- `make test`: backend pytest and frontend Vitest suites.
+- `make typecheck`: TypeScript project check (`tsc -b`). No Python static type
+  checker is currently configured.
+- `make lint`: frontend ESLint. No Python linter is currently configured.
+- `make build`: frontend production build.
+- `make check`: complete gate—tests, type checking, linting, and production build.
+
+GitHub Actions runs this same `make check` gate after provisioning PostgreSQL with
+pgvector and applying database migrations. CI uses deterministic, provider-free
+defaults; tests that exercise vector or LLM behavior inject fakes or opt into
+explicit integration configuration. Ordinary CI must not require production secrets,
+Google service-account credentials, or live Google Docs/Gemini/PubMed services.
+
+A green CI run validates only the checks actually executed in its runner. It does not
+prove that production credentials, live third-party integrations, deployed environment
+variables, or end-to-end production user journeys are correct. Report those separately.
+
+## Related authoritative documents
+
+- `AGENTS.md`: agent orchestration, delegation, file isolation, ACID-inspired Git
+  discipline, and the required engineering workflow.
+- `docs/schema.md`: detailed database schema, constraints, and migration behavior.
+- `docs/observability.md`: request traces, OpenTelemetry, LangSmith, and Ragas contracts.
+- `docs/public-chat.md`: public guest/chat behavior and its API contract.
+- `DEPLOYMENT.md`: deployment topology, environment variables, and operational steps.
+- `PROGRESS.md`: project history, current status, and next steps.

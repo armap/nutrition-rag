@@ -91,8 +91,9 @@
 - [x] Documented lead-agent orchestration, specialized sub-agent responsibilities,
   strict path ownership, isolated concurrent work, and ACID-inspired Git discipline
   in `AGENTS.md`.
-- [x] Added `ARCHITECTURE.md` as the high-level system map; detailed SaaS/API and
-  agent file-ownership contract remains in `docs/architecture.md`.
+- [x] Created a temporary root `ARCHITECTURE.md` system map; its unique topology,
+  trust-boundary, and CI information has since been consolidated into the authoritative
+  `docs/architecture.md` document, and the redundant root file removed.
 - [ ] Initial CI run #3 failed in backend pytest: 4 failures, 127 passed. PostgreSQL
   service startup, dependency installation, frontend dependency installation, and
   database migrations all succeeded. Failure cause: CI globally set
@@ -100,8 +101,8 @@
   that expect provider-free keyword/indexing behavior.
 - [x] Corrected CI test configuration to leave `EMBEDDING_PROVIDER` empty by
   default. Vector-specific tests continue to inject a deterministic fake embedder.
-- [ ] Awaiting rerun of CI after the correction; do not mark CI verification green
-  until the completed run and all job steps have been inspected.
+- [x] Project owner subsequently confirmed that GitHub Actions passed after the
+  provider-free CI configuration correction.
 
 ### CI failure details
 
@@ -117,3 +118,16 @@
 ## Documentation path correction — 2026-12-26
 
 - [x] Renamed `docs/saas-architecture.md` to `docs/architecture.md` and updated repository documentation references. The architecture contract content is unchanged.
+
+
+## Architecture documentation consolidation — 2026-12-26
+
+- [x] Consolidated the system purpose, runtime topology, trust boundaries, and CI
+  responsibilities into the single authoritative `docs/architecture.md`.
+- [x] Preserved the existing detailed SaaS, authentication, API, frontend, database,
+  and agent ownership contracts; linked to schema, observability, public-chat, and
+  deployment documents instead of duplicating their detailed specifications.
+- [x] Removed the redundant root `ARCHITECTURE.md`.
+- [x] Updated live references in `AGENTS.md`, `docs/architecture.md`, and
+  `docs/observability.md`. The earlier rename entry above is retained as historical
+  change record, not as a current file reference.
