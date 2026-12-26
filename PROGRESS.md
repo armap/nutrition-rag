@@ -77,6 +77,7 @@
   `EMBEDDING_PROVIDER` unset by default; vector-specific tests inject a deterministic fake embedder.
 - On branch `OpenCode`, `make check` → passed (131 backend tests, 37 frontend tests, `tsc -b`, ESLint, Vite build); `make setup` → passed; `make dev` smoke check → API `/health` 200, Vite `:5173` 200, `/api/message` proxied correctly.
 - Baseline before this branch's `Makefile` change: `make check` failed with `make: python: No such file or directory` because the default `PYTHON` was not the project's `.venv`.
+- Clean-clone acceptance check on `OpenCode` (no `.venv`, `.env`, or `node_modules`): `make setup` → passed (created `.venv`, installed backend deps and 281 npm packages, copied `.env.example` to `.env`, then `make check` passed: 131 backend + 37 frontend tests, typecheck, lint, build; `git status` clean). `make dev` from that clone → API `/health` 200, Vite `:5173` 200, `/api/message` proxied correctly.
 
 ## Reviewer audit & follow-ups
 
@@ -89,7 +90,7 @@
 
 ## Next session
 
-- Verify `make setup` from a clean clone with no `.venv` or `node_modules` (including `make db-up` + `make db-migrate` against local Postgres).
+- Optional: verify `make db-up` + `make db-migrate` against local Postgres with Docker (not exercised in the clean-clone check).
 - Fix the `httpx2` entry in `pyproject.toml`'s `dev` extra so `pip install -e '.[dev]'` works without explicit `pytest httpx`; `make setup` currently installs them explicitly.
 - Optional: run a live authenticated chat smoke test (register → chat → usage/traces)
 - Optional: reviewer audit of observability code
