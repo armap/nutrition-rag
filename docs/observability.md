@@ -103,7 +103,7 @@ Owned by the `database` agent in `app/db/models.py` + `db/migrations/002_observa
 - Runs offline/CI only (LLM-as-a-judge adds latency/cost); optional `[eval]` dependency group.
 - `faithfulness` is the primary guard for the no-fabricated-citations requirement.
 
-## File ownership (extends `docs/saas-architecture.md`)
+## File ownership (extends the ownership contract in `docs/architecture.md`)
 
 | Agent | Owned paths |
 |---|---|

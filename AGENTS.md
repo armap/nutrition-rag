@@ -1,51 +1,90 @@
-# Nutrition Research Assistant
+# Nutrition Research Assistant — Agent Instructions
 
-## Project Purpose
+## Mission
 
-Build a web application that answers nutrition-related questions using the owner's nutrition framework document (Google Doc) and relevant external scientific research.
+Build an evidence-grounded conversational nutrition research assistant. The owner's
+Google Doc is the source of truth for the nutrition framework. Distinguish that
+framework from peer-reviewed research and expert/social commentary. Cite only
+retrieved sources, disclose uncertainty and conflicting evidence, and do not present
+research as individual medical advice. End users do not upload or manage the framework.
 
-## Technology
+## Project map
 
-- Language: Python 3.14
-- Virtual environment: `.venv`
-- Version control: Git
-- Remote repository: GitHub
+- Backend: Python 3.14, FastAPI, SQLAlchemy 2, psycopg.
+- Frontend: React, TypeScript, Vite.
+- Data: PostgreSQL + pgvector.
+- Architecture and cross-service invariants: `docs/architecture.md`.
+- Database contract: `docs/schema.md`.
+- Observability and evaluation: `docs/observability.md`, `evals/`.
+- Public guest/chat contract: `docs/public-chat.md`.
+- Deployment and operations: `DEPLOYMENT.md`.
+- Durable task state: `PROGRESS.md`.
 
-## Core Requirements
+## Start-of-task protocol
 
-- Ingest the owner's nutrition framework from the configured Google Doc (no user document uploads).
-- Index framework content for retrieval-augmented generation (RAG).
-- Suggest questions based on the framework and common nutrition topics.
-- Allow users to ask their own questions and follow-ups.
-- Ground answers in retrieved evidence.
-- Distinguish framework claims, external research, and clearly labeled expert/social sources.
-- Provide references for scientific claims (e.g., PubMed PMID/URL) and never fabricate references.
+1. Read `AGENTS.md` and `PROGRESS.md`.
+2. Read `docs/architecture.md` and the detailed contracts relevant to the task.
+3. Inspect the current branch, recent commits, implementation, tests, and working state.
+4. Identify file ownership, dependencies, and integration risks before editing or delegating.
+5. For substantial work, state a short plan: scope, owned files, checks, and documentation/state updates.
 
-## Engineering Constraints
+## Orchestration and ownership
 
-- Prioritize reliable and reproducible results.
-- Never fabricate scientific references or citations; only cite retrieved sources.
-- Clearly communicate uncertainty and conflicting evidence.
-- Do not present research findings as medical advice.
-- Keep secrets and API keys out of Git (use `.env`, never commit secrets).
+The lead agent plans, delegates, integrates, reviews, and performs final verification.
+Use the specialized agents in `.opencode/agents/` when available:
 
-## Working Agreements
+- `backend`: API, business logic, retrieval, backend tests.
+- `database`: models, migrations, schema.
+- `frontend`: React, TypeScript, UI, frontend tests.
+- `reviewer`: read-only security, correctness, architecture, and test review.
 
-- Read this file before making changes.
-- Explain the implementation plan before substantial changes.
-- Prefer small, verifiable changes.
-- Run relevant tests after changes.
-- Do not claim completion without verification.
+Give each agent a bounded task, explicit paths, contracts, acceptance criteria, and
+verification commands. Never assign overlapping concurrent write scopes. The reviewer
+does not edit. Treat delegated work as a proposal until the lead reviews and integrates it.
+Do not claim delegation unless an agent was actually run.
 
-## Project State
+Follow the ownership table in `docs/architecture.md`. Only one writer may modify a
+path at a time; coordinate shared interfaces through the architecture contract.
 
-See `PROGRESS.md` for completed work, current tasks, and blockers.
+## Change discipline
 
-## Verification
+Apply ACID-inspired Git discipline:
 
-Before declaring a task complete:
+- **Atomicity:** commit a coherent logical change with its required tests and docs.
+- **Consistency:** preserve schema, API, security, retrieval, and ownership invariants.
+- **Isolation:** use separate branches/worktrees or disjoint write scopes; serialize integration.
+- **Durability:** record meaningful decisions and completed work in repository files.
 
-1. Run `pytest`.
-2. Check that all tests pass.
-3. Report any failures honestly.
-4. Never claim tests passed without running them.
+Update `PROGRESS.md` for meaningful work. Update architecture or detailed contracts
+when their invariants/interfaces change; update these instructions when agent workflow
+changes. Do not rewrite shared history or merge to `main` unless explicitly authorized.
+
+## Engineering constraints
+
+- Prefer small, reversible, testable changes.
+- Keep secrets, credentials, and personal data out of Git.
+- Never weaken, skip, xfail, or delete tests just to obtain a green run.
+- Fix root causes rather than masking failures.
+- Migrations must be additive, idempotent, and non-destructive. Never drop production
+  data or rewrite vector data without explicit approval.
+- Avoid dependencies without a concrete need.
+
+## Verification and feedback
+
+Run focused checks while iterating. Before completion, run the full gate:
+
+- **Tests:** `make test` — backend pytest and frontend Vitest.
+- **Type check:** `make typecheck` — TypeScript `tsc -b`. No Python type checker is configured.
+- **Lint:** `make lint` — frontend ESLint. No Python linter is configured.
+- **Build:** `make build` — frontend production build.
+- **Full verification:** `make check` — tests, type check, lint, and build.
+
+Inspect command output and exit status. Fix failures caused by the change, then rerun
+affected checks and the full gate. Report passed, failed, and not-run checks separately.
+Never claim a check passed unless its successful execution was observed. CI success does
+not establish that production credentials, live integrations, deployment configuration,
+or production user journeys work.
+
+CI tests must use isolated, deterministic configuration. Ordinary tests must not require
+production secrets or live third-party services. Inject deterministic fakes for provider-
+specific behavior or run it under an explicit integration-test configuration.
