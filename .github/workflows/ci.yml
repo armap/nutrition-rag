@@ -1,4 +1,5 @@
 # CI workflow for isolated, reproducible repository verification.
+# Provider-specific retrieval tests inject their own deterministic test doubles.
 name: CI
 
 on:
