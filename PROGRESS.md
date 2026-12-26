@@ -81,7 +81,7 @@
 - Add optional full-text PubMed retrieval
 
 
-## Agentic engineering and CI update — 2026-12-26
+## Agentic engineering and CI update
 
 - [x] Added GitHub Actions CI workflow on `chatgpt` (push, PR to main, manual dispatch).
 - [x] CI provisions PostgreSQL 16 with pgvector, installs Python 3.14 and Node.js 22,
