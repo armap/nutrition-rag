@@ -25,7 +25,7 @@
 - [x] Added PubMed E-utilities lookup behind `PUBMED_ENABLED` flag
 - [x] Added protected admin sync endpoint (`POST /api/admin/sync-framework`, `X-Admin-Token`)
 - [x] Added frontend chat UI with predefined questions, citations, and follow-up conversation ID
-- [x] Agreed SaaS architecture contract (`docs/saas-architecture.md`): shared owner framework + workspaces, scrypt/HMAC auth, plan quotas
+- [x] Agreed SaaS architecture contract (`docs/architecture.md`): shared owner framework + workspaces, scrypt/HMAC auth, plan quotas
 - [x] Added SaaS database schema (`users`, `workspaces`, `memberships`, `sessions`, `workspace_usage`, `subscriptions`; scoped `conversations`) and additive idempotent SQL migrations with ledger/runner (`db/migrations/`, `docs/schema.md`)
 - [x] Implemented auth API (register/login/logout/me), workspace/usage/billing endpoints, Bearer-protected `/api/chat` with tenant isolation and monthly quota enforcement (429)
 - [x] Added frontend auth flow, typed API client, workspace switcher, and quota indicator with Vitest tests
@@ -69,7 +69,7 @@
 
 - Read-only reviewer audit completed; critical/high findings (quota charged before conversation
   validation, atomic quota update, explicit multi-workspace chat context, login timing/password
-  length) assigned back to backend/frontend agents and tracked in `docs/saas-architecture.md`.
+  length) assigned back to backend/frontend agents and tracked in `docs/architecture.md`.
 - Deferred hardening: HttpOnly cookie sessions / CSP, auth rate limiting & "log out all sessions",
   DB CHECK constraints for plan/role/status, concurrent quota test on live Postgres, optional
   full-text PubMed retrieval.
@@ -92,7 +92,7 @@
   strict path ownership, isolated concurrent work, and ACID-inspired Git discipline
   in `AGENTS.md`.
 - [x] Added `ARCHITECTURE.md` as the high-level system map; detailed SaaS/API and
-  agent file-ownership contract remains in `docs/saas-architecture.md`.
+  agent file-ownership contract remains in `docs/architecture.md`.
 - [ ] Initial CI run #3 failed in backend pytest: 4 failures, 127 passed. PostgreSQL
   service startup, dependency installation, frontend dependency installation, and
   database migrations all succeeded. Failure cause: CI globally set
@@ -112,3 +112,8 @@
 - This was a test-environment configuration error, not a PostgreSQL startup or
   migration failure. The CI configuration enabled hash embeddings globally,
   contrary to the test suite's default provider-free assumptions.
+
+
+## Documentation path correction — 2026-12-26
+
+- [x] Renamed `docs/saas-architecture.md` to `docs/architecture.md` and updated repository documentation references. The architecture contract content is unchanged.

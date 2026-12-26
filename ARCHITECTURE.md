@@ -27,12 +27,12 @@ expert/social content is a separately labeled evidence class.
 
 The owner framework corpus is global and read-only to end users. Workspaces
 scope users, conversations, usage and subscriptions. Authorization and quota
-semantics are defined in `docs/saas-architecture.md`. Database structure and
+semantics are defined in `docs/architecture.md`. Database structure and
 migration rules are defined in `docs/schema.md`.
 
 ## Contracts and ownership
 
-- `docs/saas-architecture.md` is the authoritative backend/database/frontend
+- `docs/architecture.md` is the authoritative backend/database/frontend
   interface and agent file-ownership contract.
 - `docs/schema.md` is the detailed database schema reference.
 - `DEPLOYMENT.md` is the authoritative deployment and environment-variable

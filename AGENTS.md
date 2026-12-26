@@ -20,7 +20,7 @@ evidence, and do not present research as individual medical advice.
 - Retrieval and synthesis: framework RAG, optional scientific retrieval
   (including PubMed E-utilities), and configured LLM/embedding providers.
 - Deployment topology and service boundaries: see `ARCHITECTURE.md`,
-  `docs/saas-architecture.md`, and `DEPLOYMENT.md`.
+  `docs/architecture.md`, and `DEPLOYMENT.md`.
 
 ## Read-before-work protocol
 
@@ -28,7 +28,7 @@ Before changing anything:
 
 1. Read this file and `PROGRESS.md`.
 2. Read `ARCHITECTURE.md` and the relevant detailed contract in
-   `docs/saas-architecture.md`, `docs/schema.md`, or other applicable docs.
+   `docs/architecture.md`, `docs/schema.md`, or other applicable docs.
 3. Inspect the current branch, working scope, recent commits, and relevant
    implementation/tests. Treat repository state as authoritative; do not rely
    on stale chat summaries.
@@ -64,7 +64,7 @@ Delegation rules:
 
 ## File ownership and isolation
 
-Follow the detailed ownership table in `docs/saas-architecture.md`. In
+Follow the detailed ownership table in `docs/architecture.md`. In
 particular, database, backend, and frontend agents must stay within their
 assigned paths. Coordinate shared interfaces through the architecture
 contract; do not solve cross-agent conflicts by silently editing another
