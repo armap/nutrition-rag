@@ -1,58 +1,46 @@
-# Deployment: Vercel + Render + Neon
+# Deployment
 
-This setup gives you a public frontend URL on Vercel, a FastAPI backend on Render,
-and Postgres/pgvector on Neon. Secrets are set in each host's dashboard and are
-never committed.
+Public frontend on Vercel, FastAPI backend on Render, Postgres + pgvector on Neon.
+Secrets live in host dashboards and are never committed.
 
-### Live deployment (free tier)
+## Live deployment
 
-- Frontend: `https://eubiotic-nutrition.vercel.app` (Vercel Hobby, project `nutrition-rag`;
-  `nutrition-rag.vercel.app` is already assigned to another team)
-- Backend: `https://nutrition-rag-api.onrender.com` (Render free Blueprint `nutrition-rag`)
-- Database: Neon project `nutrition-rag` (Postgres + pgvector)
-- Additive migrations (`python -m db.migrations.run`) run automatically on backend start via
-  `render.yaml` `startCommand`.
-- Initial owner framework sync completed: 94 chunks indexed from the configured Google Doc.
-- Guest mode enabled: `POST /api/auth/guest` issues a browser session for a shared public
-  workspace capped at 10 queries/month (`GUEST_QUERY_LIMIT`); registered accounts get private
-  workspaces with 50 queries/month.
-- Optimal Nutrition UI (`optimal-nutrition/` repo) served statically from `frontend/public/optimal-nutrition/`
-  as the full-screen landing view. A floating robot button at bottom right opens a minimal AI chat
-  widget (`/?widget=1&lang=ca|es|en`) backed by the unauthenticated, unlimited plain-text
-  `POST /api/public/chat` endpoint (`docs/public-chat.md`).
+- Frontend: `https://eubiotic-nutrition.vercel.app` (Vercel Hobby project `nutrition-rag`; `nutrition-rag.vercel.app` is taken by another team).
+- Backend: `https://nutrition-rag-api.onrender.com` (Render free Blueprint `nutrition-rag`).
+- Database: Neon project `nutrition-rag` (Postgres + pgvector).
+- Public UI: `frontend/public/optimal-nutrition/` is served as the full-screen landing view; the floating chat widget (`/?widget=1&lang=ca|es|en`) uses the unauthenticated plain-text `POST /api/public/chat` endpoint (`docs/public-chat.md`). Guest sessions use `POST /api/auth/guest` (shared public workspace, 10 queries/month); registered accounts get private workspaces (50 queries/month).
+
+## Deploy triggers
+
+- Vercel and Render auto-deploy is **enabled** (confirmed in dashboards) for the connected GitHub repo `armap/nutrition-rag`, production branch `main`.
+- Treat pushes/merges to `main` as production releases: they trigger a Vercel production deploy and a Render deploy.
+- Render runs `python -m db.migrations.run && uvicorn ...` on each deploy/start (`render.yaml`), so additive migrations apply automatically.
+- GitHub Actions (`.github/workflows/ci.yml`) runs `make check` on pushes to `main`/`chatgpt` and PRs to `main`; it verifies only and does not deploy.
+- After changing env vars or CORS, redeploy the affected service.
 
 ## 1. Neon (Postgres + pgvector)
 
 1. Create a free Neon project.
-2. In the Neon SQL editor, run `CREATE EXTENSION IF NOT EXISTS vector;`
-   (the app also attempts this on first sync).
-3. Copy the connection string (`DATABASE_URL`) for the backend. Use the pooler
-   URL if available; keep it secret.
+2. In the Neon SQL editor, run `CREATE EXTENSION IF NOT EXISTS vector;` (the app also attempts this on first sync).
+3. Copy the connection string as `DATABASE_URL` (pooler URL if available; keep secret).
 
 ## 2. Render (FastAPI backend)
 
-1. Sign in to Render and choose **New → Blueprint**.
-2. Connect `https://github.com/armap/nutrition-rag.git` and select `render.yaml`
-   from the repo root.
-3. Fill the `sync: false` environment variables in Render's dashboard:
-   - `DATABASE_URL` — from Neon
-   - `GOOGLE_APPLICATION_CREDENTIALS_JSON` — the **entire contents** of the
-     service-account JSON key (not a path). The doc must still be shared with
-     that service account as Viewer.
-   - `GOOGLE_API_KEY` — free Gemini API key from Google AI Studio
-   - `ADMIN_SYNC_TOKEN` — a long random secret of your choice
-   - `AUTH_SECRET` — a long random signing key for user session tokens (required in production)
-   - `CORS_ORIGINS` — your exact Vercel URL, e.g.
-     `http://localhost:5173,https://eubiotic-nutrition.vercel.app`
-     (comma-separated, no spaces)
-   - Optional: `NCBI_API_KEY`, `NCBI_EMAIL` if enabling PubMed.
-4. Deploy. Render will run `pip install .`, apply additive migrations, and start Uvicorn on `$PORT`.
-5. Check `https://<your-render-app>.onrender.com/health` returns `{"status":"ok"}`.
+1. Render → **New → Blueprint**, connect `https://github.com/armap/nutrition-rag.git`, select `render.yaml`.
+2. Set `sync: false` env vars in the Render dashboard:
+   - `DATABASE_URL` — Neon connection string.
+   - `GOOGLE_APPLICATION_CREDENTIALS_JSON` — full service-account JSON key contents (not a path). Share the Google Doc with that service account as Viewer.
+   - `GOOGLE_API_KEY` — Gemini API key.
+   - `ADMIN_SYNC_TOKEN` — long random secret.
+   - `AUTH_SECRET` — long random signing key (required in production).
+   - `CORS_ORIGINS` — exact allowed origins, comma-separated, no spaces (include Vercel URL and `http://localhost:5173` for local dev), e.g. `http://localhost:5173,https://eubiotic-nutrition.vercel.app`.
+   - Optional: `NCBI_API_KEY`, `NCBI_EMAIL` when enabling PubMed.
+3. Deploy. Render installs deps, applies migrations, and starts Uvicorn on `$PORT`.
+4. Verify: `https://<render-app>.onrender.com/health` returns `{"status":"ok"}`.
 
-### Database migrations (SaaS tables)
+### Migrations
 
-Apply the additive, idempotent migrations against production `DATABASE_URL`
-(never destructive; tracked in `schema_migrations`):
+Migrations are additive, idempotent, and tracked in `schema_migrations` (never destructive). They run automatically on Render deploy/start; to run manually against a target `DATABASE_URL`:
 
 ```bash
 python -m db.migrations.run
@@ -60,56 +48,33 @@ python -m db.migrations.run
 
 ### First framework sync
 
-The sync creates tables and embeds the Google Doc chunks. Run it once after the
-backend is live:
+Run once after the backend is live (creates tables/indexes as needed and embeds Google Doc chunks):
 
 ```bash
-curl -X POST https://<your-render-app>.onrender.com/api/admin/sync-framework \
+curl -X POST https://<render-app>.onrender.com/api/admin/sync-framework \
   -H "X-Admin-Token: $ADMIN_SYNC_TOKEN"
 ```
 
 Expected: `{"ok":true,"status":"indexed","document_id":"google-doc:...","chunks":94}`.
-If you use a different embedding model or vector dimension later, reindex with
-`--force` locally against the production `DATABASE_URL`.
+If the embedding model or vector dimension changes, reindex with `--force` locally against the production `DATABASE_URL`.
 
 ## 3. Vercel (React frontend)
 
-1. Choose **Add New → Project** and import the same GitHub repo.
-2. Set **Root Directory** to `frontend`. Framework preset: Vite.
-3. Build command `npm run build`, output directory `dist` (also in `frontend/vercel.json`).
-4. Add build-time environment variable:
-   `VITE_API_BASE_URL=https://<your-render-app>.onrender.com`
-   (no trailing slash).
-5. Deploy. Your public URL will be `https://<project>.vercel.app`.
-6. Make sure Render's `CORS_ORIGINS` includes that exact URL, then redeploy the
-   backend if you changed it.
+1. Vercel → **Add New → Project**, import the same repo, set **Root Directory** to `frontend` (Vite; `frontend/vercel.json` sets build/output).
+2. Set build env var `VITE_API_BASE_URL=https://<render-app>.onrender.com` (no trailing slash).
+3. Deploy. Confirm Render `CORS_ORIGINS` includes the exact Vercel URL.
 
 ## Observability (optional)
 
-Every `/api/chat` request emits a structured JSON trace (`docs/observability.md`) with timing,
-retrieval counts, model/token usage, latency, and (when prices are configured) an estimated cost.
-Raw questions are **redacted by default** (only `query_sha256` is stored); enable
-`OBSERVABILITY_LOG_PROMPTS=true` only if your privacy policy allows storing user text.
-Workspace admins can inspect traces via `GET /api/workspaces/{id}/traces`, and platform admins
-via `GET /api/admin/traces` (`X-Admin-Token`).
+`/api/chat` emits a structured JSON trace (`docs/observability.md`) with timing, retrieval counts, token usage, latency, and optional estimated cost. Raw questions are redacted by default (`query_sha256` only); set `OBSERVABILITY_LOG_PROMPTS=true` only if policy allows storing user text. Traces: `GET /api/workspaces/{id}/traces` (workspace admin) or `GET /api/admin/traces` (`X-Admin-Token`).
 
-- **OpenTelemetry (vendor-neutral):** install the `[observability]` extra, set `OTEL_ENABLED=true`
-  and `OTEL_EXPORTER_OTLP_ENDPOINT` to any OTLP collector (Grafana Tempo, Jaeger, Honeycomb,
-  Datadog). Traces carry workspace/workflow/token attributes, never raw prompts.
-- **LangSmith (optional):** LangChain-native run debugging. Off by default; set
-  `LANGSMITH_TRACING=true`, `LANGSMITH_API_KEY`, `LANGSMITH_PROJECT`. Cloud retention is 14 days
-  (base) / 180 days (extended), traces are billed with retention upgrades, free Developer tier
-  caps at 5,000 traces/month without a payment method, and prompts/answers leave your host —
-  use self-hosted/BYOC or keep disabled for sensitive data.
-- **Ragas (offline only):** `evals/evaluate_rag.py` evaluates `faithfulness`, `context_precision`,
-  `context_recall`, `response_relevancy` on a curated dataset; never run it in the request path.
+- **OpenTelemetry:** install `[observability]` extra, set `OTEL_ENABLED=true` and `OTEL_EXPORTER_OTLP_ENDPOINT` (OTLP collector). Traces carry workspace/workflow/token attributes, never raw prompts.
+- **LangSmith:** off by default; set `LANGSMITH_TRACING=true`, `LANGSMITH_API_KEY`, `LANGSMITH_PROJECT`. Cloud retains traces (base/extended tiers, billed; free tier capped) and prompts/answers leave your host — keep disabled for sensitive data or use self-hosted/BYOC.
+- **Ragas:** `evals/evaluate_rag.py` runs offline only (`faithfulness`, `context_precision`, `context_recall`, `response_relevancy`); never in the request path.
 
 ## Notes
 
-- Render's free web service can sleep when idle; the first request after a pause
-  may take longer. The UI shows a loading state.
-- Gemini embeddings use `gemini-embedding-001` with 1536 dimensions to match the
-  database schema. Changing the dimension requires a schema change/reindex.
-- PubMed is disabled by default (`PUBMED_ENABLED=false`). Set it to `true` in
-  Render (optionally with `NCBI_EMAIL` / `NCBI_API_KEY`) if you want external citations.
-- Never commit `.env`, API keys, or the service-account JSON.
+- Render free web service sleeps when idle; first request after a pause may be slow.
+- Gemini embeddings use `gemini-embedding-001` (1536 dims) to match the schema. Changing dimension requires schema change/reindex.
+- PubMed is disabled by default (`PUBMED_ENABLED=false`); enable in Render with optional `NCBI_EMAIL`/`NCBI_API_KEY` for external citations.
+- Never commit `.env`, API keys, or service-account JSON.

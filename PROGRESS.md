@@ -39,6 +39,7 @@
 - [x] Reduced repeated invariant statements in `DECISIONS.md`; it now records decisions and rationale while `docs/architecture.md` remains the current system/invariant reference.
 - [x] Added `make setup`, `make dev` (with `dev-backend`/`dev-frontend`), `make db-up`, and `make db-migrate` to `Makefile`; `PYTHON` now auto-detects `.venv/bin/python` so `make check` works without activating a virtual environment.
 - [x] Added a **Startup readiness checklist** section to `AGENTS.md` with start commands, current state, and project structure.
+- [x] Refactored `DEPLOYMENT.md` to be minimal but complete and documented confirmed auto-deploy (Vercel + Render, GitHub `main`) with the migration/deploy/CI implications.
 
 ## In progress
 
