@@ -1,11 +1,8 @@
 # Deterministic end-to-end smoke flow. Required check before merging to main.
 # Dispatched from ci.yml using GitHub's built-in token (see .github/e2e-decision).
-# Temporary pull_request trigger for bootstrap until this file exists on main.
 name: End-to-end verification
 
 on:
-  pull_request:
-    branches: [main]
   workflow_dispatch:
     inputs:
       run_e2e:
@@ -29,7 +26,7 @@ jobs:
     timeout-minutes: 15
 
     env:
-      RUN_E2E: ${{ github.event_name == 'pull_request' || inputs.run_e2e == 'true' }}
+      RUN_E2E: ${{ inputs.run_e2e == 'true' }}
       APP_ENV: test
       AUTH_SECRET: e2e-only-test-secret-not-for-production
       ADMIN_SYNC_TOKEN: e2e-only-admin-token
