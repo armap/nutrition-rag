@@ -15,7 +15,7 @@ Secrets live in host dashboards and are never committed.
 - Vercel and Render auto-deploy is **enabled** (confirmed in dashboards) for the connected GitHub repo `armap/nutrition-rag`, production branch `main`.
 - Treat pushes/merges to `main` as production releases: they trigger a Vercel production deploy and a Render deploy.
 - Render runs `python -m db.migrations.run && uvicorn ...` on each deploy/start (`render.yaml`), so additive migrations apply automatically.
-- GitHub Actions (`.github/workflows/ci.yml`) runs `make check` on pushes to `main`/`chatgpt` and PRs to `main`; it verifies only and does not deploy.
+- GitHub Actions (`.github/workflows/ci.yml`) runs `make check` on pushes to `main`/`chatgpt` and PRs to `main`, and dispatches `.github/workflows/e2e.yml` on PRs using GitHub's built-in token and the agent's `.github/e2e-decision` (`run`/`skip`); `e2e.yml` is a required check before merging to `main`. Neither workflow deploys.
 - After changing env vars or CORS, redeploy the affected service.
 
 ## 1. Neon (Postgres + pgvector)
