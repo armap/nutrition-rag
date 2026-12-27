@@ -81,7 +81,7 @@
 - Baseline before this branch's `Makefile` change: `make check` failed with `make: python: No such file or directory` because the default `PYTHON` was not the project's `.venv`.
 - Clean-clone acceptance check on `OpenCode` (no `.venv`, `.env`, or `node_modules`): `make setup` → passed (created `.venv`, installed backend deps and 281 npm packages, copied `.env.example` to `.env`, then `make check` passed: 131 backend + 37 frontend tests, typecheck, lint, build; `git status` clean). `make dev` from that clone → API `/health` 200, Vite `:5173` 200, `/api/message` proxied correctly.
 - On branch `end-to-end-verification-github-action`: `make check` → passed (131 backend, 37 frontend, typecheck, lint, build); GitHub Actions `End-to-end verification / API + Postgres end-to-end flow` passed on PR #4 (44s, "E2E smoke passed"), and `CI` passed (4/4 checks). Local Docker daemon unavailable, so the workflow was not run locally.
-- GitHub ruleset `main protection` is active on `main`: requires a pull request before merging and requires both `End-to-end verification / API + Postgres end-to-end flow` and `CI / Tests, typecheck, lint, build, and PostgreSQL migrations` status checks.
+- GitHub ruleset `main protection` is active on `main`: requires a pull request before merging and requires both `API + Postgres end-to-end flow` (`.github/workflows/e2e.yml`) and `Tests, typecheck, lint, build, and PostgreSQL migrations` (`.github/workflows/ci.yml`) status checks. PR #4 shows all requirements met; not merged (authorization required).
 
 ## Reviewer audit & follow-ups
 
