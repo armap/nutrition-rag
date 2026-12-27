@@ -1,8 +1,11 @@
 # Deterministic end-to-end smoke flow. Required check before merging to main.
-# Dispatched by the coding agent (see AGENTS.md), only when needed.
+# Dispatched from ci.yml using GitHub's built-in token (see .github/e2e-decision).
+# Temporary pull_request trigger for bootstrap until this file exists on main.
 name: End-to-end verification
 
 on:
+  pull_request:
+    branches: [main]
   workflow_dispatch:
     inputs:
       run_e2e:
@@ -25,6 +28,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
+    env:
+      RUN_E2E: ${{ github.event_name == 'pull_request' || inputs.run_e2e == 'true' }}
+
     services:
       postgres:
         image: pgvector/pgvector:pg16
@@ -38,55 +44,43 @@ jobs:
           --health-cmd "pg_isready -U nutrition -d nutrition_rag_e2e"
           --health-interval 5s --health-timeout 5s --health-retries 10
 
-    env:
-      APP_ENV: test
-      AUTH_SECRET: e2e-only-test-secret-not-for-production
-      ADMIN_SYNC_TOKEN: e2e-only-admin-token
-      DATABASE_URL: postgresql+psycopg://nutrition:nutrition@localhost:5432/nutrition_rag_e2e
-      CORS_ORIGINS: http://localhost:5173
-      EMBEDDING_PROVIDER: ""
-      LLM_PROVIDER: ""
-      PUBMED_ENABLED: "false"
-      GOOGLE_APPLICATION_CREDENTIALS_JSON: ""
-      GOOGLE_API_KEY: ""
-
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
 
       - name: Report intentional skip
-        if: inputs.run_e2e != 'true'
+        if: env.RUN_E2E != 'true'
         run: echo "E2E skipped by agent (no cross-component changes)"
 
       - name: Set up Python
-        if: inputs.run_e2e == 'true'
+        if: env.RUN_E2E == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.14"
           cache: pip
 
       - name: Install backend dependencies
-        if: inputs.run_e2e == 'true'
+        if: env.RUN_E2E == 'true'
         run: python -m pip install --upgrade pip && python -m pip install -e .
 
       - name: Apply migrations
-        if: inputs.run_e2e == 'true'
+        if: env.RUN_E2E == 'true'
         run: python -m db.migrations.run
 
       - name: Start API
-        if: inputs.run_e2e == 'true'
+        if: env.RUN_E2E == 'true'
         run: |
           python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 > /tmp/e2e-api.log 2>&1 &
           echo $! > /tmp/e2e-api.pid
 
       - name: Run end-to-end smoke flow
-        if: inputs.run_e2e == 'true'
+        if: env.RUN_E2E == 'true'
         run: python scripts/e2e_smoke.py
 
       - name: Print API log on failure
-        if: failure() && inputs.run_e2e == 'true'
+        if: failure() && env.RUN_E2E == 'true'
         run: cat /tmp/e2e-api.log
 
       - name: Stop API
-        if: always() && inputs.run_e2e == 'true'
+        if: always() && env.RUN_E2E == 'true'
         run: kill $(cat /tmp/e2e-api.pid) 2>/dev/null || true

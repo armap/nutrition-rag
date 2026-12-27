@@ -50,13 +50,13 @@ production credentials.
 **Why:** Safe deployments must preserve existing data, and CI must provide repeatable
 feedback without depending on external provider availability.
 
-## D6 — Agent-dispatched end-to-end verification gate
+## D6 — Agent-decided, token-free end-to-end verification gate
 
-**Decision:** The required `API + Postgres end-to-end flow` status check runs only via
-`workflow_dispatch`; the coding agent decides whether a change is cross-component and
-dispatches the workflow (`make e2e ARGS="--wait"` or `--skip --wait`) after the final
-commit of a PR.
+**Decision:** The required `API + Postgres end-to-end flow` status check is dispatched
+from `ci.yml` using GitHub's built-in `GITHUB_TOKEN` (`actions: write`). The coding agent
+decides whether a change is cross-component by setting `.github/e2e-decision` to `run` or
+`skip` (default `run`) in the final PR commit.
 
-**Why:** End-to-end verification is required only for cross-component changes, and a
-skipped GitHub Actions job cannot satisfy a required status check, so the job always
-reports success with the smoke steps conditional on the `run_e2e` input.
+**Why:** End-to-end verification is required only for cross-component changes, a skipped
+GitHub Actions job cannot satisfy a required status check, and using the built-in token
+avoids personal access tokens or local credentials.

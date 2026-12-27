@@ -124,9 +124,9 @@ CI tests must use isolated, deterministic configuration. Ordinary tests must not
 production secrets or live third-party services. Inject deterministic fakes for provider-
 specific behavior or run it under an explicit integration-test configuration.
 
-GitHub's required **API + Postgres end-to-end flow** check (`.github/workflows/e2e.yml`) runs
-only on `workflow_dispatch`. After the final commit on a PR, decide whether the change involves
-cross-component behavior; run `make e2e ARGS="--wait"` (or `make e2e ARGS="--skip --wait"` when
-no end-to-end run is needed) so the required check reports on that commit. Inspect failed logs,
-fix the cause, commit the fix, and rerun. Error messages written for agents must state the fix,
-not just the failure.
+GitHub's required **API + Postgres end-to-end flow** check (`.github/workflows/e2e.yml`) is
+dispatched from `ci.yml` with GitHub's built-in token. After the final commit on a PR, decide
+whether the change involves cross-component behavior and set `.github/e2e-decision` to `run` or
+`skip` (default `run`) so the check reports on that commit. Inspect failed logs, fix the cause,
+commit the fix, and rerun. Error messages written for agents must state the fix, not just the
+failure.
