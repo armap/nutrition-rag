@@ -80,7 +80,8 @@
 - On branch `OpenCode`, `make check` → passed (131 backend tests, 37 frontend tests, `tsc -b`, ESLint, Vite build); `make setup` → passed; `make dev` smoke check → API `/health` 200, Vite `:5173` 200, `/api/message` proxied correctly.
 - Baseline before this branch's `Makefile` change: `make check` failed with `make: python: No such file or directory` because the default `PYTHON` was not the project's `.venv`.
 - Clean-clone acceptance check on `OpenCode` (no `.venv`, `.env`, or `node_modules`): `make setup` → passed (created `.venv`, installed backend deps and 281 npm packages, copied `.env.example` to `.env`, then `make check` passed: 131 backend + 37 frontend tests, typecheck, lint, build; `git status` clean). `make dev` from that clone → API `/health` 200, Vite `:5173` 200, `/api/message` proxied correctly.
-- On branch `end-to-end-verification-github-action`: `make check` → passed (131 backend, 37 frontend, typecheck, lint, build); `e2e.yml` YAML parses; `scripts/e2e_smoke.py` compiles. Workflow not executed locally (Docker daemon unavailable); verified on GitHub after push.
+- On branch `end-to-end-verification-github-action`: `make check` → passed (131 backend, 37 frontend, typecheck, lint, build); GitHub Actions `End-to-end verification / API + Postgres end-to-end flow` passed on PR #4 (44s, "E2E smoke passed"), and `CI` passed (4/4 checks). Local Docker daemon unavailable, so the workflow was not run locally.
+- GitHub ruleset `main protection` is active on `main`: requires a pull request before merging and requires both `End-to-end verification / API + Postgres end-to-end flow` and `CI / Tests, typecheck, lint, build, and PostgreSQL migrations` status checks.
 
 ## Reviewer audit & follow-ups
 
