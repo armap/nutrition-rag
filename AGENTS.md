@@ -123,3 +123,6 @@ or production user journeys work.
 CI tests must use isolated, deterministic configuration. Ordinary tests must not require
 production secrets or live third-party services. Inject deterministic fakes for provider-
 specific behavior or run it under an explicit integration-test configuration.
+
+GitHub's required **End-to-end verification** check (`.github/workflows/e2e.yml`) gates merges
+to `main`; inspect its logs on failure, fix the cause, and commit the fix.

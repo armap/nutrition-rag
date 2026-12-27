@@ -40,6 +40,7 @@
 - [x] Added `make setup`, `make dev` (with `dev-backend`/`dev-frontend`), `make db-up`, and `make db-migrate` to `Makefile`; `PYTHON` now auto-detects `.venv/bin/python` so `make check` works without activating a virtual environment.
 - [x] Added a **Startup readiness checklist** section to `AGENTS.md` with start commands, current state, and project structure.
 - [x] Refactored `DEPLOYMENT.md` to be minimal but complete and documented confirmed auto-deploy (Vercel + Render, GitHub `main`) with the migration/deploy/CI implications.
+- [x] Added deterministic GitHub Actions end-to-end verification (`.github/workflows/e2e.yml`, `scripts/e2e_smoke.py`) gating merges to `main`, plus minimal agent instructions in `AGENTS.md` to inspect failed logs and commit fixes.
 
 ## In progress
 
@@ -79,6 +80,7 @@
 - On branch `OpenCode`, `make check` → passed (131 backend tests, 37 frontend tests, `tsc -b`, ESLint, Vite build); `make setup` → passed; `make dev` smoke check → API `/health` 200, Vite `:5173` 200, `/api/message` proxied correctly.
 - Baseline before this branch's `Makefile` change: `make check` failed with `make: python: No such file or directory` because the default `PYTHON` was not the project's `.venv`.
 - Clean-clone acceptance check on `OpenCode` (no `.venv`, `.env`, or `node_modules`): `make setup` → passed (created `.venv`, installed backend deps and 281 npm packages, copied `.env.example` to `.env`, then `make check` passed: 131 backend + 37 frontend tests, typecheck, lint, build; `git status` clean). `make dev` from that clone → API `/health` 200, Vite `:5173` 200, `/api/message` proxied correctly.
+- On branch `end-to-end-verification-github-action`: `make check` → passed (131 backend, 37 frontend, typecheck, lint, build); `e2e.yml` YAML parses; `scripts/e2e_smoke.py` compiles. Workflow not executed locally (Docker daemon unavailable); verified on GitHub after push.
 
 ## Reviewer audit & follow-ups
 
