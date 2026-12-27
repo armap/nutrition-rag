@@ -2,7 +2,7 @@
 PYTHON ?= $(shell if [ -x .venv/bin/python ]; then echo .venv/bin/python; else echo python; fi)
 NPM ?= npm
 
-.PHONY: setup dev dev-backend dev-frontend db-up db-migrate check test backend-test frontend-test typecheck lint build
+.PHONY: setup dev dev-backend dev-frontend db-up db-migrate e2e check test backend-test frontend-test typecheck lint build
 
 # Idempotent from-scratch bootstrap. Safe to re-run; never overwrites .env.
 setup:
@@ -42,6 +42,11 @@ dev-backend:
 
 dev-frontend:
 	$(NPM) --prefix frontend run dev -- --host 127.0.0.1 --port 5173
+
+# Dispatch the required GitHub e2e check for the current branch (ARGS="--wait" / "--skip --wait").
+e2e:
+	@set -a; [ ! -f .env ] || . ./.env; set +a; \
+	$(PYTHON) scripts/trigger_e2e.py $(ARGS)
 
 # Complete CI/local verification gate.
 check: test typecheck lint build

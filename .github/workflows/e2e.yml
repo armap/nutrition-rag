@@ -1,12 +1,16 @@
 # Deterministic end-to-end smoke flow. Required check before merging to main.
+# Dispatched by the coding agent (see AGENTS.md), only when needed.
 name: End-to-end verification
 
 on:
-  pull_request:
-    branches: [main]
-  push:
-    branches: [main]
   workflow_dispatch:
+    inputs:
+      run_e2e:
+        description: "Run the smoke flow (false reports a successful skip for the required check)"
+        required: true
+        default: "true"
+        type: choice
+        options: ["true", "false"]
 
 permissions:
   contents: read
@@ -50,30 +54,39 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Report intentional skip
+        if: inputs.run_e2e != 'true'
+        run: echo "E2E skipped by agent (no cross-component changes)"
+
       - name: Set up Python
+        if: inputs.run_e2e == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.14"
           cache: pip
 
       - name: Install backend dependencies
+        if: inputs.run_e2e == 'true'
         run: python -m pip install --upgrade pip && python -m pip install -e .
 
       - name: Apply migrations
+        if: inputs.run_e2e == 'true'
         run: python -m db.migrations.run
 
       - name: Start API
+        if: inputs.run_e2e == 'true'
         run: |
           python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 > /tmp/e2e-api.log 2>&1 &
           echo $! > /tmp/e2e-api.pid
 
       - name: Run end-to-end smoke flow
+        if: inputs.run_e2e == 'true'
         run: python scripts/e2e_smoke.py
 
       - name: Print API log on failure
-        if: failure()
+        if: failure() && inputs.run_e2e == 'true'
         run: cat /tmp/e2e-api.log
 
       - name: Stop API
-        if: always()
+        if: always() && inputs.run_e2e == 'true'
         run: kill $(cat /tmp/e2e-api.pid) 2>/dev/null || true

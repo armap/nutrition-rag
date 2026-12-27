@@ -40,7 +40,7 @@
 - [x] Added `make setup`, `make dev` (with `dev-backend`/`dev-frontend`), `make db-up`, and `make db-migrate` to `Makefile`; `PYTHON` now auto-detects `.venv/bin/python` so `make check` works without activating a virtual environment.
 - [x] Added a **Startup readiness checklist** section to `AGENTS.md` with start commands, current state, and project structure.
 - [x] Refactored `DEPLOYMENT.md` to be minimal but complete and documented confirmed auto-deploy (Vercel + Render, GitHub `main`) with the migration/deploy/CI implications.
-- [x] Added deterministic GitHub Actions end-to-end verification (`.github/workflows/e2e.yml`, `scripts/e2e_smoke.py`) gating merges to `main`, plus minimal agent instructions in `AGENTS.md` to inspect failed logs and commit fixes.
+- [x] Added deterministic GitHub Actions end-to-end verification (`.github/workflows/e2e.yml`, `scripts/e2e_smoke.py`) gating merges to `main`; switched it to `workflow_dispatch` with `make e2e` (`scripts/trigger_e2e.py`) so the coding agent decides whether to run the smoke flow or report an intentional skip per PR, plus matching `AGENTS.md`, `DEPLOYMENT.md`, and `DECISIONS.md` updates.
 
 ## In progress
 
@@ -82,6 +82,7 @@
 - Clean-clone acceptance check on `OpenCode` (no `.venv`, `.env`, or `node_modules`): `make setup` → passed (created `.venv`, installed backend deps and 281 npm packages, copied `.env.example` to `.env`, then `make check` passed: 131 backend + 37 frontend tests, typecheck, lint, build; `git status` clean). `make dev` from that clone → API `/health` 200, Vite `:5173` 200, `/api/message` proxied correctly.
 - On branch `end-to-end-verification-github-action`: `make check` → passed (131 backend, 37 frontend, typecheck, lint, build); GitHub Actions `End-to-end verification / API + Postgres end-to-end flow` passed on PR #4 (44s, "E2E smoke passed"), and `CI` passed (4/4 checks). Local Docker daemon unavailable, so the workflow was not run locally.
 - GitHub ruleset `main protection` is active on `main`: requires a pull request before merging and requires both `API + Postgres end-to-end flow` (`.github/workflows/e2e.yml`) and `Tests, typecheck, lint, build, and PostgreSQL migrations` (`.github/workflows/ci.yml`) status checks. PR #4 shows all requirements met; not merged (authorization required).
+- Agent dispatch of e2e requires `GITHUB_TOKEN` (fine-grained PAT with Actions read/write for `armap/nutrition-rag`) in `.env` or environment; not configured locally yet, so dispatch was not exercised against GitHub. `e2e.yml` YAML and `scripts/trigger_e2e.py` compilation checked locally.
 
 ## Reviewer audit & follow-ups
 

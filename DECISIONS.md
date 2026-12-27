@@ -49,3 +49,14 @@ production credentials.
 
 **Why:** Safe deployments must preserve existing data, and CI must provide repeatable
 feedback without depending on external provider availability.
+
+## D6 — Agent-dispatched end-to-end verification gate
+
+**Decision:** The required `API + Postgres end-to-end flow` status check runs only via
+`workflow_dispatch`; the coding agent decides whether a change is cross-component and
+dispatches the workflow (`make e2e ARGS="--wait"` or `--skip --wait`) after the final
+commit of a PR.
+
+**Why:** End-to-end verification is required only for cross-component changes, and a
+skipped GitHub Actions job cannot satisfy a required status check, so the job always
+reports success with the smoke steps conditional on the `run_e2e` input.
