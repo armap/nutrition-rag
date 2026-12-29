@@ -302,5 +302,9 @@ class RequestTrace(Base):
     total_latency_ms: Mapped[int] = mapped_column(Integer)
     estimated_cost_usd: Mapped[Decimal | None] = mapped_column(Numeric(12, 6))
     error_type: Mapped[str | None] = mapped_column(String(128))
+    otel_trace_id: Mapped[str | None] = mapped_column(String(32), index=True)
+    otel_span_id: Mapped[str | None] = mapped_column(String(16))
+    fallback_reason: Mapped[str | None] = mapped_column(String(64))
+    pubmed_error_type: Mapped[str | None] = mapped_column(String(128))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 

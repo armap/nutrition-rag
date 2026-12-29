@@ -437,11 +437,316 @@ def test_admin_traces_endpoint_requires_admin_token(api_db, monkeypatch):
         get_settings.cache_clear()
 
 
+@pytest.fixture
+def otel_exporter(monkeypatch):
+    """Deterministic in-memory OTel exporter with global provider restored on teardown."""
+    from opentelemetry import trace
+    from opentelemetry.util._once import Once
+    from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
+
+    import app.observability.otel as otel_module
+
+    original_provider = trace._TRACER_PROVIDER
+    original_once = trace._TRACER_PROVIDER_SET_ONCE
+    exporter = InMemorySpanExporter()
+    monkeypatch.setenv("OTEL_ENABLED", "true")
+    monkeypatch.setenv("OTEL_EXPORTER_OTLP_ENDPOINT", "http://localhost:4317")
+    monkeypatch.setattr(trace, "_TRACER_PROVIDER", None, raising=False)
+    monkeypatch.setattr(trace, "_TRACER_PROVIDER_SET_ONCE", Once(), raising=False)
+    monkeypatch.setattr(otel_module, "_otel_initialized", False)
+    monkeypatch.setattr(otel_module, "_otel_instrumentor", None)
+    assert otel_module.init_otel(None, "test-service", exporter=exporter) is True
+    try:
+        yield exporter
+    finally:
+        monkeypatch.setattr(trace, "_TRACER_PROVIDER", original_provider, raising=False)
+        monkeypatch.setattr(trace, "_TRACER_PROVIDER_SET_ONCE", original_once, raising=False)
+        monkeypatch.setattr(otel_module, "_otel_initialized", False)
+        monkeypatch.setattr(otel_module, "_otel_instrumentor", None)
+
+
 def test_otel_helpers_safe_when_disabled(monkeypatch):
-    from app.observability.otel import chat_spans, init_otel, set_span_attributes
+    from app.observability.otel import (
+        init_otel,
+        is_active,
+        phase_span,
+        set_span_attributes,
+        span_context_ids,
+    )
 
     monkeypatch.delenv("OTEL_ENABLED", raising=False)
-    assert init_otel("test-service") is False
-    with chat_spans("ws-1", "user-1", "trace-1") as spans:
-        assert spans == {}
-        set_span_attributes(spans.get("retrieval"), **{"retrieval.duration_ms": 10})
+    assert init_otel(None, "test-service") is False
+    assert is_active() is False
+    assert span_context_ids() == (None, None)
+    with phase_span("chat.request") as span:
+        assert span is None
+        set_span_attributes(span, **{"retrieval.duration_ms": 10})
+
+
+def test_init_otel_requires_endpoint(monkeypatch):
+    from app.observability.otel import init_otel
+
+    monkeypatch.setenv("OTEL_ENABLED", "true")
+    monkeypatch.delenv("OTEL_EXPORTER_OTLP_ENDPOINT", raising=False)
+    monkeypatch.delenv("OTEL_EXPORTER_OTLP_TRACES_ENDPOINT", raising=False)
+    with pytest.warns(RuntimeWarning, match="no OTLP endpoint"):
+        assert init_otel(None) is False
+
+
+def test_phase_span_nests_spans_and_records_semantic_attributes(otel_exporter):
+    from opentelemetry.trace import format_trace_id
+
+    from app.observability.otel import phase_span, span_context_ids
+
+    with phase_span("chat.request", **{"nutrition.trace_id": "core-1"}) as parent:
+        otel_trace_id, otel_span_id = span_context_ids()
+        assert otel_trace_id and otel_span_id
+        with phase_span("chat.retrieval", **{"db.system": "postgresql"}) as child:
+            assert child is not None
+
+    spans = {span.name: span for span in otel_exporter.get_finished_spans()}
+    assert set(spans) == {"chat.request", "chat.retrieval"}
+    assert spans["chat.retrieval"].parent.span_id == parent.context.span_id
+    assert spans["chat.request"].attributes["nutrition.trace_id"] == "core-1"
+    assert spans["chat.retrieval"].attributes["db.system"] == "postgresql"
+    assert format_trace_id(spans["chat.request"].context.trace_id) == otel_trace_id
+
+
+def test_phase_span_records_error_and_reraises_original_exception(otel_exporter):
+    from opentelemetry.trace import StatusCode
+
+    from app.observability.otel import phase_span
+
+    with pytest.raises(ValueError, match="sensitive failure"):
+        with phase_span("chat.request"):
+            with phase_span("chat.generation.llm"):
+                raise ValueError("sensitive failure")
+
+    spans = {span.name: span for span in otel_exporter.get_finished_spans()}
+    assert spans["chat.generation.llm"].status.status_code == StatusCode.ERROR
+    assert spans["chat.generation.llm"].attributes["error.type"] == "ValueError"
+    assert "sensitive failure" not in str(spans["chat.generation.llm"].attributes)
+    assert "sensitive failure" not in str(spans["chat.generation.llm"].events)
+
+
+def test_chat_emits_nested_otel_spans_and_correlates_db_trace(api_db, otel_exporter, monkeypatch):
+    from fastapi.testclient import TestClient
+
+    from app.api.schemas import ChatResponse
+    from app.db.models import Chunk
+    from app.main import app
+    from test_helpers import auth_headers, register_user
+
+    client = TestClient(app)
+    auth = register_user(client)
+    api_db.add(
+        Chunk(
+            id="chunk-1",
+            document_id="google-doc:1",
+            source_id="google-doc:1",
+            chunk_index=0,
+            text="Protein supports muscle repair.",
+            metadata_json={"reference": "google-doc:1#chunk-0"},
+        )
+    )
+    monkeypatch.setenv("LLM_MODEL", "test-generator")
+    get_settings.cache_clear()
+    monkeypatch.setattr(
+        "app.api.routes.synthesize_answer",
+        lambda **kwargs: (
+            ChatResponse(
+                answer="Protein supports muscle repair [google-doc:1#chunk-0].",
+                citations=[],
+                evidence_kinds=["framework"],
+                disclaimer="Not medical advice.",
+            ),
+            {"input_tokens": 1200, "output_tokens": 180},
+        ),
+    )
+    try:
+        question = "Very private protein question?"
+        response = client.post(
+            "/api/chat",
+            json={"question": question},
+            headers=auth_headers(auth["token"]),
+        )
+        assert response.status_code == 200
+    finally:
+        get_settings.cache_clear()
+
+    spans = {span.name: span for span in otel_exporter.get_finished_spans()}
+    assert {
+        "chat.request",
+        "chat.conversation.validate",
+        "chat.quota.consume",
+        "chat.retrieval",
+        "chat.retrieval.db",
+        "chat.pubmed",
+        "chat.generation",
+        "chat.generation.llm",
+        "chat.persistence.save",
+    } <= set(spans)
+    assert spans["chat.retrieval.db"].parent.span_id == spans["chat.retrieval"].context.span_id
+    assert spans["chat.generation.llm"].parent.span_id == spans["chat.generation"].context.span_id
+    assert spans["chat.generation.llm"].attributes["gen_ai.operation.name"] == "chat"
+    assert spans["chat.generation.llm"].attributes["gen_ai.request.model"] == "test-generator"
+    assert spans["chat.generation.llm"].attributes["gen_ai.usage.input_tokens"] == 1200
+    assert spans["chat.generation.llm"].attributes["gen_ai.usage.output_tokens"] == 180
+    assert spans["chat.retrieval"].attributes["nutrition.documents_retrieved"] == 1
+    assert spans["chat.persistence.save"].attributes["nutrition.persistence.saved"] is True
+    assert question not in str([span.attributes for span in spans.values()])
+
+    traces = _traces(api_db)
+    assert len(traces) == 1
+    from opentelemetry.trace import format_trace_id
+
+    assert format_trace_id(spans["chat.request"].context.trace_id) == traces[0].otel_trace_id
+    assert traces[0].status == "ok"
+
+
+def test_chat_records_bottleneck_signals_for_pubmed_and_llm_failures(
+    api_db, otel_exporter, monkeypatch
+):
+    from fastapi.testclient import TestClient
+
+    from app.db.models import Chunk
+    from app.main import app
+    from test_helpers import auth_headers, register_user
+
+    client = TestClient(app)
+    auth = register_user(client)
+    api_db.add(
+        Chunk(
+            id="chunk-1",
+            document_id="google-doc:1",
+            source_id="google-doc:1",
+            chunk_index=0,
+            text="Protein supports muscle repair.",
+            metadata_json={"reference": "google-doc:1#chunk-0"},
+        )
+    )
+    monkeypatch.setenv("PUBMED_ENABLED", "true")
+    get_settings.cache_clear()
+    monkeypatch.setattr("app.api.routes.search_pubmed_articles", lambda query: 1 / 0)
+    monkeypatch.setattr("app.api.routes.synthesize_answer", lambda **kwargs: (None, None))
+    try:
+        response = client.post(
+            "/api/chat",
+            json={"question": "Protein?"},
+            headers=auth_headers(auth["token"]),
+        )
+        assert response.status_code == 200
+    finally:
+        get_settings.cache_clear()
+
+    traces = _traces(api_db)
+    assert len(traces) == 1
+    assert traces[0].status == "fallback"
+    assert traces[0].fallback_reason == "llm_unavailable"
+    assert traces[0].pubmed_error_type == "ZeroDivisionError"
+
+    spans = {span.name: span for span in otel_exporter.get_finished_spans()}
+    assert spans["chat.pubmed"].attributes["nutrition.pubmed.error_type"] == "ZeroDivisionError"
+    assert spans["chat.generation"].attributes["nutrition.fallback.reason"] == "llm_unavailable"
+
+
+def test_public_chat_emits_otel_spans_without_db_traces(api_db, otel_exporter, caplog, monkeypatch):
+    import json
+
+    from fastapi.testclient import TestClient
+
+    from app.db.models import Chunk
+    from app.main import app
+    from app.retrieval import llm
+
+    class FakeResult:
+        content = "Protein supports muscle repair."
+
+    class FakeModel:
+        def __init__(self):
+            self.config = None
+
+        def invoke(self, messages, config=None):
+            self.config = config
+            return FakeResult()
+
+    model = FakeModel()
+    api_db.add(
+        Chunk(
+            id="chunk-1",
+            document_id="google-doc:1",
+            source_id="google-doc:1",
+            chunk_index=0,
+            text="Protein supports muscle repair.",
+            metadata_json={"reference": "google-doc:1#chunk-0"},
+        )
+    )
+    monkeypatch.setattr(llm, "get_chat_model", lambda: model)
+    client = TestClient(app)
+    with caplog.at_level("INFO"):
+        response = client.post("/api/public/chat", json={"question": "Very private widget question"})
+    assert response.status_code == 200
+    assert not _traces(api_db)
+
+    spans = {span.name: span for span in otel_exporter.get_finished_spans()}
+    assert {"public.request", "public.retrieval", "public.generation", "public.generation.llm"} <= set(spans)
+    assert "Very private widget question" not in str([span.attributes for span in spans.values()])
+    assert model.config["metadata"]["endpoint"] == "/api/public/chat"
+    assert model.config["metadata"]["trace_id"] == spans["public.request"].attributes["nutrition.trace_id"]
+    log_lines = [json.loads(r.getMessage()) for r in caplog.records if '"endpoint": "public.chat"' in r.getMessage()]
+    assert len(log_lines) == 1
+    assert "Very private widget question" not in json.dumps(log_lines[0])
+
+
+def test_langsmith_init_and_run_config(monkeypatch):
+    from app.observability.langsmith import init_langsmith, langsmith_run_config
+
+    monkeypatch.delenv("LANGSMITH_TRACING", raising=False)
+    assert init_langsmith() is False
+    monkeypatch.setenv("LANGSMITH_TRACING", "true")
+    monkeypatch.delenv("LANGSMITH_API_KEY", raising=False)
+    with pytest.warns(RuntimeWarning, match="LANGSMITH_API_KEY"):
+        assert init_langsmith() is False
+    monkeypatch.setenv("LANGSMITH_API_KEY", "test-key")
+    assert init_langsmith() is True
+    config = langsmith_run_config(
+        {"trace_id": "core-1", "model": None, "endpoint": "/api/chat"},
+        run_name="chat.synthesize",
+    )
+    assert config == {
+        "run_name": "chat.synthesize",
+        "metadata": {"trace_id": "core-1", "endpoint": "/api/chat"},
+    }
+
+
+def test_synthesize_answer_attaches_safe_langsmith_metadata(monkeypatch):
+    from app.retrieval import llm
+
+    class FakeResult:
+        content = "Grounded answer."
+        response_metadata = {"token_usage": {"prompt_tokens": 100, "completion_tokens": 20}}
+
+    class FakeModel:
+        def __init__(self):
+            self.config = None
+
+        def invoke(self, messages, config=None):
+            self.config = config
+            return FakeResult()
+
+    model = FakeModel()
+    monkeypatch.setattr(llm, "get_chat_model", lambda: model)
+    response, usage = llm.synthesize_answer(
+        question="Secret question",
+        chunks=[],
+        pubmed_articles=[],
+        disclaimer="Not medical advice.",
+        trace_metadata={"trace_id": "core-1", "otel_trace_id": "abc", "workflow": "simple_rag"},
+    )
+    assert response.answer == "Grounded answer."
+    assert usage == {"input_tokens": 100, "output_tokens": 20}
+    assert model.config == {
+        "run_name": "chat.synthesize",
+        "metadata": {"trace_id": "core-1", "otel_trace_id": "abc", "workflow": "simple_rag"},
+    }
+    assert "Secret question" not in str(model.config)

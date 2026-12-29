@@ -45,6 +45,10 @@ def _to_response(row: RequestTrace, *, include_query: bool) -> TraceResponse:
         total_latency_ms=row.total_latency_ms,
         estimated_cost_usd=row.estimated_cost_usd,
         error_type=row.error_type,
+        otel_trace_id=row.otel_trace_id,
+        otel_span_id=row.otel_span_id,
+        fallback_reason=row.fallback_reason,
+        pubmed_error_type=row.pubmed_error_type,
     )
 
 

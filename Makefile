@@ -13,7 +13,7 @@ setup:
 			python3 -m venv .venv; \
 		fi; \
 	fi
-	.venv/bin/python -m pip install -e . pytest httpx
+	.venv/bin/python -m pip install -e '.[observability]' pytest httpx
 	$(NPM) --prefix frontend ci
 	@if [ ! -f .env ]; then cp .env.example .env; fi
 	$(MAKE) check

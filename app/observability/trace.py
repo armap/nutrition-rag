@@ -50,6 +50,10 @@ class TraceData:
     total_latency_ms: int = 0
     estimated_cost_usd: float | None = None
     error_type: str | None = None
+    otel_trace_id: str | None = None
+    otel_span_id: str | None = None
+    fallback_reason: str | None = None
+    pubmed_error_type: str | None = None
 
 
 class TraceRecorder:
@@ -71,6 +75,8 @@ class TraceRecorder:
         t = trace.timing or TraceTiming()
         log_data = {
             "trace_id": trace.trace_id,
+            "otel_trace_id": trace.otel_trace_id,
+            "otel_span_id": trace.otel_span_id,
             "timestamp": trace.timestamp.isoformat(),
             "workspace_id": trace.workspace_id,
             "user_id": trace.user_id,
@@ -95,6 +101,8 @@ class TraceRecorder:
             "total_latency_ms": trace.total_latency_ms,
             "estimated_cost_usd": trace.estimated_cost_usd,
             "error_type": trace.error_type,
+            "fallback_reason": trace.fallback_reason,
+            "pubmed_error_type": trace.pubmed_error_type,
         }
         # Only include raw query if explicitly enabled
         if self._log_prompts and trace.query:
@@ -125,6 +133,10 @@ class TraceRecorder:
                 total_latency_ms=trace.total_latency_ms,
                 estimated_cost_usd=trace.estimated_cost_usd,
                 error_type=trace.error_type,
+                otel_trace_id=trace.otel_trace_id,
+                otel_span_id=trace.otel_span_id,
+                fallback_reason=trace.fallback_reason,
+                pubmed_error_type=trace.pubmed_error_type,
             )
             self.db.execute(stmt)
             self.db.commit()

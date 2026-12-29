@@ -27,6 +27,7 @@ observability = [
     "opentelemetry-sdk",
     "opentelemetry-exporter-otlp",
     "opentelemetry-instrumentation-fastapi",
+    "langsmith>=0.18",
 ]
 eval = [
     "ragas",

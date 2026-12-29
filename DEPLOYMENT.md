@@ -68,8 +68,8 @@ If the embedding model or vector dimension changes, reindex with `--force` local
 
 `/api/chat` emits a structured JSON trace (`docs/observability.md`) with timing, retrieval counts, token usage, latency, and optional estimated cost. Raw questions are redacted by default (`query_sha256` only); set `OBSERVABILITY_LOG_PROMPTS=true` only if policy allows storing user text. Traces: `GET /api/workspaces/{id}/traces` (workspace admin) or `GET /api/admin/traces` (`X-Admin-Token`).
 
-- **OpenTelemetry:** install `[observability]` extra, set `OTEL_ENABLED=true` and `OTEL_EXPORTER_OTLP_ENDPOINT` (OTLP collector). Traces carry workspace/workflow/token attributes, never raw prompts.
-- **LangSmith:** off by default; set `LANGSMITH_TRACING=true`, `LANGSMITH_API_KEY`, `LANGSMITH_PROJECT`. Cloud retains traces (base/extended tiers, billed; free tier capped) and prompts/answers leave your host — keep disabled for sensitive data or use self-hosted/BYOC.
+- **OpenTelemetry:** `render.yaml` installs the `[observability]` extra. Set `OTEL_ENABLED=true`, `OTEL_EXPORTER_OTLP_ENDPOINT`, and (if needed) `OTEL_EXPORTER_OTLP_HEADERS` / `OTEL_EXPORTER_OTLP_PROTOCOL` (default `http/protobuf` on Render). Traces have nested phase spans with standard `gen_ai.*`, `db.system`, and `error.type` attributes, plus `otel_trace_id` in `request_traces`/JSON logs for Jaeger/Zipkin correlation; never raw prompts or user/workspace IDs. For a local collector + Jaeger + Zipkin stack: `docker compose --profile observability up -d` (UI on `:16686` and `:9411`).
+- **LangSmith:** off by default; set `LANGSMITH_TRACING=true`, `LANGSMITH_API_KEY`, `LANGSMITH_PROJECT`. Cloud retains traces (base 14d / extended 180d tiers, billed; free tier capped) and prompts/answers leave your host — Render sets `LANGSMITH_HIDE_INPUTS=true` and `LANGSMITH_HIDE_OUTPUTS=true` by default; keep disabled for sensitive data or use self-hosted/BYOC (`LANGSMITH_ENDPOINT`).
 - **Ragas:** `evals/evaluate_rag.py` runs offline only (`faithfulness`, `context_precision`, `context_recall`, `response_relevancy`); never in the request path.
 
 ## Notes

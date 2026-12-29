@@ -185,6 +185,10 @@ class TraceResponse(BaseModel):
     total_latency_ms: int
     estimated_cost_usd: float | None
     error_type: str | None
+    otel_trace_id: str | None = None
+    otel_span_id: str | None = None
+    fallback_reason: str | None = None
+    pubmed_error_type: str | None = None
 
 
 class TracesResponse(BaseModel):

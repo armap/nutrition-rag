@@ -25,7 +25,12 @@ migration_runner = _load_runner()
 
 def test_migration_files_are_ordered_by_numeric_prefix():
     paths = migration_runner.migration_files()
-    assert [p.name for p in paths] == ["000_base_schema.sql", "001_saas_tables.sql", "002_observability.sql"]
+    assert [p.name for p in paths] == [
+        "000_base_schema.sql",
+        "001_saas_tables.sql",
+        "002_observability.sql",
+        "003_observability_enrichment.sql",
+    ]
 
 
 def test_migration_sql_is_additive_and_idempotent():
@@ -170,7 +175,7 @@ def test_runner_skips_ledger_versions_and_locks_on_postgres(monkeypatch):
             return FakeConn()
 
     applied = migration_runner.run_migrations(engine=FakeEngine())  # type: ignore[arg-type]
-    assert applied == ["002_observability.sql"]
+    assert applied == ["002_observability.sql", "003_observability_enrichment.sql"]
     assert any("pg_advisory_xact_lock" in stmt for stmt, _ in executed)
     assert any("CREATE TABLE IF NOT EXISTS schema_migrations" in stmt for stmt, _ in executed)
     assert any("CREATE TABLE IF NOT EXISTS request_traces" in stmt for stmt, _ in executed)
@@ -180,3 +185,4 @@ def test_runner_skips_ledger_versions_and_locks_on_postgres(monkeypatch):
         and params == {"version": "002_observability.sql"}
         for stmt, params in executed
     )
+    assert any("ALTER TABLE request_traces ADD COLUMN IF NOT EXISTS otel_trace_id" in stmt for stmt, _ in executed)

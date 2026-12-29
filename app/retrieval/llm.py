@@ -7,6 +7,7 @@ from langchain_core.language_models.chat_models import BaseChatModel
 
 from app.api.schemas import ChatResponse, Citation
 from app.core.config import get_settings
+from app.observability.langsmith import langsmith_run_config
 
 
 SYSTEM_PROMPT = """You are a nutrition research assistant.
@@ -215,10 +216,18 @@ def _is_transient_llm_error(exc: Exception) -> bool:
     return any(token in msg for token in ("429", "503", "rate limit", "high demand", "temporar"))
 
 
-def _invoke_with_retry(model, messages: list[tuple[str, str]], *, attempts: int = 3) -> object:
+def _invoke_with_retry(
+    model,
+    messages: list[tuple[str, str]],
+    *,
+    attempts: int = 3,
+    config: dict | None = None,
+) -> object:
     last: Exception | None = None
     for attempt in range(attempts):
         try:
+            if config:
+                return model.invoke(messages, config=config)
             return model.invoke(messages)
         except Exception as exc:  # noqa: BLE001 - provider SDKs vary
             last = exc
@@ -238,6 +247,7 @@ def synthesize_answer(
     history: list | None = None,
     plain: bool = False,
     response_language: str | None = None,
+    trace_metadata: dict | None = None,
 ) -> tuple[ChatResponse, dict] | tuple[None, None]:
     """Return an LLM-synthesized evidence-grounded answer and token usage, or (None, None) if LLM unavailable.
 
@@ -316,7 +326,15 @@ def synthesize_answer(
     )
     # Avoid depending on init_chat_model; invoke with simple formatted messages.
     prompt = human_template.format(history=history_text, question=question, evidence=evidence)
-    result = _invoke_with_retry(model, [("system", system_prompt), ("human", prompt)])
+    run_config = langsmith_run_config(
+        trace_metadata,
+        run_name="public.chat.synthesize" if plain else "chat.synthesize",
+    )
+    result = _invoke_with_retry(
+        model,
+        [("system", system_prompt), ("human", prompt)],
+        config=run_config if trace_metadata else None,
+    )
     content = _extract_text(getattr(result, "content", result))
     if plain:
         content = sanitize_plain_text(content)
