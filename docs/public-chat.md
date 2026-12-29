@@ -18,6 +18,10 @@ Response:
 ```
 
 - `question` is required (non-empty string).
+- Telemetry: no conversations, messages, usage records, or `request_traces` rows are created.
+  When `OTEL_ENABLED=true`, privacy-safe OTel spans (`public.request` and phase subspans) and
+  one JSON log line are emitted with timings/counts/error types only — never the raw question
+  or answer (see `docs/observability.md`).
 - `conversation_id` is optional and stateless: the supplied value is echoed back,
   or a fresh UUID is generated when omitted. No conversation or message rows are
   created, so no authorization or tenant scoping is required.

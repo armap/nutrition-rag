@@ -41,6 +41,7 @@
 - [x] Added a **Startup readiness checklist** section to `AGENTS.md` with start commands, current state, and project structure.
 - [x] Refactored `DEPLOYMENT.md` to be minimal but complete and documented confirmed auto-deploy (Vercel + Render, GitHub `main`) with the migration/deploy/CI implications.
 - [x] Added deterministic GitHub Actions end-to-end verification (`.github/workflows/e2e.yml`, `scripts/e2e_smoke.py`) gating merges to `main`; `ci.yml` dispatches it on PRs with GitHub's built-in token and the agent's `.github/e2e-decision` (`run`/`skip`, default `run`), with matching `AGENTS.md`, `DEPLOYMENT.md`, and `DECISIONS.md` updates. No PAT or local GitHub credentials required.
+- [x] Completed app-level Observability (a) on branch `observability-otel-langsmith`: fixed OTel initialization/instrumentation order, replaced upfront overlapping spans with nested phase spans (`phase_span`) that never swallow application exceptions, annotated with OTel semantic conventions (`gen_ai.*`, `db.system`, `error.type`), added OTLP protocol/headers/TLS support and `[observability]` extra (including explicit `langsmith>=0.18`), added LangSmith validation/correlation metadata with `LANGSMITH_HIDE_INPUTS/OUTPUTS` defaults, added additive `003_observability_enrichment.sql` (`otel_trace_id`, `otel_span_id`, `fallback_reason`, `pubmed_error_type`) for DB/log/OTel/LangSmith correlation and bottleneck signals, instrumented `/api/public/chat` with privacy-safe OTel spans + JSON log (no DB rows), and added local OTel Collector → Jaeger/Zipkin compose profile.
 
 ## In progress
 
@@ -83,6 +84,8 @@
 - On branch `end-to-end-verification-github-action`: `make check` → passed (131 backend, 37 frontend, typecheck, lint, build); GitHub Actions `End-to-end verification / API + Postgres end-to-end flow` passed on PR #4 (44s, "E2E smoke passed"), and `CI` passed (4/4 checks). Local Docker daemon unavailable, so the workflow was not run locally.
 - GitHub ruleset `main protection` is active on `main`: requires a pull request before merging and requires both `API + Postgres end-to-end flow` (`.github/workflows/e2e.yml`) and `Tests, typecheck, lint, build, and PostgreSQL migrations` (`.github/workflows/ci.yml`) status checks. PR #4 shows all requirements met; not merged (authorization required).
 - PR #4 merged (`c85c712`); bootstrap `pull_request` trigger removed from `e2e.yml` so it now runs only via `workflow_dispatch` from `ci.yml`.
+- Baseline on `main` before observability work: `make check` → passed (131 backend, 37 frontend, typecheck, lint, build).
+- On branch `observability-otel-langsmith` (step a): `make check` → passed (139 backend, 37 frontend, typecheck, lint, build); OTel startup + FastAPI instrumentation smoke check with `OTEL_ENABLED=true` and `http/protobuf` exporter passed (export failures expected without a local collector); Docker daemon unavailable locally so `docker compose --profile observability` was not exercised.
 
 ## Reviewer audit & follow-ups
 
@@ -95,7 +98,9 @@
 
 ## Next session
 
-- Optional: verify `make db-up` + `make db-migrate` against local Postgres with Docker (not exercised in the clean-clone check).
+- Step (b): implement Lecture 11 harness-level observability (session trace per coding-agent session, task spans, verification sub-spans such as `make check`/e2e, sprint contract and evaluator rubric artifacts, and trace bottleneck analysis) on top of the app-level OTel/LangSmith foundation from step (a).
+- Optional: verify `make db-up` + `make db-migrate` and `docker compose --profile observability up -d` against local Docker (daemon unavailable locally).
+- Review/commit branch `observability-otel-langsmith` and decide `.github/e2e-decision` (default `run`) before opening a PR.
 - Fix the `httpx2` entry in `pyproject.toml`'s `dev` extra so `pip install -e '.[dev]'` works without explicit `pytest httpx`; `make setup` currently installs them explicitly.
 - Optional: run a live authenticated chat smoke test (register → chat → usage/traces)
 - Optional: reviewer audit of observability code

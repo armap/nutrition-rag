@@ -217,6 +217,10 @@ def test_request_trace_model_columns_and_fks():
         "output_tokens",
         "estimated_cost_usd",
         "error_type",
+        "otel_trace_id",
+        "otel_span_id",
+        "fallback_reason",
+        "pubmed_error_type",
     ):
         assert rt.c[col].nullable is True
 
@@ -228,3 +232,4 @@ def test_request_trace_indexes():
     assert "ix_request_traces_created_desc" in idx_names
     assert "ix_request_traces_workspace_id" in idx_names
     assert "ix_request_traces_user_id" in idx_names
+    assert "ix_request_traces_otel_trace_id" in idx_names

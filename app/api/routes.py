@@ -1,3 +1,5 @@
+import json
+import logging
 import time
 from uuid import uuid4
 
@@ -31,13 +33,19 @@ from app.db.models import User, Workspace
 from app.db.session import get_optional_db
 from app.ingestion.index_framework import index_owner_framework_text
 from app.observability import record_chat_trace
-from app.observability.otel import chat_spans, set_span_attributes
+from app.observability.otel import (
+    add_span_event,
+    phase_span,
+    set_span_attributes,
+    span_context_ids,
+)
 from app.research.pubmed import search_pubmed_articles
 from app.research.pubmed_cache import get_cached_articles, set_cached_articles
 from app.retrieval.llm import sanitize_plain_text, synthesize_answer
 from app.retrieval.service import retrieve_all_framework_chunks, retrieve_framework_chunks
 
 router = APIRouter()
+logger = logging.getLogger(__name__)
 
 DISCLAIMER = (
     "This is not medical advice. Nutrition research can be uncertain or "
@@ -248,139 +256,215 @@ def chat(
         workflow=initial_workflow,
     ) as td:
         try:
-            # Validate conversation ownership/existence BEFORE consuming any quota.
-            if request.conversation_id:
-                try:
-                    stored_messages = get_conversation_messages(
-                        db,
-                        request.conversation_id,
-                        workspace_id=workspace_id,
-                        user_id=user_id,
+            with phase_span(
+                "chat.request",
+                **{
+                    "nutrition.trace_id": td.trace_id,
+                    "nutrition.workflow": td.workflow,
+                    "nutrition.llm.provider": settings.llm_provider,
+                },
+            ):
+                td.otel_trace_id, td.otel_span_id = span_context_ids()
+
+                # Validate conversation ownership/existence BEFORE consuming any quota.
+                with phase_span("chat.conversation.validate") as validation_span:
+                    if request.conversation_id:
+                        try:
+                            stored_messages = get_conversation_messages(
+                                db,
+                                request.conversation_id,
+                                workspace_id=workspace_id,
+                                user_id=user_id,
+                            )
+                        except ConversationForbiddenError as exc:
+                            raise HTTPException(
+                                status_code=403, detail="Conversation belongs to another workspace or user"
+                            ) from exc
+                        if stored_messages is None:
+                            raise HTTPException(status_code=404, detail="Conversation not found")
+                        history = stored_messages[-6:]
+                    else:
+                        history = []
+                    set_span_attributes(
+                        validation_span,
+                        **{
+                            "nutrition.conversation.present": bool(request.conversation_id),
+                            "nutrition.history.messages": len(history),
+                        },
                     )
-                except ConversationForbiddenError as exc:
-                    raise HTTPException(
-                        status_code=403, detail="Conversation belongs to another workspace or user"
-                    ) from exc
-                if stored_messages is None:
-                    raise HTTPException(status_code=404, detail="Conversation not found")
-                history = stored_messages[-6:]
-            else:
-                history = []
 
-            if not consume_query(db, workspace):
-                raise HTTPException(
-                    status_code=429,
-                    detail=(
-                        f"Monthly query limit of {workspace.monthly_query_limit} reached "
-                        f"for the {workspace.plan} plan."
-                    ),
-                )
-            db.commit()
+                with phase_span("chat.quota.consume") as quota_span:
+                    allowed = consume_query(db, workspace)
+                    set_span_attributes(quota_span, **{"nutrition.quota.allowed": allowed})
+                    if not allowed:
+                        raise HTTPException(
+                            status_code=429,
+                            detail=(
+                                f"Monthly query limit of {workspace.monthly_query_limit} reached "
+                                f"for the {workspace.plan} plan."
+                            ),
+                        )
+                    db.commit()
 
-            query = _retrieval_query(request.question, history)
+                query = _retrieval_query(request.question, history)
 
-            with chat_spans(workspace_id, user_id, td.trace_id, initial_workflow) as spans:
-                started = time.perf_counter()
-                chunks = retrieve_framework_chunks(db, query)
-                td.timing.retrieval_ms = int((time.perf_counter() - started) * 1000)
-                td.timing.documents_retrieved = len(chunks)
-                set_span_attributes(
-                    spans.get("retrieval"),
-                    **{
-                        "retrieval.duration_ms": td.timing.retrieval_ms,
-                        "retrieval.documents_retrieved": td.timing.documents_retrieved,
-                    },
-                )
+                with phase_span("chat.retrieval", **{"db.system": "postgresql"}) as retrieval_span:
+                    started = time.perf_counter()
+                    with phase_span("chat.retrieval.db"):
+                        chunks = retrieve_framework_chunks(db, query)
+                    td.timing.retrieval_ms = int((time.perf_counter() - started) * 1000)
+                    td.timing.documents_retrieved = len(chunks)
+                    set_span_attributes(
+                        retrieval_span,
+                        **{"nutrition.documents_retrieved": td.timing.documents_retrieved},
+                    )
+                    add_span_event(retrieval_span, "retrieval.completed", documents=td.timing.documents_retrieved)
 
-                started = time.perf_counter()
-                pubmed_articles = []
-                if settings.pubmed_enabled:
-                    try:
-                        pubmed_articles = None
-                        if db is not None:
-                            pubmed_articles = get_cached_articles(db, query, settings.pubmed_max_results)
-                        if pubmed_articles is None:
-                            pubmed_articles = search_pubmed_articles(query)
-                            if db is not None:
-                                set_cached_articles(db, query, settings.pubmed_max_results, pubmed_articles)
-                    except Exception:
-                        pubmed_articles = []  # fail safe; never fabricate evidence
-                td.timing.pubmed_ms = int((time.perf_counter() - started) * 1000)
-                td.timing.pubmed_articles = len(pubmed_articles)
-                set_span_attributes(
-                    spans.get("pubmed"),
-                    **{
-                        "pubmed.duration_ms": td.timing.pubmed_ms,
-                        "pubmed.articles_found": td.timing.pubmed_articles,
-                    },
-                )
+                with phase_span(
+                    "chat.pubmed", **{"nutrition.pubmed.enabled": settings.pubmed_enabled}
+                ) as pubmed_span:
+                    started = time.perf_counter()
+                    pubmed_articles = []
+                    if settings.pubmed_enabled:
+                        try:
+                            pubmed_articles = None
+                            with phase_span("chat.pubmed.cache", **{"db.system": "postgresql"}):
+                                if db is not None:
+                                    pubmed_articles = get_cached_articles(db, query, settings.pubmed_max_results)
+                            if pubmed_articles is None:
+                                with phase_span("chat.pubmed.api"):
+                                    pubmed_articles = search_pubmed_articles(query)
+                                if db is not None:
+                                    set_cached_articles(db, query, settings.pubmed_max_results, pubmed_articles)
+                            add_span_event(pubmed_span, "pubmed.completed", articles=len(pubmed_articles))
+                        except Exception as exc:
+                            pubmed_articles = []  # fail safe; never fabricate evidence
+                            td.pubmed_error_type = type(exc).__name__
+                            set_span_attributes(
+                                pubmed_span, **{"nutrition.pubmed.error_type": td.pubmed_error_type}
+                            )
+                            add_span_event(
+                                pubmed_span, "pubmed.failed", **{"error.type": td.pubmed_error_type}
+                            )
+                    td.timing.pubmed_ms = int((time.perf_counter() - started) * 1000)
+                    td.timing.pubmed_articles = len(pubmed_articles)
+                    set_span_attributes(
+                        pubmed_span, **{"nutrition.pubmed.articles_found": td.timing.pubmed_articles}
+                    )
 
                 response = None
-                if chunks or pubmed_articles:
-                    started = time.perf_counter()
-                    try:
-                        # synthesize_answer returns (ChatResponse, usage_dict) or (None, None)
-                        synth_result = synthesize_answer(
-                            question=request.question,
-                            chunks=chunks,
-                            pubmed_articles=pubmed_articles,
-                            disclaimer=DISCLAIMER,
-                            history=history,
-                        )
-                        if synth_result and synth_result[0] is not None:
-                            response, usage = synth_result
-                            td.status = "ok"
-                            if usage:
-                                td.timing.input_tokens = usage.get("input_tokens")
-                                td.timing.output_tokens = usage.get("output_tokens")
-                            td.generation_model = settings.llm_model
-                        else:
+                with phase_span("chat.generation") as generation_span:
+                    if chunks or pubmed_articles:
+                        started = time.perf_counter()
+                        try:
+                            # synthesize_answer returns (ChatResponse, usage_dict) or (None, None)
+                            with phase_span(
+                                "chat.generation.llm",
+                                **{
+                                    "gen_ai.operation.name": "chat",
+                                    "gen_ai.request.model": settings.llm_model,
+                                    "nutrition.llm.provider": settings.llm_provider,
+                                },
+                            ) as llm_span:
+                                synth_result = synthesize_answer(
+                                    question=request.question,
+                                    chunks=chunks,
+                                    pubmed_articles=pubmed_articles,
+                                    disclaimer=DISCLAIMER,
+                                    history=history,
+                                    trace_metadata={
+                                        "trace_id": td.trace_id,
+                                        "otel_trace_id": td.otel_trace_id,
+                                        "workflow": td.workflow,
+                                        "model": settings.llm_model,
+                                        "endpoint": "/api/chat",
+                                    },
+                                )
+                                if synth_result and synth_result[1]:
+                                    usage = synth_result[1]
+                                    set_span_attributes(
+                                        llm_span,
+                                        **{
+                                            "gen_ai.usage.input_tokens": usage.get("input_tokens"),
+                                            "gen_ai.usage.output_tokens": usage.get("output_tokens"),
+                                        },
+                                    )
+                            if synth_result and synth_result[0] is not None:
+                                response, usage = synth_result
+                                td.status = "ok"
+                                if usage:
+                                    td.timing.input_tokens = usage.get("input_tokens")
+                                    td.timing.output_tokens = usage.get("output_tokens")
+                                td.generation_model = settings.llm_model
+                            else:
+                                td.status = "fallback"
+                                td.fallback_reason = "llm_unavailable"
+                                set_span_attributes(
+                                    generation_span,
+                                    **{"nutrition.fallback.reason": td.fallback_reason},
+                                )
+                                add_span_event(
+                                    generation_span, "fallback", reason=td.fallback_reason
+                                )
+                        except Exception as exc:
+                            response = None
                             td.status = "fallback"
-                    except Exception:
-                        response = None
-                        td.status = "fallback"
-                    finally:
-                        td.timing.generation_ms = int((time.perf_counter() - started) * 1000)
+                            td.fallback_reason = f"llm_error:{type(exc).__name__}"
+                            set_span_attributes(
+                                generation_span, **{"nutrition.fallback.reason": td.fallback_reason}
+                            )
+                            add_span_event(
+                                generation_span, "fallback", reason=td.fallback_reason
+                            )
+                        finally:
+                            td.timing.generation_ms = int((time.perf_counter() - started) * 1000)
+                            set_span_attributes(
+                                generation_span,
+                                **{
+                                    "gen_ai.request.model": td.generation_model,
+                                    "gen_ai.usage.input_tokens": td.timing.input_tokens,
+                                    "gen_ai.usage.output_tokens": td.timing.output_tokens,
+                                },
+                            )
+                    else:
+                        td.workflow = "no_evidence"
+                        td.fallback_reason = "no_evidence"
                         set_span_attributes(
-                            spans.get("generation"),
-                            **{
-                                "generation.model": td.generation_model,
-                                "generation.duration_ms": td.timing.generation_ms,
-                                "generation.input_tokens": td.timing.input_tokens,
-                                "generation.output_tokens": td.timing.output_tokens,
-                            },
+                            generation_span, **{"nutrition.fallback.reason": td.fallback_reason}
                         )
+                        add_span_event(generation_span, "fallback", reason=td.fallback_reason)
 
-                if not chunks and not pubmed_articles:
-                    td.workflow = "no_evidence"
                 if response is None:
                     response = _build_answer(
                         question=request.question, chunks=chunks, pubmed_articles=pubmed_articles
                     )
                     td.status = "fallback"
 
-                try:
-                    response.conversation_id = save_chat_turn(
-                        db,
-                        conversation_id=request.conversation_id,
-                        question=request.question,
-                        response=response,
-                        workspace_id=workspace_id,
-                        user_id=user_id,
-                    )
-                    db.commit()
-                    set_span_attributes(spans.get("persistence"), **{"persistence.saved": True})
-                except ConversationForbiddenError as exc:
-                    db.rollback()
-                    raise HTTPException(
-                        status_code=403, detail="Conversation belongs to another workspace"
-                    ) from exc
-                except ConversationNotFoundError as exc:
-                    db.rollback()
-                    raise HTTPException(status_code=404, detail="Conversation not found") from exc
-                except Exception:
-                    db.rollback()
-                    raise
+                with phase_span(
+                    "chat.persistence.save", **{"db.system": "postgresql"}
+                ) as persistence_span:
+                    try:
+                        response.conversation_id = save_chat_turn(
+                            db,
+                            conversation_id=request.conversation_id,
+                            question=request.question,
+                            response=response,
+                            workspace_id=workspace_id,
+                            user_id=user_id,
+                        )
+                        db.commit()
+                        set_span_attributes(persistence_span, **{"nutrition.persistence.saved": True})
+                    except ConversationForbiddenError as exc:
+                        db.rollback()
+                        raise HTTPException(
+                            status_code=403, detail="Conversation belongs to another workspace"
+                        ) from exc
+                    except ConversationNotFoundError as exc:
+                        db.rollback()
+                        raise HTTPException(status_code=404, detail="Conversation not found") from exc
+                    except Exception:
+                        db.rollback()
+                        raise
                 return response
         except Exception:
             # Context manager records status="error" and error_type on exit.
@@ -396,50 +480,133 @@ def public_chat(
     """Unauthenticated, unmetered plain-text chat for the embedded widget.
 
     Stateless by design: conversation_id is echoed back (or generated) without
-    creating conversations, messages, usage records, or request traces.
+    creating conversations, messages, usage records, or DB request traces.
+    Emits privacy-safe OTel spans and a JSON log line when OTel/logging is active,
+    never containing the raw question or answer.
     """
     conversation_id = request.conversation_id or str(uuid4())
+    trace_id = str(uuid4())
     settings = get_settings()
-    chunks = []
-    pubmed_articles = []
+    started = time.perf_counter()
+    signal: dict[str, object] = {
+        "retrieval_error_type": None,
+        "pubmed_error_type": None,
+        "generation_error_type": None,
+        "status": "ok",
+    }
 
-    if db is not None:
-        try:
-            chunks = retrieve_all_framework_chunks(db, request.question)
-        except Exception:
-            chunks = []
+    with phase_span(
+        "public.request",
+        **{
+            "nutrition.trace_id": trace_id,
+            "nutrition.workflow": "public_rag_pubmed" if settings.pubmed_enabled else "public_simple_rag",
+        },
+    ):
+        otel_trace_id, otel_span_id = span_context_ids()
+        chunks = []
+        pubmed_articles = []
 
-        if settings.pubmed_enabled:
-            try:
-                pubmed_articles = get_cached_articles(db, request.question, settings.pubmed_max_results)
-                if pubmed_articles is None:
-                    pubmed_articles = search_pubmed_articles(request.question)
-                    set_cached_articles(db, request.question, settings.pubmed_max_results, pubmed_articles)
-            except Exception:
-                pubmed_articles = []  # fail safe; never fabricate evidence
+        with phase_span("public.retrieval", **{"db.system": "postgresql"}) as retrieval_span:
+            if db is not None:
+                try:
+                    chunks = retrieve_all_framework_chunks(db, request.question)
+                except Exception as exc:
+                    chunks = []
+                    signal["retrieval_error_type"] = type(exc).__name__
+                    set_span_attributes(retrieval_span, **{"error.type": type(exc).__name__})
+            set_span_attributes(retrieval_span, **{"nutrition.documents_retrieved": len(chunks)})
 
-    if not chunks and not pubmed_articles:
-        return PublicChatResponse(
-            answer=_public_message(PUBLIC_NO_EVIDENCE_ANSWER, request.language),
-            conversation_id=conversation_id,
+        with phase_span(
+            "public.pubmed", **{"nutrition.pubmed.enabled": settings.pubmed_enabled}
+        ) as pubmed_span:
+            if db is not None and settings.pubmed_enabled:
+                try:
+                    with phase_span("public.pubmed.cache", **{"db.system": "postgresql"}):
+                        pubmed_articles = get_cached_articles(db, request.question, settings.pubmed_max_results)
+                    if pubmed_articles is None:
+                        with phase_span("public.pubmed.api"):
+                            pubmed_articles = search_pubmed_articles(request.question)
+                        set_cached_articles(db, request.question, settings.pubmed_max_results, pubmed_articles)
+                except Exception as exc:
+                    pubmed_articles = []  # fail safe; never fabricate evidence
+                    signal["pubmed_error_type"] = type(exc).__name__
+                    set_span_attributes(pubmed_span, **{"error.type": type(exc).__name__})
+            set_span_attributes(pubmed_span, **{"nutrition.pubmed.articles_found": len(pubmed_articles)})
+
+        response = None
+        with phase_span("public.generation") as generation_span:
+            if chunks or pubmed_articles:
+                try:
+                    with phase_span(
+                        "public.generation.llm",
+                        **{
+                            "gen_ai.operation.name": "chat",
+                            "gen_ai.request.model": settings.llm_model,
+                            "nutrition.llm.provider": settings.llm_provider,
+                        },
+                    ) as llm_span:
+                        synth_result = synthesize_answer(
+                            question=request.question,
+                            chunks=chunks,
+                            pubmed_articles=pubmed_articles,
+                            disclaimer="",
+                            plain=True,
+                            response_language=request.language,
+                            trace_metadata={
+                                "trace_id": trace_id,
+                                "otel_trace_id": otel_trace_id,
+                                "workflow": "public_chat",
+                                "model": settings.llm_model,
+                                "endpoint": "/api/public/chat",
+                            },
+                        )
+                    set_span_attributes(
+                        llm_span,
+                        **{
+                            "gen_ai.usage.input_tokens": (synth_result[1] or {}).get("input_tokens")
+                            if synth_result and synth_result[1]
+                            else None,
+                            "gen_ai.usage.output_tokens": (synth_result[1] or {}).get("output_tokens")
+                            if synth_result and synth_result[1]
+                            else None,
+                        },
+                    )
+                    if synth_result and synth_result[0] is not None:
+                        answer = sanitize_plain_text(synth_result[0].answer)
+                        if answer:
+                            response = PublicChatResponse(answer=answer, conversation_id=conversation_id)
+                except Exception as exc:
+                    signal["generation_error_type"] = type(exc).__name__
+                    set_span_attributes(generation_span, **{"error.type": type(exc).__name__})
+                    add_span_event(generation_span, "fallback", reason=f"llm_error:{type(exc).__name__}")
+
+            if response is None:
+                signal["status"] = "no_evidence" if not (chunks or pubmed_articles) else "fallback"
+                response = PublicChatResponse(
+                    answer=_public_message(
+                        PUBLIC_NO_EVIDENCE_ANSWER if not (chunks or pubmed_articles) else PUBLIC_UNAVAILABLE_ANSWER,
+                        request.language,
+                    ),
+                    conversation_id=conversation_id,
+                )
+                add_span_event(generation_span, "fallback", reason=signal["status"])
+
+        logger.info(
+            json.dumps(
+                {
+                    "trace_id": trace_id,
+                    "otel_trace_id": otel_trace_id,
+                    "otel_span_id": otel_span_id,
+                    "endpoint": "public.chat",
+                    "documents_retrieved": len(chunks),
+                    "pubmed_articles": len(pubmed_articles),
+                    "total_latency_ms": int((time.perf_counter() - started) * 1000),
+                    "status": signal["status"],
+                    "retrieval_error_type": signal["retrieval_error_type"],
+                    "pubmed_error_type": signal["pubmed_error_type"],
+                    "generation_error_type": signal["generation_error_type"],
+                },
+                ensure_ascii=False,
+            )
         )
-
-    try:
-        synth_result = synthesize_answer(
-            question=request.question,
-            chunks=chunks,
-            pubmed_articles=pubmed_articles,
-            disclaimer="",
-            plain=True,
-            response_language=request.language,
-        )
-        if synth_result and synth_result[0] is not None:
-            answer = sanitize_plain_text(synth_result[0].answer)
-            if answer:
-                return PublicChatResponse(answer=answer, conversation_id=conversation_id)
-    except Exception:
-        pass  # fail safe; never fabricate an answer
-    return PublicChatResponse(
-        answer=_public_message(PUBLIC_UNAVAILABLE_ANSWER, request.language),
-        conversation_id=conversation_id,
-    )
+        return response

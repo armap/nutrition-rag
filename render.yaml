@@ -4,7 +4,7 @@ services:
     runtime: python
     plan: free
     healthCheckPath: /health
-    buildCommand: pip install .
+    buildCommand: pip install '.[observability]'
     startCommand: python -m db.migrations.run && uvicorn app.main:app --host 0.0.0.0 --port $PORT
     envVars:
       - key: PYTHON_VERSION
@@ -47,5 +47,19 @@ services:
         value: "false"
       - key: OTEL_SERVICE_NAME
         value: nutrition-rag-api
+      - key: OTEL_EXPORTER_OTLP_PROTOCOL
+        value: http/protobuf
+      - key: OTEL_EXPORTER_OTLP_ENDPOINT
+        sync: false
+      - key: OTEL_EXPORTER_OTLP_HEADERS
+        sync: false
       - key: LANGSMITH_TRACING
         value: "false"
+      - key: LANGSMITH_API_KEY
+        sync: false
+      - key: LANGSMITH_PROJECT
+        value: nutrition-rag
+      - key: LANGSMITH_HIDE_INPUTS
+        value: "true"
+      - key: LANGSMITH_HIDE_OUTPUTS
+        value: "true"

@@ -63,8 +63,9 @@ def _fake_model(answer: str = MESSY_LLM_ANSWER):
         def __init__(self):
             self.messages = []
 
-        def invoke(self, messages):
+        def invoke(self, messages, config=None):
             self.messages = messages
+            self.config = config
             return FakeResult()
 
     return FakeModel()
