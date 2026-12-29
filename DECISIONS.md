@@ -60,3 +60,15 @@ decides whether a change is cross-component by setting `.github/e2e-decision` to
 **Why:** End-to-end verification is required only for cross-component changes, a skipped
 GitHub Actions job cannot satisfy a required status check, and using the built-in token
 avoids personal access tokens or local credentials.
+
+## D7 — Observability lives in both the app and the harness
+
+**Decision:** Keep app-level tracing (`app/observability/`, DB/log/OTel/LangSmith correlation)
+and harness-level tracing (`harness/`, one session trace → task spans → verification sub-spans)
+as complementary layers sharing the same OTLP collector. Always emit a local JSON harness
+trace even when OTLP export is disabled, and commit sprint contracts plus evaluator rubrics
+as inspectable artifacts whose SHA-256 hashes are attached to spans.
+
+**Why:** Runtime traces explain what the app and verification gate actually did, while
+contracts and rubrics explain why a change should be accepted; neither layer substitutes for
+the other, and observability must not depend on an external backend or on an agent's ad-hoc logs.

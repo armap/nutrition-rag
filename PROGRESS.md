@@ -42,6 +42,7 @@
 - [x] Refactored `DEPLOYMENT.md` to be minimal but complete and documented confirmed auto-deploy (Vercel + Render, GitHub `main`) with the migration/deploy/CI implications.
 - [x] Added deterministic GitHub Actions end-to-end verification (`.github/workflows/e2e.yml`, `scripts/e2e_smoke.py`) gating merges to `main`; `ci.yml` dispatches it on PRs with GitHub's built-in token and the agent's `.github/e2e-decision` (`run`/`skip`, default `run`), with matching `AGENTS.md`, `DEPLOYMENT.md`, and `DECISIONS.md` updates. No PAT or local GitHub credentials required.
 - [x] Completed app-level Observability (a) on branch `observability-otel-langsmith`: fixed OTel initialization/instrumentation order, replaced upfront overlapping spans with nested phase spans (`phase_span`) that never swallow application exceptions, annotated with OTel semantic conventions (`gen_ai.*`, `db.system`, `error.type`), added OTLP protocol/headers/TLS support and `[observability]` extra (including explicit `langsmith>=0.18`), added LangSmith validation/correlation metadata with `LANGSMITH_HIDE_INPUTS/OUTPUTS` defaults, added additive `003_observability_enrichment.sql` (`otel_trace_id`, `otel_span_id`, `fallback_reason`, `pubmed_error_type`) for DB/log/OTel/LangSmith correlation and bottleneck signals, instrumented `/api/public/chat` with privacy-safe OTel spans + JSON log (no DB rows), and added local OTel Collector → Jaeger/Zipkin compose profile.
+- [x] Completed harness-level Observability (b) on branch `observability-otel-langsmith`: added `harness/` with session trace → task span → verification sub-span hierarchy (local JSON always written, OTel spans exported to the same collector as `nutrition-rag-harness` with `service.name`, `vcs.*`, `code.*`, `error.type`, durations), committed sprint contract `docs/harness/sprint-contract.md` (ID `925ade05bdcf`, sha256 `925ade05bdcfca55eaf019f68c2123622a1f07979af0751e2edd20033c9227fc`) and evaluator rubric `docs/harness/evaluator-rubric.md` (ID `343952a7886e`, sha256 `343952a7886eb7272f3f3759116357553b3552c97bda9c2e7fb43cc5752e2bfe`) hashed into spans, added `python -m harness run|analyze` and `make harness-trace` with evidence-based rubric grades and actionable bottleneck reports covering both harness and step-(a) app spans.
 
 ## In progress
 
@@ -86,6 +87,7 @@
 - PR #4 merged (`c85c712`); bootstrap `pull_request` trigger removed from `e2e.yml` so it now runs only via `workflow_dispatch` from `ci.yml`.
 - Baseline on `main` before observability work: `make check` → passed (131 backend, 37 frontend, typecheck, lint, build).
 - On branch `observability-otel-langsmith` (step a): `make check` → passed (139 backend, 37 frontend, typecheck, lint, build); OTel startup + FastAPI instrumentation smoke check with `OTEL_ENABLED=true` and `http/protobuf` exporter passed (export failures expected without a local collector); Docker daemon unavailable locally so `docker compose --profile observability` was not exercised.
+- On branch `observability-otel-langsmith` (step b): `make check` → passed (147 backend, 37 frontend, typecheck, lint, build). `make harness-trace` → passed all four verification steps and reported 1 honest medium finding (`missing_rubric_grades`, fixed by evaluator grading). Final evidence-backed trace `observability-step-b-final` (`.harness/traces/final.json`, gitignored) → 4/4 rubric dimensions graded A with cited evidence, 0 bottleneck findings, step durations `test=7620ms`, `typecheck=1466ms`, `lint=1792ms`, `build=1838ms`. Deterministic in-memory OTel exporter tests verified nested `harness.session` → `harness.task` → `harness.verification` spans, semconv attributes, artifact hashes, error propagation, and app-span bottleneck checks; Docker stack still not exercised locally (daemon unavailable).
 
 ## Reviewer audit & follow-ups
 
@@ -98,9 +100,9 @@
 
 ## Next session
 
-- Step (b): implement Lecture 11 harness-level observability (session trace per coding-agent session, task spans, verification sub-spans such as `make check`/e2e, sprint contract and evaluator rubric artifacts, and trace bottleneck analysis) on top of the app-level OTel/LangSmith foundation from step (a).
-- Optional: verify `make db-up` + `make db-migrate` and `docker compose --profile observability up -d` against local Docker (daemon unavailable locally).
-- Review/commit branch `observability-otel-langsmith` and decide `.github/e2e-decision` (default `run`) before opening a PR.
+- Commit step (b) on `observability-otel-langsmith` and push if the user wants to update their manual PR (do not push without asking).
+- Optional: verify `make db-up` + `make db-migrate`, `docker compose --profile observability up -d`, and `python -m harness run --e2e --app-trace <app-spans.json>` against local Docker + Postgres (daemon unavailable locally).
+- Optional: reviewer audit of step (a) + step (b) observability code.
 - Fix the `httpx2` entry in `pyproject.toml`'s `dev` extra so `pip install -e '.[dev]'` works without explicit `pytest httpx`; `make setup` currently installs them explicitly.
 - Optional: run a live authenticated chat smoke test (register → chat → usage/traces)
 - Optional: reviewer audit of observability code

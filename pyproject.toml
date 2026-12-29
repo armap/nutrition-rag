@@ -34,7 +34,7 @@ eval = [
 ]
 
 [tool.setuptools.packages.find]
-include = ["app*"]
+include = ["app*", "harness*"]
 exclude = ["frontend*"]
 
 [tool.pytest.ini_options]
