@@ -103,8 +103,10 @@
 
 ## Next session
 
-- In Grafana Cloud, finish the OpenTelemetry getting-started token creation (Basic `Authorization=Basic <base64(instanceID:token)>` header + OTLP Gateway URL), configure Google/GitHub SSO for the user, then set `OTEL_EXPORTER_OTLP_ENDPOINT` and `OTEL_EXPORTER_OTLP_HEADERS` in Render and redeploy; optionally set the endpoint as a GitHub repository **Variable** and the header as a GitHub **Secret** so CI harness spans also appear in Tempo.
-- Verify live production traces in Grafana Explore (`service.name=nutrition-rag-api`, joined to `request_traces` by `otel_trace_id`) and CI harness traces (`service.name=nutrition-rag-harness`).
+- Live production verification: Render `OTEL_EXPORTER_OTLP_HEADERS` was corrected to Grafana's Basic header (`Authorization=Basic <base64(1984321:token)>`), the GitHub repository Secret was updated to the same value, and Render redeployed (`dep-dcqm47rrjlhs738p8nq0`). Grafana "Test connection" now reports "Traces are being ingested properly" and Tempo's `/api/search` returns `POST /api/public/chat` spans; Render logs show no 401 on the new deploy.
+- Branch `otel-service-name-precedence`: `_resource_attributes` now prefers `OTEL_SERVICE_NAME` over the `APP_NAME` display name passed by `main.py`, so production spans use the documented `service.name=nutrition-rag-api` after the next Render deploy. `make check` passed (153 backend, 37 frontend, typecheck, lint, build). PR pending merge.
+- Verify `service.name=nutrition-rag-api` in Grafana Explore after merging/deploying, and CI harness traces (`service.name=nutrition-rag-harness`) once GitHub Actions assigns a runner to the queued runs.
+- Configure Google/GitHub SSO for the Grafana stack if not already enabled.
 - Optional: verify `make db-up` + `make db-migrate`, `docker compose --profile observability up -d`, and `python -m harness run --e2e --app-trace <app-spans.json>` against local Docker + Postgres (daemon unavailable locally).
 - Optional: reviewer audit of step (a) + step (b) observability code.
 - Fix the `httpx2` entry in `pyproject.toml`'s `dev` extra so `pip install -e '.[dev]'` works without explicit `pytest httpx`; `make setup` currently installs them explicitly.
