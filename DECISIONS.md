@@ -80,7 +80,7 @@ authenticated by a secret header and viewed through SSO-protected Grafana Explor
 `request_traces` in Postgres stays the durable operational record and the local Jaeger/Zipkin
 stack remains dev-only. CI runs `make harness-trace` in place of bare `make check`, uploads
 the local trace JSON and bottleneck report as an artifact on every run (including failures),
-and exports harness spans to the same OTLP backend when repository secrets are configured.
+and exports harness spans to the same OTLP backend when the repository OTLP variable (endpoint) and secret (auth header) are configured.
 
 **Why:** Local Jaeger/Zipkin are not reachable from Render and have no built-in user
 authentication, so they cannot serve production traces "with my user"; a managed backend with

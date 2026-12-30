@@ -98,8 +98,9 @@ One-time setup:
    span waterfall. Spans include nested `chat.*` / `public.*` phases with `gen_ai.*`,
    `db.system`, `error.type`, and `nutrition.*` attributes; **no** raw prompts, answers,
    `user.id`, or `workspace.id`.
-5. **GitHub Actions (optional, same backend):** add repository secrets
-   `OTEL_EXPORTER_OTLP_ENDPOINT` and `OTEL_EXPORTER_OTLP_HEADERS` with the same values.
+5. **GitHub Actions (optional, same backend):** under **Settings → Secrets and variables →
+   Actions**, add `OTEL_EXPORTER_OTLP_ENDPOINT` as a **Variable** (it's a URL, not a secret)
+   and `OTEL_EXPORTER_OTLP_HEADERS` (`Authorization=Basic <encoded>`) as a **Secret**.
    `.github/workflows/ci.yml` then exports `harness.session` → `harness.task` →
    `harness.verification` spans as service `nutrition-rag-harness` on every CI run, so you
    can see both the app and the coding-agent traces side by side in Tempo. Every CI run also
