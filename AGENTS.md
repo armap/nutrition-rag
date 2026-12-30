@@ -30,6 +30,7 @@ A fresh session can operate this repository from the files here alone.
 - Local Postgres + pgvector (optional, requires Docker): `make db-up`, then `make db-migrate`.
 - Development servers: `make dev` (API on `http://localhost:8000`, Vite on `http://localhost:5173` with `/api` proxied to the API); split into `make dev-backend` and `make dev-frontend` if needed.
 - Full verification: `make check` (backend pytest, frontend Vitest, TypeScript typecheck, ESLint, Vite build).
+- Traced verification (optional): `make harness-trace` runs `make check`'s steps inside a harness session trace and writes a local bottleneck report under `.harness/` (gitignored); with `OTEL_ENABLED=true` it also exports session → task → verification spans to the collector.
 
 ### Current state
 - Runtime pinned by `.python-version` (3.14.11) and `frontend/package-lock.json`.

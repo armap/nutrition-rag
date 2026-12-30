@@ -165,9 +165,67 @@ Hosted collectors (Tempo, Honeycomb, Datadog, Jaeger) work by pointing
 - Runs offline/CI only (LLM-as-a-judge adds latency/cost); optional `[eval]` dependency group.
 - `faithfulness` is the primary guard for the no-fabricated-citations requirement.
 
+## Harness-level observability (runtime + process)
+
+App tracing answers "what did the system do"; the harness layer also answers "why should this
+change be accepted" (Lecture 11). Both layers are implemented here and share the same OTLP
+collector when `OTEL_ENABLED=true`.
+
+**Runtime layer (`harness/`):** one session trace, one span per task, and a sub-span per
+verification step:
+
+```
+harness.session                     (service.name=nutrition-rag-harness, vcs.revision,
+│                                    vcs.ref.head.name, vcs.status.clean,
+│                                    harness.artifact.*.id/.sha256)
+└── harness.task                    (harness.task.name, code.namespace, artifact hashes,
+    │                                harness.evaluator.grade.*, evidence)
+    ├── harness.verification        (code.function, harness.verification.step/command/
+    │                                exit_code, error.type, duration)
+    ├── harness.verification
+    └── ...
+```
+
+- Enabled by `make harness-trace` (runs `make test`, `make typecheck`, `make lint`, `make build`
+  inside the trace) or `python -m harness run [--step NAME=COMMAND] [--e2e] [--grade DIM=GRADE]`.
+  `--e2e` appends `scripts/e2e_smoke.py` (requires `DATABASE_URL` + running API/Postgres).
+- A local JSON trace (`.harness/traces/latest.json`, gitignored) is **always** written, so the
+  harness remains observable without an OTLP endpoint. With `OTEL_ENABLED=true`, the same
+  hierarchy is exported to Jaeger/Zipkin via `docker/otel-collector.yaml` with a distinct
+  `service.name` (`nutrition-rag-harness`) so it can be filtered separately from `nutrition-rag-api`.
+- `error.type` carries exception/command class names only; command output tails are capped and
+  credential-like tokens are redacted. No raw prompts, answers, user IDs, or workspace IDs.
+- `otlp_endpoint` + `OTEL_SERVICE_NAME` are shared with the app layer, so harness and app traces
+  can be compared side by side in Jaeger/Zipkin.
+
+**Process layer (`docs/harness/`):** committed, inspectable decision artifacts:
+
+- `docs/harness/sprint-contract.md` — Scope, Verification Standards, Exclusions (negotiated
+  before coding begins).
+- `docs/harness/evaluator-rubric.md` — dimension-by-dimension A/B/C/D grading criteria with
+  explicit evidence requirements (no subjective "it doesn't feel right" rejections).
+- `harness/artifacts.py` parses both, computes stable SHA-256 digests and 12-hex IDs, and
+  attaches `harness.artifact.{contract,rubric}.{id,sha256,path}` to session and task spans.
+  The runner auto-grades `Code correctness` from verification exit codes and records evidence;
+  remaining dimensions are graded by the evaluator with `--grade` / `--evidence` (or
+  `set_rubric_scores`) and cited trace signals.
+- `PROGRESS.md` records the artifact IDs and rubric evidence in the handoff.
+
 ## Bottleneck analysis workflow
 
-To find decisions made without sufficient signal, walk a chat trace and check:
+`python -m harness analyze <trace.json> --out <report.md>` (also run by `make harness-trace`)
+walks the session → task → verification tree and emits a Markdown table where **every finding
+states a concrete fix**:
+
+- Process gaps: missing contract/rubric hash, no task spans, unverified tasks, missing
+  evidence-based grades for rubric dimensions, slow sessions/steps.
+- Runtime gaps: failed verification or task without `error.type`, missing exit code.
+- App-layer signals (pass exported step-(a) spans with `--app-trace <spans.json>`): fallback
+  without `nutrition.fallback.reason`, swallowed PubMed failure without `error.type`,
+  `public.request` without phase sub-spans, `gen_ai` span without `gen_ai.request.model`, and
+  ERROR status without `error.type`.
+
+Manual spot checks when inspecting a live chat trace:
 1. Every `status="fallback"` has a `fallback_reason` and a `chat.generation` fallback event.
 2. Every PubMed skip/failure has `pubmed_error_type` or `nutrition.pubmed.enabled=false`.
 3. Retrieval returned enough evidence for the generation decision (`nutrition.documents_retrieved`,
@@ -181,4 +239,4 @@ To find decisions made without sufficient signal, walk a chat trace and check:
 |---|---|
 | database | `app/db/models.py`, `app/db/init_db.py`, `db/migrations/**`, `docs/schema.md`, `tests/test_db_models.py`, `tests/test_migrations.py` |
 | backend | `app/observability/**`, `app/api/**`, `app/core/config.py`, `app/main.py`, `app/retrieval/llm.py`, `app/retrieval/service.py`, `pyproject.toml`, backend `tests/**`, `evals/**` |
-| lead | `docs/observability.md`, `docs/public-chat.md`, `.env.example`, `docker-compose.yml`, `docker/otel-collector.yaml`, `render.yaml`, `DEPLOYMENT.md`, `PROGRESS.md`, `.github/workflows/ci.yml` |
+| lead | `harness/**`, `docs/harness/**`, `docs/observability.md`, `docs/public-chat.md`, `.env.example`, `docker-compose.yml`, `docker/otel-collector.yaml`, `render.yaml`, `DEPLOYMENT.md`, `PROGRESS.md`, `Makefile`, `.github/workflows/ci.yml` |

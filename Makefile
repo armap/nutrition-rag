@@ -2,7 +2,7 @@
 PYTHON ?= $(shell if [ -x .venv/bin/python ]; then echo .venv/bin/python; else echo python; fi)
 NPM ?= npm
 
-.PHONY: setup dev dev-backend dev-frontend db-up db-migrate check test backend-test frontend-test typecheck lint build
+.PHONY: setup dev dev-backend dev-frontend db-up db-migrate check test backend-test frontend-test typecheck lint build harness-trace
 
 # Idempotent from-scratch bootstrap. Safe to re-run; never overwrites .env.
 setup:
@@ -65,3 +65,12 @@ lint:
 # Production frontend build (includes the Vite production compilation).
 build:
 	$(NPM) --prefix frontend run build
+
+# Run the verification gate inside a traced harness session (runtime + process observability).
+# Local trace JSON and bottleneck report are written under .harness/ (gitignored).
+harness-trace:
+	$(PYTHON) -m harness run --task "Verify harness observability sprint" \
+		--contract docs/harness/sprint-contract.md \
+		--rubric docs/harness/evaluator-rubric.md \
+		--out .harness/traces/latest.json
+	$(PYTHON) -m harness analyze .harness/traces/latest.json --out .harness/reports/latest-bottlenecks.md
