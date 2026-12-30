@@ -493,6 +493,16 @@ def test_init_otel_requires_endpoint(monkeypatch):
         assert init_otel(None) is False
 
 
+def test_otel_service_name_env_overrides_app_name(monkeypatch):
+    from app.observability.otel import _resource_attributes
+
+    monkeypatch.setenv("OTEL_SERVICE_NAME", "nutrition-rag-api")
+    assert _resource_attributes("Nutrition Research Assistant")["service.name"] == "nutrition-rag-api"
+    monkeypatch.delenv("OTEL_SERVICE_NAME", raising=False)
+    assert _resource_attributes("Nutrition Research Assistant")["service.name"] == "Nutrition Research Assistant"
+    assert _resource_attributes(None)["service.name"] == "nutrition-rag-api"
+
+
 def test_force_flush_flushes_active_provider(monkeypatch, otel_exporter):
     import opentelemetry.trace as otel_trace
 

@@ -52,7 +52,9 @@ def _parse_headers(value: str | None) -> dict[str, str]:
 
 
 def _resource_attributes(service_name: str | None) -> dict[str, str]:
-    service = service_name or os.getenv("OTEL_SERVICE_NAME", "nutrition-rag-api")
+    # Explicit OTEL_SERVICE_NAME wins over the application's display name so
+    # resource attributes match the documented service.name in Grafana/Tempo.
+    service = os.getenv("OTEL_SERVICE_NAME") or service_name or "nutrition-rag-api"
     attrs = {"service.name": service, "service.version": "0.1.0"}
     app_env = os.getenv("APP_ENV")
     if app_env:
