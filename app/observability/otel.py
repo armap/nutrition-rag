@@ -155,6 +155,23 @@ def is_active() -> bool:
     return _otel_initialized and is_otel_enabled()
 
 
+def force_flush(timeout_millis: int = 10_000) -> bool:
+    """Flush pending spans before a short-lived process exits.
+
+    ``BatchSpanProcessor`` exports asynchronously (default 5s delay), so CLI runs
+    such as ``python -m harness run`` must flush explicitly or their final spans
+    can be dropped on interpreter exit.
+    """
+    if not is_active():
+        return False
+    try:
+        from opentelemetry import trace
+
+        return bool(trace.get_tracer_provider().force_flush(timeout_millis=timeout_millis))
+    except Exception:
+        return False
+
+
 def span_context_ids() -> tuple[str | None, str | None]:
     """Return W3C (trace_id, span_id) of the active span, or (None, None)."""
     if not is_active():

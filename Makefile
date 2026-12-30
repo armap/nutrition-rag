@@ -68,8 +68,12 @@ build:
 
 # Run the verification gate inside a traced harness session (runtime + process observability).
 # Local trace JSON and bottleneck report are written under .harness/ (gitignored).
+# CI overrides HARNESS_SESSION_ID / HARNESS_TASK to correlate traces with the workflow run.
+HARNESS_SESSION_ID ?=
+HARNESS_TASK ?= Verify harness observability sprint
 harness-trace:
-	$(PYTHON) -m harness run --task "Verify harness observability sprint" \
+	$(PYTHON) -m harness run $(if $(HARNESS_SESSION_ID),--session-id "$(HARNESS_SESSION_ID)") \
+		--task "$(HARNESS_TASK)" \
 		--contract docs/harness/sprint-contract.md \
 		--rubric docs/harness/evaluator-rubric.md \
 		--out .harness/traces/latest.json

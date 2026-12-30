@@ -15,7 +15,7 @@ Secrets live in host dashboards and are never committed.
 - Vercel and Render auto-deploy is **enabled** (confirmed in dashboards) for the connected GitHub repo `armap/nutrition-rag`, production branch `main`.
 - Treat pushes/merges to `main` as production releases: they trigger a Vercel production deploy and a Render deploy.
 - Render runs `python -m db.migrations.run && uvicorn ...` on each deploy/start (`render.yaml`), so additive migrations apply automatically.
-- GitHub Actions (`.github/workflows/ci.yml`) runs `make check` on pushes to `main`/`chatgpt` and PRs to `main`, and dispatches `.github/workflows/e2e.yml` on PRs using GitHub's built-in token and the agent's `.github/e2e-decision` (`run`/`skip`); `e2e.yml` is a required check before merging to `main`. Neither workflow deploys.
+- GitHub Actions (`.github/workflows/ci.yml`) runs `make harness-trace` (the same four steps as `make check`, wrapped in harness session/task/verification spans) on pushes to `main`/`chatgpt` and PRs to `main`, uploads the trace JSON and bottleneck report as an artifact, and dispatches `.github/workflows/e2e.yml` on PRs using GitHub's built-in token and the agent's `.github/e2e-decision` (`run`/`skip`); `e2e.yml` is a required check before merging to `main`. Neither workflow deploys.
 - After changing env vars or CORS, redeploy the affected service.
 
 ## 1. Neon (Postgres + pgvector)
@@ -68,7 +68,49 @@ If the embedding model or vector dimension changes, reindex with `--force` local
 
 `/api/chat` emits a structured JSON trace (`docs/observability.md`) with timing, retrieval counts, token usage, latency, and optional estimated cost. Raw questions are redacted by default (`query_sha256` only); set `OBSERVABILITY_LOG_PROMPTS=true` only if policy allows storing user text. Traces: `GET /api/workspaces/{id}/traces` (workspace admin) or `GET /api/admin/traces` (`X-Admin-Token`).
 
-- **OpenTelemetry:** `render.yaml` installs the `[observability]` extra. Set `OTEL_ENABLED=true`, `OTEL_EXPORTER_OTLP_ENDPOINT`, and (if needed) `OTEL_EXPORTER_OTLP_HEADERS` / `OTEL_EXPORTER_OTLP_PROTOCOL` (default `http/protobuf` on Render). Traces have nested phase spans with standard `gen_ai.*`, `db.system`, and `error.type` attributes, plus `otel_trace_id` in `request_traces`/JSON logs for Jaeger/Zipkin correlation; never raw prompts or user/workspace IDs. For a local collector + Jaeger + Zipkin stack: `docker compose --profile observability up -d` (UI on `:16686` and `:9411`).
+### Production traces: managed OTLP + SSO (Grafana Cloud Tempo)
+
+`render.yaml` installs the `[observability]` extra and sets `OTEL_ENABLED=true`,
+`OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf`, and `OTEL_SERVICE_NAME=nutrition-rag-api`.
+`OTEL_EXPORTER_OTLP_ENDPOINT` and `OTEL_EXPORTER_OTLP_HEADERS` are `sync: false`, so you
+supply them as secrets in the Render dashboard. Until they are set, `init_otel` logs a
+warning and leaves export disabled — the API keeps working normally.
+
+One-time setup:
+
+1. **Grafana Cloud** → create/free instance → **Connections → Data sources → Tempo →
+   Generate token** (or **Security → Access Policies → Create access policy** with the
+   `traces:write` scope). Copy:
+   - the **OTLP Gateway endpoint**, e.g. `https://otlp-gateway-prod-<region>.grafana.net/otlp`
+     (found under **Connect to → OpenTelemetry → OTLP Gateway**);
+   - the **access policy token**.
+2. **Enable your user login:** Grafana Cloud → **Organization → Authentication**, configure
+   Google or GitHub OAuth, and add your own account as an Org Admin/Editor. This is how you
+   access the dashboard "with your user" — Jaeger/Zipkin have no built-in user auth.
+3. **Render dashboard** (`nutrition-rag-api` → Environment), set:
+   - `OTEL_EXPORTER_OTLP_ENDPOINT` = the OTLP Gateway URL above;
+   - `OTEL_EXPORTER_OTLP_HEADERS` = `Authorization=Bearer <access-policy-token>`
+     (comma-separated `key=value` pairs; no commas inside the token).
+   Then **Manual Deploy → Deploy latest commit** (env changes require a redeploy).
+4. **Open the dashboard:** `https://<your-instance>.grafana.net` → log in with your Google/
+   GitHub user → **Explore** → Tempo data source → search service `nutrition-rag-api`, or
+   paste an `otel_trace_id` from `request_traces` / Render logs to open that exact request's
+   span waterfall. Spans include nested `chat.*` / `public.*` phases with `gen_ai.*`,
+   `db.system`, `error.type`, and `nutrition.*` attributes; **no** raw prompts, answers,
+   `user.id`, or `workspace.id`.
+5. **GitHub Actions (optional, same backend):** add repository secrets
+   `OTEL_EXPORTER_OTLP_ENDPOINT` and `OTEL_EXPORTER_OTLP_HEADERS` with the same values.
+   `.github/workflows/ci.yml` then exports `harness.session` → `harness.task` →
+   `harness.verification` spans as service `nutrition-rag-harness` on every CI run, so you
+   can see both the app and the coding-agent traces side by side in Tempo. Every CI run also
+   uploads `.harness/traces/latest.json` and `.harness/reports/latest-bottlenecks.md` as a
+   workflow artifact even if verification fails.
+
+Notes: enabling OTel exports only **new** requests after redeploy (it does not backfill
+`request_traces`); `request_traces` in Neon remains the durable record with tenant/cost/status
+fields, joined to Tempo by `otel_trace_id`. The local `docker compose --profile observability`
+stack (Jaeger `:16686`, Zipkin `:9411`) is unchanged for dev.
+
 - **LangSmith:** off by default; set `LANGSMITH_TRACING=true`, `LANGSMITH_API_KEY`, `LANGSMITH_PROJECT`. Cloud retains traces (base 14d / extended 180d tiers, billed; free tier capped) and prompts/answers leave your host — Render sets `LANGSMITH_HIDE_INPUTS=true` and `LANGSMITH_HIDE_OUTPUTS=true` by default; keep disabled for sensitive data or use self-hosted/BYOC (`LANGSMITH_ENDPOINT`).
 - **Ragas:** `evals/evaluate_rag.py` runs offline only (`faithfulness`, `context_precision`, `context_recall`, `response_relevancy`); never in the request path.
 
