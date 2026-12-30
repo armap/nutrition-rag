@@ -72,3 +72,18 @@ as inspectable artifacts whose SHA-256 hashes are attached to spans.
 **Why:** Runtime traces explain what the app and verification gate actually did, while
 contracts and rubrics explain why a change should be accepted; neither layer substitutes for
 the other, and observability must not depend on an external backend or on an agent's ad-hoc logs.
+
+## D8 — Managed OTLP with SSO for production, and automatic harness-trace collection in CI
+
+**Decision:** Production exports app spans to a managed OTLP backend (Grafana Cloud Tempo)
+authenticated by a secret header and viewed through SSO-protected Grafana Explore, while
+`request_traces` in Postgres stays the durable operational record and the local Jaeger/Zipkin
+stack remains dev-only. CI runs `make harness-trace` in place of bare `make check`, uploads
+the local trace JSON and bottleneck report as an artifact on every run (including failures),
+and exports harness spans to the same OTLP backend when repository secrets are configured.
+
+**Why:** Local Jaeger/Zipkin are not reachable from Render and have no built-in user
+authentication, so they cannot serve production traces "with my user"; a managed backend with
+SSO provides authenticated access without operating a collector. Running the verification gate
+inside the harness in CI makes coding-agent observability automatic rather than opt-in, and
+uploading artifacts guarantees failed runs are still inspectable.

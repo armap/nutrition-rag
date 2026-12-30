@@ -43,8 +43,12 @@ services:
         value: "false"
       - key: OBSERVABILITY_LOG_PROMPTS
         value: "false"
+      # Managed OTLP with SSO (Grafana Cloud Tempo; see DEPLOYMENT.md).
+      # Set OTEL_EXPORTER_OTLP_ENDPOINT and OTEL_EXPORTER_OTLP_HEADERS in the
+      # Render dashboard (sync: false values are never committed). Until they
+      # are set, init_otel logs a warning and leaves export disabled.
       - key: OTEL_ENABLED
-        value: "false"
+        value: "true"
       - key: OTEL_SERVICE_NAME
         value: nutrition-rag-api
       - key: OTEL_EXPORTER_OTLP_PROTOCOL

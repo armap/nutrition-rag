@@ -493,6 +493,40 @@ def test_init_otel_requires_endpoint(monkeypatch):
         assert init_otel(None) is False
 
 
+def test_force_flush_flushes_active_provider(monkeypatch, otel_exporter):
+    import opentelemetry.trace as otel_trace
+
+    from app.observability.otel import force_flush
+
+    calls: list[int] = []
+
+    class FakeProvider:
+        def force_flush(self, *, timeout_millis: int) -> bool:
+            calls.append(timeout_millis)
+            return True
+
+    monkeypatch.setattr(otel_trace, "get_tracer_provider", FakeProvider)
+    assert force_flush(timeout_millis=2500) is True
+    assert calls == [2500]
+
+
+def test_force_flush_noop_when_disabled(monkeypatch):
+    from app.observability.otel import force_flush
+
+    monkeypatch.delenv("OTEL_ENABLED", raising=False)
+    assert force_flush() is False
+
+
+def test_production_otlp_config_parses_sso_authorization_header(monkeypatch):
+    from app.observability.otel import _make_exporter, _parse_headers
+
+    monkeypatch.setenv("OTEL_EXPORTER_OTLP_PROTOCOL", "http/protobuf")
+    headers = _parse_headers("Authorization=Bearer grafana-token")
+    assert headers == {"Authorization": "Bearer grafana-token"}
+    exporter = _make_exporter("https://otlp-gateway-prod-eu-west-2.grafana.net/otlp")
+    assert exporter._endpoint == "https://otlp-gateway-prod-eu-west-2.grafana.net/otlp/v1/traces"
+
+
 def test_phase_span_nests_spans_and_records_semantic_attributes(otel_exporter):
     from opentelemetry.trace import format_trace_id
 

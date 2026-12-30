@@ -22,6 +22,7 @@ from typing import Any, Generator
 
 from harness.artifacts import Artifact, CONTRACT, RUBRIC
 from app.observability.otel import (
+    force_flush,
     init_otel,
     is_active,
     set_span_attributes,
@@ -82,6 +83,9 @@ def collect_vcs(cwd: Path = _REPO_ROOT) -> dict[str, Any]:
 
     revision = git("rev-parse", "HEAD")
     branch = git("rev-parse", "--abbrev-ref", "HEAD")
+    # GitHub Actions checks out a detached HEAD on pull_request events.
+    if branch == "HEAD":
+        branch = os.getenv("GITHUB_HEAD_REF") or os.getenv("GITHUB_REF_NAME") or branch
     status = git("status", "--porcelain")
     return {
         "revision": revision,
@@ -328,11 +332,12 @@ class HarnessTrace:
         set_span_attributes(trace.get_current_span(), **attrs)
 
     def save(self, path: str | Path) -> Path:
-        """Write the local trace JSON (creating parent directories)."""
+        """Flush exported spans and write the local trace JSON (creating parent directories)."""
         import json
 
         if not self._closed:
             raise RuntimeError("HarnessTrace must be closed before saving")
+        force_flush()
         out = Path(path)
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps(self.record, indent=2, sort_keys=True) + "\n", encoding="utf-8")

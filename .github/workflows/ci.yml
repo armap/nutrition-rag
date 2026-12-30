@@ -77,8 +77,28 @@ jobs:
       - name: Apply migrations to PostgreSQL
         run: python -m db.migrations.run
 
-      - name: Run complete verification gate
-        run: make check
+      - name: Run complete verification gate inside a traced harness session
+        # Same four steps as `make check` (make test, typecheck, lint, build),
+        # wrapped in harness.session -> harness.task -> harness.verification spans.
+        # Local trace JSON/report are always written; spans are exported to the
+        # managed OTLP backend (Grafana Cloud Tempo) when the secrets are set.
+        env:
+          OTEL_ENABLED: ${{ secrets.OTEL_EXPORTER_OTLP_ENDPOINT != '' && 'true' || 'false' }}
+          OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
+          OTEL_EXPORTER_OTLP_ENDPOINT: ${{ secrets.OTEL_EXPORTER_OTLP_ENDPOINT }}
+          OTEL_EXPORTER_OTLP_HEADERS: ${{ secrets.OTEL_EXPORTER_OTLP_HEADERS }}
+        run: make harness-trace HARNESS_SESSION_ID=ci-${{ github.run_id }}-${{ github.run_attempt }} HARNESS_TASK="CI verification gate"
+
+      - name: Upload harness trace and bottleneck report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: harness-trace-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .harness/traces/latest.json
+            .harness/reports/latest-bottlenecks.md
+          if-no-files-found: warn
+          retention-days: 14
 
   dispatch-e2e:
     name: Dispatch end-to-end verification

@@ -328,3 +328,33 @@ def test_cli_run_and_analyze(tmp_path):
     assert "service.name" in data["tasks"][0]["rubric_evidence"]["Architecture compliance"]
     assert "No information bottlenecks" in report_out.read_text()
     assert main(["analyze", str(out)]) == 0
+
+
+def test_harness_save_flushes_pending_spans(tmp_path, monkeypatch):
+    import harness.trace as harness_trace_module
+
+    flushed: list[bool] = []
+    monkeypatch.setattr(
+        harness_trace_module,
+        "force_flush",
+        lambda: flushed.append(True) or True,
+    )
+    with HarnessTrace("flush-session") as trace:
+        pass
+    trace.save(tmp_path / "flush.json")
+    assert flushed == [True]
+
+
+def test_ci_collects_harness_traces_and_render_configures_production_otlp():
+    ci = (REPO_ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+    assert "run: make harness-trace" in ci
+    assert "actions/upload-artifact@v4" in ci
+    assert ".harness/traces/latest.json" in ci
+    assert "if: always()" in ci
+    assert "secrets.OTEL_EXPORTER_OTLP_ENDPOINT" in ci
+    assert "secrets.OTEL_EXPORTER_OTLP_HEADERS" in ci
+
+    render = (REPO_ROOT / "render.yaml").read_text(encoding="utf-8")
+    assert '- key: OTEL_ENABLED\n        value: "true"' in render
+    assert "- key: OTEL_EXPORTER_OTLP_ENDPOINT\n        sync: false" in render
+    assert "- key: OTEL_EXPORTER_OTLP_HEADERS\n        sync: false" in render

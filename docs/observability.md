@@ -143,6 +143,19 @@ Hosted collectors (Tempo, Honeycomb, Datadog, Jaeger) work by pointing
 `OTEL_EXPORTER_OTLP_ENDPOINT` at them; Zipkin requires an OTLP→Zipkin collector or
 `opentelemetry-exporter-zipkin`.
 
+### Production (managed OTLP + SSO)
+
+Production uses Grafana Cloud Tempo as the managed OTLP backend with Google/GitHub SSO for
+dashboard access (step-by-step in `DEPLOYMENT.md`). `render.yaml` enables
+`OTEL_ENABLED=true` with `OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf`; supply
+`OTEL_EXPORTER_OTLP_ENDPOINT` and `OTEL_EXPORTER_OTLP_HEADERS` (`Authorization=Bearer <token>`)
+as Render secrets, then open Grafana → Explore → Tempo and search `nutrition-rag-api` or paste
+`otel_trace_id` from a `request_traces` row. Harness spans exported from CI appear under
+`nutrition-rag-harness` when the same two values are set as GitHub repository secrets.
+
+`force_flush()` in `app/observability/otel.py` is called by `HarnessTrace.save()` before a
+short-lived CLI/CI process exits, so `BatchSpanProcessor` spans are not lost on exit.
+
 ## LangSmith (optional)
 
 - `LANGSMITH_TRACING=false` default. `app/observability/langsmith.py` validates
@@ -191,8 +204,15 @@ harness.session                     (service.name=nutrition-rag-harness, vcs.rev
   `--e2e` appends `scripts/e2e_smoke.py` (requires `DATABASE_URL` + running API/Postgres).
 - A local JSON trace (`.harness/traces/latest.json`, gitignored) is **always** written, so the
   harness remains observable without an OTLP endpoint. With `OTEL_ENABLED=true`, the same
-  hierarchy is exported to Jaeger/Zipkin via `docker/otel-collector.yaml` with a distinct
+  hierarchy is exported to the configured OTLP backend (local Jaeger/Zipkin via
+  `docker/otel-collector.yaml`, or production Grafana Cloud Tempo) with a distinct
   `service.name` (`nutrition-rag-harness`) so it can be filtered separately from `nutrition-rag-api`.
+- **CI collection:** `.github/workflows/ci.yml` runs `make harness-trace` (the same four steps
+  as `make check`) instead of bare `make check`, labels the session
+  `ci-<run_id>-<run_attempt>`, and uploads `.harness/traces/latest.json` +
+  `.harness/reports/latest-bottlenecks.md` as a workflow artifact with `if: always()` so
+  failed runs remain inspectable. `HARNESS_SESSION_ID` and `HARNESS_TASK` are overridable
+  Make variables for correlating runs.
 - `error.type` carries exception/command class names only; command output tails are capped and
   credential-like tokens are redacted. No raw prompts, answers, user IDs, or workspace IDs.
 - `otlp_endpoint` + `OTEL_SERVICE_NAME` are shared with the app layer, so harness and app traces

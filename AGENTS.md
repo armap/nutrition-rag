@@ -35,7 +35,7 @@ A fresh session can operate this repository from the files here alone.
 ### Current state
 - Runtime pinned by `.python-version` (3.14.11) and `frontend/package-lock.json`.
 - `.env` holds local secrets and is never committed; `make dev-backend` loads it when present.
-- CI (`.github/workflows/ci.yml`) uses Python 3.14, Node 22, PostgreSQL 16 + pgvector, applies migrations, then runs `make check`.
+- CI (`.github/workflows/ci.yml`) uses Python 3.14, Node 22, PostgreSQL 16 + pgvector, applies migrations, then runs `make harness-trace` (the `make check` steps wrapped in a harness trace, with the trace JSON and bottleneck report uploaded as artifacts).
 
 ### Project structure
 - `app/` — FastAPI backend (API, auth, billing, ingestion, retrieval, research, observability).
