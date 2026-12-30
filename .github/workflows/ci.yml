@@ -83,9 +83,9 @@ jobs:
         # Local trace JSON/report are always written; spans are exported to the
         # managed OTLP backend (Grafana Cloud Tempo) when the secrets are set.
         env:
-          OTEL_ENABLED: ${{ secrets.OTEL_EXPORTER_OTLP_ENDPOINT != '' && 'true' || 'false' }}
+          OTEL_ENABLED: ${{ vars.OTEL_EXPORTER_OTLP_ENDPOINT != '' && 'true' || 'false' }}
           OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
-          OTEL_EXPORTER_OTLP_ENDPOINT: ${{ secrets.OTEL_EXPORTER_OTLP_ENDPOINT }}
+          OTEL_EXPORTER_OTLP_ENDPOINT: ${{ vars.OTEL_EXPORTER_OTLP_ENDPOINT }}
           OTEL_EXPORTER_OTLP_HEADERS: ${{ secrets.OTEL_EXPORTER_OTLP_HEADERS }}
         run: make harness-trace HARNESS_SESSION_ID=ci-${{ github.run_id }}-${{ github.run_attempt }} HARNESS_TASK="CI verification gate"
 

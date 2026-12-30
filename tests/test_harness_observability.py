@@ -351,7 +351,7 @@ def test_ci_collects_harness_traces_and_render_configures_production_otlp():
     assert "actions/upload-artifact@v4" in ci
     assert ".harness/traces/latest.json" in ci
     assert "if: always()" in ci
-    assert "secrets.OTEL_EXPORTER_OTLP_ENDPOINT" in ci
+    assert "vars.OTEL_EXPORTER_OTLP_ENDPOINT" in ci
     assert "secrets.OTEL_EXPORTER_OTLP_HEADERS" in ci
 
     render = (REPO_ROOT / "render.yaml").read_text(encoding="utf-8")
