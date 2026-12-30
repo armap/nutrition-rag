@@ -1,5 +1,7 @@
 import json
+import shlex
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -10,8 +12,9 @@ from harness.trace import HarnessTrace, redact
 from harness.verify import run_command, run_session
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-PASS = ".venv/bin/python -c \"print('ok')\""
-FAIL = ".venv/bin/python -c \"import sys; sys.exit(3)\""
+PYTHON_CMD = shlex.quote(sys.executable)
+PASS = f"{PYTHON_CMD} -c \"print('ok')\""
+FAIL = f"{PYTHON_CMD} -c \"import sys; sys.exit(3)\""
 
 
 @pytest.fixture
@@ -156,7 +159,7 @@ def test_failed_verification_records_error_type_and_does_not_swallow(otel_export
 def test_run_command_redacts_output_and_handles_timeout(monkeypatch):
     result = run_command(
         "secret",
-        ".venv/bin/python -c \"print('AUTH_SECRET=supersecret')\"",
+        f"{PYTHON_CMD} -c \"print('AUTH_SECRET=supersecret')\"",
         cwd=REPO_ROOT,
     )
     assert result.exit_code == 0
