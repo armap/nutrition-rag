@@ -14,5 +14,53 @@
     ],
     "answer": "El marc propi indica fermentar amb grans de kefir a temperatura ambient durant 18-24 hores i refrigerar després.",
     "ground_truth": "Fermentar amb grans de kefir a temperatura ambient 18-24 hores i refrigerar després."
+  },
+  {
+    "question": "Com s'han de separar els macro-nutrients per evitar la resistència a la insulina?",
+    "contexts": [
+      "Marc nutricional del propietari: per evitar el pantà metabòlic i la resistència a la insulina cal separar i no barrejar certs macro-nutrients en un mateix àpat, agrupant-los segons la seva compatibilitat digestiva i metabòlica."
+    ],
+    "answer": "Segons el marc propi, cal separar i no barrejar certs macro-nutrients en un mateix àpat, agrupant-los per compatibilitat digestiva i metabòlica per evitar el pantà metabòlic i la resistència a la insulina.",
+    "ground_truth": "Cal separar i no barrejar certs macro-nutrients en un mateix àpat per evitar el pantà metabòlic i la resistència a la insulina."
+  },
+  {
+    "question": "Quins greixos són saludables segons el marc?",
+    "contexts": [
+      "Marc nutricional del propietari: prioritza greixos naturals com els saturats d'origen animal i l'oli d'oliva verge; evita greixos ultraprocessats i olis vegetals rics en omega-6."
+    ],
+    "answer": "El marc prioritza greixos naturals com els saturats d'origen animal i l'oli d'oliva verge, i evita greixos ultraprocessats i olis vegetals rics en omega-6.",
+    "ground_truth": "Prioritza greixos naturals com saturats d'origen animal i oli d'oliva verge; evita ultraprocessats i olis rics en omega-6."
+  },
+  {
+    "question": "Per què cal limitar la fibra vegetal?",
+    "contexts": [
+      "Marc nutricional del propietari: la fibra vegetal en excés pot irritar el sistema digestiu i dificultar l'absorció de nutrients; cal limitar-ne la quantitat segons la tolerància."
+    ],
+    "answer": "El marc indica que l'excés de fibra vegetal pot irritar el sistema digestiu i dificultar l'absorció de nutrients, per això cal limitar-la segons la tolerància.",
+    "ground_truth": "L'excés de fibra vegetal pot irritar el sistema digestiu i dificultar l'absorció de nutrients; cal limitar-la."
+  },
+  {
+    "question": "Com s'ha de cuinar la carn per fer-la més saludable?",
+    "contexts": [
+      "Marc nutricional del propietari: la carn s'ha de cuinar a foc suau o temperatura moderada evitant cremar-la, per reduir compostos tòxics i preservar nutrients."
+    ],
+    "answer": "Segons el marc, cal cuinar la carn a foc suau o temperatura moderada evitant cremar-la per reduir compostos tòxics i preservar nutrients.",
+    "ground_truth": "Cuinar la carn a foc suau o temperatura moderada evitant cremar-la per reduir compostos tòxics i preservar nutrients."
+  },
+  {
+    "question": "Quanta sal cal consumir?",
+    "contexts": [
+      "Marc nutricional del propietari: la quantitat de sal natural depèn de la quantitat de plantes i carbohidrats de la dieta; cal ajustar-la a les necessitats individuals."
+    ],
+    "answer": "El marc indica que la quantitat de sal natural s'ha d'ajustar segons la quantitat de plantes i carbohidrats de la dieta i les necessitats individuals.",
+    "ground_truth": "La sal natural s'ajusta segons la quantitat de plantes i carbohidrats de la dieta i les necessitats individuals."
+  },
+  {
+    "question": "És recomanable prendre complements nutricionals de manera general?",
+    "contexts": [
+      "Marc nutricional del propietari: els complements nutricionals i l'excés de nutrients poden ser perjudicials; és preferible obtenir nutrients d'aliments reals i complets."
+    ],
+    "answer": "Segons el marc, els complements i l'excés de nutrients poden ser perjudicials, i és preferible obtenir nutrients d'aliments reals i complets.",
+    "ground_truth": "Els complements nutricionals i l'excés de nutrients poden ser perjudicials; és preferible obtenir nutrients d'aliments reals."
   }
 ]

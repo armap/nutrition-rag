@@ -2,7 +2,7 @@
 PYTHON ?= $(shell if [ -x .venv/bin/python ]; then echo .venv/bin/python; else echo python; fi)
 NPM ?= npm
 
-.PHONY: setup dev dev-backend dev-frontend db-up db-migrate check test backend-test frontend-test typecheck lint build harness-trace
+.PHONY: setup dev dev-backend dev-frontend db-up db-migrate check test backend-test frontend-test typecheck lint build harness-trace eval
 
 # Idempotent from-scratch bootstrap. Safe to re-run; never overwrites .env.
 setup:
@@ -65,6 +65,10 @@ lint:
 # Production frontend build (includes the Vite production compilation).
 build:
 	$(NPM) --prefix frontend run build
+
+# Offline RAG evaluation with Ragas (requires .[eval] and LLM env vars; never in request path).
+eval:
+	$(PYTHON) -m evals.evaluate_rag --dataset evals/dataset.json --output evals/results.json
 
 # Run the verification gate inside a traced harness session (runtime + process observability).
 # Local trace JSON and bottleneck report are written under .harness/ (gitignored).
