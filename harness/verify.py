@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import shlex
 import subprocess
 import sys
@@ -46,6 +47,17 @@ class VerificationResult:
         }
 
 
+def _verification_env() -> dict[str, str]:
+    """Build an isolated child environment without harness OTel configuration.
+
+    CI exports OTEL_* variables so the harness emits session/task/verification
+    spans. Verification commands (e.g. ``make test``) must not inherit them:
+    they would attach app/test spans to the harness service/collector and make
+    deterministic tests depend on the caller's telemetry configuration.
+    """
+    return {key: value for key, value in os.environ.items() if not key.startswith("OTEL_")}
+
+
 def run_command(
     step: str,
     command: str,
@@ -57,12 +69,13 @@ def run_command(
     """Execute a verification command, capturing deterministic signal only."""
     import time
 
+    child_env = _verification_env() if env is None else env
     started = time.time()
     try:
         proc = subprocess.run(
             shlex.split(command),
             cwd=cwd,
-            env=env,
+            env=child_env,
             capture_output=True,
             text=True,
             timeout=timeout,
