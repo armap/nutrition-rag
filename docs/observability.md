@@ -176,8 +176,10 @@ short-lived CLI/CI process exits, so `BatchSpanProcessor` spans are not lost on 
 
 - `evals/` directory: curated Catalan question dataset + ground-truth framework context/answer,
   `evaluate_rag.py` runner using Ragas metrics `faithfulness`, `context_precision`,
-  `context_recall`, `response_relevancy`.
-- Runs offline/CI only (LLM-as-a-judge adds latency/cost); optional `[eval]` dependency group.
+  `context_recall`, `answer_relevancy` (Ragas's `response_relevancy`).
+- Runs offline/CI only (LLM-as-a-judge adds latency/cost); optional `[eval]` dependency group
+  (`pip install -e '.[eval]'`) and `make eval` target; needs the same LLM judge credentials as
+  the app (`.env` is loaded automatically) and writes `evals/results.json` (gitignored).
 - `faithfulness` is the primary guard for the no-fabricated-citations requirement.
 
 ## Harness-level observability (runtime + process)
