@@ -174,13 +174,21 @@ short-lived CLI/CI process exits, so `BatchSpanProcessor` spans are not lost on 
 
 ## Ragas (offline evaluation)
 
-- `evals/` directory: curated Catalan question dataset + ground-truth framework context/answer,
-  `evaluate_rag.py` runner using Ragas metrics `faithfulness`, `context_precision`,
-  `context_recall`, `answer_relevancy` (Ragas's `response_relevancy`).
-- Runs offline/CI only (LLM-as-a-judge adds latency/cost); optional `[eval]` dependency group
-  (`pip install -e '.[eval]'`) and `make eval` target; needs the same LLM judge credentials as
-  the app (`.env` is loaded automatically) and writes `evals/results.json` (gitignored).
-- `faithfulness` is the primary guard for the no-fabricated-citations requirement.
+- `evals/` directory: `dataset.json` holds only curated Catalan `question` + `ground_truth`
+  (verified against the owner Google Doc). `evaluate_rag.py` executes the real application
+  pipeline per question (`retrieve_all_framework_chunks` + `synthesize_answer`, matching
+  `POST /api/public/chat`) to capture the actual retrieved `contexts` and generated `answer`,
+  then scores them with Ragas metrics `faithfulness`, `context_precision`, `context_recall`,
+  and `answer_relevancy`. Pre-defined `contexts`/`answer` fields are rejected.
+- Runs offline only (LLM-as-a-judge adds latency/cost; never in the request path); optional
+  `[eval]` dependency group (`pip install -e '.[eval]'`) and `make eval` target. Requires a
+  populated framework database (`DATABASE_URL`, overridable via `--db-url`) and the app's LLM
+  credentials (`.env` is loaded automatically); optional `--limit`, `--language`, `--db-url`.
+  Writes `evals/results.json` (gitignored) with scores and per-question retrieval/generation
+  diagnostics (`documents_retrieved`, `generation_status`).
+- `faithfulness` is the primary guard for the no-fabricated-citations requirement. Ragas
+  metrics do not verify framework-vs-research source boundaries; keep `ground_truth` aligned
+  with the owner Google Doc and add no-evidence cases to test the "don't fabricate" invariant.
 
 ## Harness-level observability (runtime + process)
 
