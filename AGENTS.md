@@ -52,6 +52,9 @@ A fresh session can operate this repository from the files here alone.
 1. Read `AGENTS.md`, `PROGRESS.md`, and `DECISIONS.md`.
 2. Read `docs/architecture.md` and the detailed contracts relevant to the task.
 3. Inspect the current branch, recent commits, working-tree state, and relevant implementation/tests.
+   Run `git fetch --prune` and clean up local branches whose remote counterpart was deleted
+   (`git branch -vv` shows `[origin/...: gone]`): switch off them, confirm their commits are merged
+   into the upstream, and delete with `git branch -d` (ask before `-D` on unmerged work).
 4. Run `make check` to establish the starting verification state. If it fails, record the baseline failures and distinguish them from regressions caused by the task.
 5. Resume from `PROGRESS.md`'s **Next session** section; reconcile it with the actual Git and code state before acting.
 6. For substantial work, define a short plan: scope, owned files, dependencies, checks, and documentation/state updates.
