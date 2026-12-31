@@ -1,4 +1,5 @@
 import json
+import os
 import shlex
 import subprocess
 import sys
@@ -8,7 +9,7 @@ import pytest
 
 from harness.artifacts import CONTRACT, RUBRIC, load_artifact
 from harness.bottlenecks import analyze_app_spans, analyze_trace, format_report
-from harness.trace import HarnessTrace, redact
+from harness.trace import HARNESS_SERVICE, HarnessTrace, redact
 from harness.verify import run_command, run_session
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -154,6 +155,42 @@ def test_failed_verification_records_error_type_and_does_not_swallow(otel_export
     task_span = next(s for s in otel_exporter.get_finished_spans() if s.name == "harness.task")
     assert task_span.status.status_code == StatusCode.ERROR
     assert task_span.attributes["error.type"] == "RuntimeError"
+
+
+def test_verification_subprocess_ignores_harness_otel_env(monkeypatch):
+    """CI's harness OTEL_* env must not leak into verification commands."""
+    for key, value in {
+        "OTEL_ENABLED": "true",
+        "OTEL_SERVICE_NAME": HARNESS_SERVICE,
+        "OTEL_EXPORTER_OTLP_PROTOCOL": "http/protobuf",
+        "OTEL_EXPORTER_OTLP_ENDPOINT": "http://localhost:4318",
+        "OTEL_EXPORTER_OTLP_HEADERS": "Authorization=Bearer ci-secret",
+        "NUTRITION_RAG_TEST_ENV": "preserved",
+    }.items():
+        monkeypatch.setenv(key, value)
+
+    script = (
+        "import os; "
+        "assert not any(k.startswith('OTEL_') for k in os.environ), 'OTEL leaked into verification'; "
+        "assert os.environ.get('NUTRITION_RAG_TEST_ENV') == 'preserved'"
+    )
+    result = run_command("env", f"{PYTHON_CMD} -c {shlex.quote(script)}", cwd=REPO_ROOT)
+    assert result.exit_code == 0, result.stdout_tail + result.stderr_tail
+
+
+def test_init_harness_otel_does_not_mutate_environment(monkeypatch):
+    import harness.trace as trace_module
+
+    monkeypatch.delenv("OTEL_SERVICE_NAME", raising=False)
+    calls: list[tuple[str | None, str | None]] = []
+    monkeypatch.setattr(
+        trace_module,
+        "init_otel",
+        lambda app, service_name, *, exporter=None: calls.append((app, service_name)) or True,
+    )
+    assert trace_module.init_harness_otel() is True
+    assert calls == [(None, HARNESS_SERVICE)]
+    assert "OTEL_SERVICE_NAME" not in os.environ
 
 
 def test_run_command_redacts_output_and_handles_timeout(monkeypatch):

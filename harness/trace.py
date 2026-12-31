@@ -39,8 +39,9 @@ _SECRET_PATTERN = re.compile(
 
 def init_harness_otel(*, exporter: Any = None) -> bool:
     """Initialize OTel for the harness process with a harness-specific service.name."""
-    os.environ.setdefault("OTEL_SERVICE_NAME", HARNESS_SERVICE)
-    return init_otel(None, os.environ["OTEL_SERVICE_NAME"], exporter=exporter)
+    # Do not write OTEL_SERVICE_NAME into os.environ: harness telemetry settings
+    # would otherwise leak into verification subprocesses spawned by run_command.
+    return init_otel(None, os.environ.get("OTEL_SERVICE_NAME") or HARNESS_SERVICE, exporter=exporter)
 
 
 def current_service_name() -> str:
