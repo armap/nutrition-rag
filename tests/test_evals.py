@@ -6,7 +6,15 @@ from types import SimpleNamespace
 
 import pytest
 
-from evals.evaluate_rag import _load_dataset, _summarize_scores, capture_app_records
+from evals.evaluate_rag import (
+    _langsmith_question_inputs,
+    _langsmith_question_outputs,
+    _load_dataset,
+    _summarize_scores,
+    capture_app_records,
+    classify_failure_stage,
+    ground_truth_context_overlap,
+)
 
 
 def test_curated_dataset_is_valid():
@@ -73,3 +81,70 @@ def test_summarize_scores_ignores_non_finite_values():
         ]
     )
     assert scores == {"faithfulness": 0.75, "answer_relevancy": 0.8}
+
+
+def test_ground_truth_context_overlap_handles_accents_and_missing_data():
+    row = {
+        "reference": "Fermentar amb grans de kefir i refrigerar després",
+        "retrieved_contexts": ["Barrejar la llet amb nòduls de kefir i refrigerar."],
+    }
+    assert 0 < ground_truth_context_overlap(row) < 1
+    assert ground_truth_context_overlap({"reference": "", "contexts": []}) is None
+
+
+def test_classify_failure_stage_distinguishes_retrieval_evidence_and_generation():
+    diag = {"documents_retrieved": 2, "generation_status": "ok"}
+    good = {
+        "contexts": ["proteïna depèn del pes i activitat"],
+        "reference": "La proteïna depèn del pes i l'activitat",
+        "faithfulness": 1.0,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "answer_relevancy": 0.9,
+    }
+    assert classify_failure_stage(good, diag)["stage"] == "ok"
+
+    retrieval = {**good, "context_recall": 0.0}
+    assert classify_failure_stage(retrieval, diag)["stage"] == "retrieval"
+    assert classify_failure_stage(good, {"documents_retrieved": 0, "generation_status": "no_evidence"})["stage"] == "retrieval"
+
+    incomplete = {**good, "context_recall": 0.75}
+    result = classify_failure_stage(incomplete, diag)
+    assert result["stage"] == "incomplete_evidence"
+    assert any("context_recall" in reason for reason in result["reasons"])
+
+    generation = {**good, "faithfulness": 0.4, "answer_relevancy": 0.5}
+    assert classify_failure_stage(generation, diag)["stage"] == "answer_generation"
+
+    # Judge scores are averages of float verdicts; tiny rounding error is not a failure.
+    borderline = {**good, "context_precision": 0.699999999965}
+    assert classify_failure_stage(borderline, diag)["stage"] == "ok"
+
+    # Fallback overlap signal when the judge metric is unavailable (e.g. timeout).
+    missing_metric = {k: v for k, v in good.items() if k != "context_recall"}
+    assert classify_failure_stage(missing_metric, diag)["stage"] == "ok"
+    assert classify_failure_stage({**missing_metric, "contexts": ["altre tema"]}, diag)["stage"] == "retrieval"
+
+
+def test_langsmith_payload_respects_content_opt_in():
+    row = {
+        "question": "Quina proteïna?",
+        "contexts": ["Context del marc"],
+        "answer": "Resposta",
+        "ground_truth": "Referència",
+    }
+    score = {"faithfulness": 1.0, "context_precision": None, "context_recall": 1.0, "answer_relevancy": 0.8}
+    failure = {"stage": "ok", "reasons": [], "ground_truth_context_overlap": 0.9}
+
+    hidden_inputs = _langsmith_question_inputs(row, include_content=False)
+    assert "question" not in hidden_inputs and "contexts" not in hidden_inputs
+    assert hidden_inputs["contexts_count"] == 1
+    assert _langsmith_question_inputs(row, include_content=True)["question"] == row["question"]
+
+    hidden_outputs = _langsmith_question_outputs(row, score, failure, include_content=False)
+    assert "answer" not in hidden_outputs and "ground_truth" not in hidden_outputs
+    assert hidden_outputs["failure"] == failure
+    full_outputs = _langsmith_question_outputs(row, score, failure, include_content=True)
+    assert full_outputs["answer"] == "Resposta"
+    assert full_outputs["ground_truth"] == "Referència"
+    assert full_outputs["scores"]["faithfulness"] == 1.0

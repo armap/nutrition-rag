@@ -5,7 +5,7 @@
   },
   {
     "question": "Com fermento el kefir de llet de forma òptima?",
-    "ground_truth": "Fermentar amb grans de kefir a temperatura ambient 18-24 hores i refrigerar després."
+    "ground_truth": "Fermentar la llet sencera amb nòduls (grans) de kefir o amb kefir ja fermentat a 20-45 °C durant almenys 24 hores (24-48 h), fora de la nevera; evitar la llet UHT."
   },
   {
     "question": "Com s'han de separar els macro-nutrients per evitar la resistència a la insulina?",

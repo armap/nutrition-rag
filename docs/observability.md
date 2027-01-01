@@ -185,10 +185,69 @@ short-lived CLI/CI process exits, so `BatchSpanProcessor` spans are not lost on 
   populated framework database (`DATABASE_URL`, overridable via `--db-url`) and the app's LLM
   credentials (`.env` is loaded automatically); optional `--limit`, `--language`, `--db-url`.
   Writes `evals/results.json` (gitignored) with scores and per-question retrieval/generation
-  diagnostics (`documents_retrieved`, `generation_status`).
+  diagnostics (`documents_retrieved`, `generation_status`, `failure`).
 - `faithfulness` is the primary guard for the no-fabricated-citations requirement. Ragas
   metrics do not verify framework-vs-research source boundaries; keep `ground_truth` aligned
   with the owner Google Doc and add no-evidence cases to test the "don't fabricate" invariant.
+- `TopKContextPrecision.build()` limits `context_precision` to the first
+  `EVAL_CONTEXT_PRECISION_TOP_K` (default 10) relevance-ranked chunks. Public chat retrieves
+  *all* framework chunks (94 today), and Ragas judges every context separately, which caused
+  repeated 120s job timeouts. All retrieved contexts still go to synthesis, `faithfulness`,
+  `context_recall`, and LangSmith traces; `RunConfig(max_workers=1, timeout=240)` serializes
+  judging to avoid provider rate limits.
+
+### LangSmith ↔ Ragas failure diagnosis
+
+When `LANGSMITH_TRACING=true` and `LANGSMITH_API_KEY` are set, `evals/evaluate_rag.py` creates
+one parent `ragas_evaluation` run with one `ragas_question_N` child per question, so individual
+failures can be inspected in the LangSmith UI alongside the real application inputs and outputs:
+
+- Child `inputs`: `question` and `contexts` (or `question_hidden` + `contexts_count` by default).
+- Child `outputs`: `scores` (`faithfulness`, `context_precision`, `context_recall`,
+  `answer_relevancy`), `failure` (`stage`, `reasons`, `ground_truth_context_overlap`), plus
+  `answer` and `ground_truth` when content is included.
+- Child `metadata`: `language`, `documents_retrieved`, `generation_status`, `answer_chars`,
+  `evaluation_index`, `failure_stage`, `failure_reasons`, `ground_truth_context_overlap`.
+- Parent `outputs`: `summary`, `num_questions`, `failure_counts` by stage.
+
+**Privacy:** `LANGSMITH_HIDE_INPUTS=true` / `LANGSMITH_HIDE_OUTPUTS=true` remain the defaults.
+Raw questions, retrieved chunks, answers, and ground truth are uploaded **only** with
+`--langsmith-content` or `LANGSMITH_EVAL_INCLUDE_CONTENT=true`; otherwise safe counts/scores
+and failure classification are uploaded with the raw content omitted. The LangSmith 0.18
+client scrubs `inputs`/`outputs` under the hide flags, so the evaluator uses `RunTree` with
+`extra={"metadata": ...}` and `patch(exclude_inputs=False)` to honor the opt-in explicitly.
+
+Failure stages (`FAILURE_THRESHOLDS` in `evals/evaluate_rag.py`, deterministic, with a `1e-6`
+tolerance for judge float noise), in priority order:
+
+| Stage | Meaning | Signals |
+|---|---|---|
+| `retrieval` | No relevant evidence was returned | 0 documents, `generation_status="no_evidence"`, `context_recall < 0.50`, or (if the judge metric timed out) `ground_truth_context_overlap < 0.30` |
+| `incomplete_evidence` | Some evidence retrieved, but missing or noisy | `context_recall < 0.90`, `context_precision < 0.70`, or (fallback) `ground_truth_context_overlap < 0.80` |
+| `answer_generation` | Evidence sufficient, answer failed | `faithfulness < 0.90`, `answer_relevancy < 0.70`, `generation_status` in `{fallback, empty_answer}` |
+| `ok` | No threshold breached | — |
+
+`ground_truth_context_overlap` is a deterministic fraction of ground-truth content words found
+in retrieved contexts; it is recorded on every question and acts as a fallback when a judge
+metric is unavailable. If `context_recall` is low while overlap is high, suspect a stale or
+incorrect `ground_truth` in `evals/dataset.json` before treating it as a retrieval bug.
+
+Examples:
+
+```bash
+# Safe metadata/scores only (respects LANGSMITH_HIDE_INPUTS/OUTPUTS)
+make eval
+
+# Full per-question content in LangSmith for failure inspection
+LANGSMITH_EVAL_INCLUDE_CONTENT=true make eval
+# or: .venv/bin/python -m evals.evaluate_rag --limit 1 --langsmith-content
+```
+
+For a genuinely read-only framework DB connection, use a Postgres role created via SQL
+(`CREATE ROLE ... LOGIN PASSWORD ...`, granted `pg_read_all_data` and
+`default_transaction_read_only=on`). Neon-created console roles are members of
+`neon_superuser` and cannot be restricted to read-only by revoking table privileges, because
+`neon_superuser` membership cannot be revoked by `neondb_owner`.
 
 ## Harness-level observability (runtime + process)
 
