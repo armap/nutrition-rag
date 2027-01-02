@@ -233,7 +233,7 @@ const sb=$('#switchExtendedBtn');if(sb)sb.dataset.ui=currentView==='summary'?'go
 build(DATASETS[currentView]||DATASETS.explanation);
 if(currentView==='summary')$$('#toc > li.n2, #toc > li.n3').forEach(li=>li.remove())}
 if('serviceWorker' in navigator){let swReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(swReloaded)return;try{if(sessionStorage.getItem('sw-reload-v13'))return;sessionStorage.setItem('sw-reload-v13','1')}catch(e){}swReloaded=true;location.reload()})}
-async function boot(){try{const [er,sr]=await Promise.all([fetch('content/content.json',{cache:'no-cache'}),fetch('content/summary.json?v=17',{cache:'no-cache'})]);
+async function boot(){try{const [er,sr]=await Promise.all([fetch('content/content.json',{cache:'no-cache'}),fetch('content/summary.json?v=18',{cache:'no-cache'})]);
 if(!er.ok)throw 0;DATASETS.explanation=await er.json();DATASETS.summary=sr.ok?await sr.json():{sections:[]}}
 catch(e){$('main').insertAdjacentHTML('beforeend','<p style="padding:1rem">Could not load the content.</p>');return}
 renderView();start()}

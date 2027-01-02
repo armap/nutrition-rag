@@ -215,9 +215,9 @@
     },
     {
       "icon": "🥩",
-      "title_ca": "Equilibrar macronutrient proteïna",
-      "title_es": "Equilibrar macronutriente proteína",
-      "title_en": "Balance the protein macronutrient",
+      "title_ca": "Equilibrar macronutrients proteïna/col·làgen",
+      "title_es": "Equilibrar macronutrientes proteína/colágeno",
+      "title_en": "Balance the protein/collagen macronutrients",
       "blocks": [
         {
           "kind": "p",
