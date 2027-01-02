@@ -151,26 +151,13 @@
     var subtitle = subtitleFor(btn);
     var arrowSentence = firstArrowSentenceFor(btn, l);
 
-    var prefix = '';
-    if (sectionTitle) {
-      prefix += sectionTitle;
-      if (subtitle) {
-        prefix += '. ' + subtitle + '. ';
-      } else {
-        prefix += '. ';
-      }
-    } else if (subtitle) {
-      prefix += subtitle + '. ';
-    }
-    if (arrowSentence) {
-      // Avoid double period if arrowSentence already ends with punctuation
-      var trimmed = arrowSentence.trim();
-      if (trimmed.match(/[.!?]$/)) {
-        prefix += trimmed + ' ';
-      } else {
-        prefix += trimmed + '. ';
-      }
-    }
+    var lines = [];
+    if (sectionTitle) lines.push(sectionTitle);
+    if (subtitle) lines.push(subtitle);
+    if (arrowSentence) lines.push(arrowSentence.trim());
+
+    var prefix = lines.join('\n');
+    if (prefix) prefix += '\n';
 
     var baseQuestion = buildWhyQuestion(statement, l);
     return prefix + baseQuestion;
