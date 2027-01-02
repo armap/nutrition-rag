@@ -1,4 +1,6 @@
-const CACHE_NAME = "optimal-nutrition-shell-v12";
+const CACHE_NAME = "optimal-nutrition-page-v13";
+const LEGACY_CACHE_PREFIX = "optimal-nutrition-shell-";
+const OWN_CACHE_PREFIX = "optimal-nutrition-page-";
 const BASE_URL = new URL("./", self.location.href);
 const APP_FILES = [
   "./",
@@ -23,7 +25,8 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(keys
-        .filter((key) => key.startsWith("optimal-nutrition-shell-") && key !== CACHE_NAME)
+        .filter((key) => key.startsWith(LEGACY_CACHE_PREFIX)
+          || (key.startsWith(OWN_CACHE_PREFIX) && key !== CACHE_NAME))
         .map((key) => caches.delete(key))))
       .then(() => self.clients.claim())
   );
@@ -35,7 +38,7 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
 
   const isNavigation = request.mode === "navigate";
-  const isContent = url.pathname.endsWith("/content/content.json");
+  const isContent = url.pathname.includes("/content/") && url.pathname.endsWith(".json");
 
   if (isNavigation || isContent) {
     event.respondWith(
