@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
+import { useCallback, useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
 import { api } from './api'
 import { PREDEFINED_QUESTIONS } from './predefinedQuestions'
 import './ChatWidget.css'
@@ -18,6 +18,14 @@ const THINKING: Record<WidgetLang, string> = {
 }
 
 const LANG_MESSAGE_TYPE = 'nutrition-lang'
+const ASK_MESSAGE_TYPE = 'nutrition-ask'
+const READY_MESSAGE_TYPE = 'nutrition-widget-ready'
+
+const ERROR_TEXT: Record<WidgetLang, string> = {
+  ca: "No s'ha pogut obtenir la resposta. Torna-ho a provar.",
+  es: 'No se ha podido obtener la respuesta. Inténtalo de nuevo.',
+  en: 'Could not get an answer. Please try again.',
+}
 
 type WidgetMessage = {
   id: string
@@ -44,30 +52,29 @@ export function ChatWidget({ initialLang = 'ca' }: Props) {
   const [input, setInput] = useState('')
   const [sending, setSending] = useState(false)
   const conversationIdRef = useRef<string | null>(null)
+  const langRef = useRef<WidgetLang>(initialLang)
+  const inFlightRef = useRef(0)
+  const messagesRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    function handleMessage(event: MessageEvent) {
-      if (event.origin !== window.location.origin) return
-      if (event.data?.type !== LANG_MESSAGE_TYPE) return
-      if (isWidgetLang(event.data.lang)) setLang(event.data.lang)
-    }
-    window.addEventListener('message', handleMessage)
-    return () => window.removeEventListener('message', handleMessage)
-  }, [])
+    langRef.current = lang
+  }, [lang])
 
-  async function sendQuestion(question: string) {
+  const sendQuestion = useCallback(async (question: string, languageOverride?: WidgetLang) => {
     const trimmed = question.trim()
-    if (!trimmed || sending) return
+    if (!trimmed) return
+    const targetLang = languageOverride ?? langRef.current
 
     setMessages((prev) => [...prev, { id: makeId(), role: 'user', content: trimmed }])
     setInput('')
+    inFlightRef.current += 1
     setSending(true)
 
     try {
       const data = await api.publicChat({
         question: trimmed,
         conversation_id: conversationIdRef.current,
-        language: lang,
+        language: targetLang,
       })
       if (data.conversation_id) conversationIdRef.current = data.conversation_id
       setMessages((prev) => [
@@ -75,21 +82,52 @@ export function ChatWidget({ initialLang = 'ca' }: Props) {
         { id: makeId(), role: 'assistant', content: data.answer },
       ])
     } catch {
-      setInput(trimmed)
+      setMessages((prev) => [
+        ...prev,
+        { id: makeId(), role: 'assistant', content: ERROR_TEXT[targetLang] },
+      ])
     } finally {
-      setSending(false)
+      inFlightRef.current -= 1
+      if (inFlightRef.current === 0) setSending(false)
     }
-  }
+  }, [])
+
+  useEffect(() => {
+    function handleMessage(event: MessageEvent) {
+      if (event.origin !== window.location.origin) return
+      if (event.data?.type === LANG_MESSAGE_TYPE) {
+        if (isWidgetLang(event.data.lang)) setLang(event.data.lang)
+        return
+      }
+      if (event.data?.type === ASK_MESSAGE_TYPE) {
+        const msgLang = isWidgetLang(event.data.lang) ? event.data.lang : undefined
+        if (msgLang) setLang(msgLang)
+        if (typeof event.data.question === 'string') {
+          void sendQuestion(event.data.question, msgLang)
+        }
+      }
+    }
+    window.addEventListener('message', handleMessage)
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: READY_MESSAGE_TYPE }, window.location.origin)
+    }
+    return () => window.removeEventListener('message', handleMessage)
+  }, [sendQuestion])
+
+  useEffect(() => {
+    const el = messagesRef.current
+    if (el) el.scrollTop = el.scrollHeight
+  }, [messages, sending])
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault()
-    void sendQuestion(input)
+    if (!sending) void sendQuestion(input)
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
     if (event.key === 'Enter' && !event.shiftKey) {
       event.preventDefault()
-      void sendQuestion(input)
+      if (!sending) void sendQuestion(input)
     }
   }
 
@@ -101,7 +139,7 @@ export function ChatWidget({ initialLang = 'ca' }: Props) {
         <h1 className="chat-widget-title">{TITLES[lang]}</h1>
       </header>
 
-      <div className="chat-widget-messages" role="log" aria-live="polite">
+      <div className="chat-widget-messages" role="log" aria-live="polite" ref={messagesRef}>
         {messages.map((message) => (
           <div key={message.id} className={`chat-widget-message ${message.role}`}>
             {message.content}
