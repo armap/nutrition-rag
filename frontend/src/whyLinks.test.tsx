@@ -31,7 +31,16 @@ function setupStaticPage(lang: string, mainHtml: string): StaticHarness {
   doc.close()
   doc.documentElement.lang = lang
   doc.body.innerHTML = `
-    <main>${mainHtml}</main>
+    <main>
+      <details class="sec" id="sec-2">
+        <summary data-h="1"><span class="ttl">2. Avoid or reduce macronutrients in artificially high and harmful proportions</span></summary>
+        <div class="sec-body">
+          <h2>Fat (oils) Omega-6</h2>
+          <p>→ Main cause of overweight and health problems.</p>
+          ${mainHtml}
+        </div>
+      </details>
+    </main>
     <div class="ai-chat-window" id="aiChatWindow" hidden>
       <iframe id="aiChatFrame" title="Nutritional AI Assistant" src="/?widget=1&amp;lang=${lang}"></iframe>
     </div>
@@ -92,7 +101,7 @@ describe('Summary Why links -> AI assistant bridge (ui-toggle.js)', () => {
     while (harnesses.length) harnesses.pop()!.cleanup()
   })
 
-  it('opens the AI window and asks in Catalan why the olive oil statement is true once ready', () => {
+  it('opens the AI window and asks in Catalan with section context once ready', () => {
     const h = make(
       'ca',
       '<p>Evitar oli d’oliva que no sigui “verge extra”, té menys omega-6 però està molt oxidat. <strong><button type="button" class="why-btn">→ Perquè?</button></strong></p>',
@@ -112,11 +121,11 @@ describe('Summary Why links -> AI assistant bridge (ui-toggle.js)', () => {
       type: 'nutrition-ask',
       lang: 'ca',
       question:
-        'Evitar oli d’oliva que no sigui “verge extra”, té menys omega-6 però està molt oxidat. → Perquè?',
+        'Avoid or reduce macronutrients in artificially high and harmful proportions. Fat (oils) Omega-6, → Main cause of overweight and health problems. Evitar oli d’oliva que no sigui “verge extra”, té menys omega-6 però està molt oxidat. → Perquè?',
     })
   })
 
-  it('builds Spanish and English questions in the selected language and handles bold-span suffixes', () => {
+  it('builds Spanish and English questions with section context and handles bold-span suffixes', () => {
     const es = make(
       'es',
       '<p>Evitar el aceite de oliva que no sea “virgen extra”, tiene menos omega-6 pero está muy oxidado. <strong><button type="button" class="why-btn">→ ¿Por qué?</button></strong></p>',
@@ -127,7 +136,7 @@ describe('Summary Why links -> AI assistant bridge (ui-toggle.js)', () => {
       type: 'nutrition-ask',
       lang: 'es',
       question:
-        'Evitar el aceite de oliva que no sea “virgen extra”, tiene menos omega-6 pero está muy oxidado. → ¿Por qué?',
+        'Avoid or reduce macronutrients in artificially high and harmful proportions. Fat (oils) Omega-6, → Main cause of overweight and health problems. Evitar el aceite de oliva que no sea “virgen extra”, tiene menos omega-6 pero está muy oxidado. → ¿Por qué?',
     })
 
     const en = make(
@@ -140,7 +149,7 @@ describe('Summary Why links -> AI assistant bridge (ui-toggle.js)', () => {
       type: 'nutrition-ask',
       lang: 'en',
       question:
-        'Completely avoid artificial additives (preservatives, sweeteners, flavorings, etc) in foods. → Why?',
+        'Avoid or reduce macronutrients in artificially high and harmful proportions. Fat (oils) Omega-6, → Main cause of overweight and health problems. Completely avoid artificial additives (preservatives, sweeteners, flavorings, etc) in foods. → Why?',
     })
   })
 
@@ -176,6 +185,9 @@ describe('Summary Why links -> AI assistant bridge (ui-toggle.js)', () => {
 
     notifyWidgetReady(h)
     expect(askMessages(h)).toHaveLength(1)
+    expect(askMessages(h)[0].data.question).toBe(
+      'Avoid or reduce macronutrients in artificially high and harmful proportions. Fat (oils) Omega-6, → Main cause of overweight and health problems. First statement. → Why?'
+    )
     // Ready sent again (e.g. StrictMode remount) must not re-send already delivered questions.
     notifyWidgetReady(h)
     expect(askMessages(h)).toHaveLength(1)

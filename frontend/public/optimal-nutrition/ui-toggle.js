@@ -75,12 +75,115 @@
     return text;
   }
 
+  // Find the section title from the containing <details class="sec"> summary.
+  function sectionTitleFor(btn) {
+    var sec = btn.closest ? btn.closest('.sec') : null;
+    if (!sec) return '';
+    var summary = sec.querySelector('summary .ttl, summary [data-i]');
+    if (!summary) return '';
+    var t = (summary.textContent || '').trim();
+    // Remove leading "N. " if present (e.g., "2. Avoid...")
+    return t.replace(/^\d+\.\s*/, '');
+  }
+
+  // Find the nearest preceding h2/h3 (subtitle) within the same section.
+  function subtitleFor(btn) {
+    var sec = btn.closest ? btn.closest('.sec') : null;
+    if (!sec) return '';
+    var container = btn.closest('.sec-body');
+    if (!container) return '';
+    var elements = Array.from(container.querySelectorAll('h2, h3, p, li'));
+    var idx = elements.findIndex(function(el) { return el.contains(btn); });
+    if (idx === -1) return '';
+    for (var i = idx - 1; i >= 0; i--) {
+      if (elements[i].tagName === 'H2' || elements[i].tagName === 'H3') {
+        var t = (elements[i].textContent || '').trim();
+        return t;
+      }
+    }
+    return '';
+  }
+
+  // Find the first sentence with "→" prefix in the current subsection (after the last h2/h3).
+  function firstArrowSentenceFor(btn, lang) {
+    var sec = btn.closest ? btn.closest('.sec') : null;
+    if (!sec) return '';
+    var container = btn.closest('.sec-body');
+    if (!container) return '';
+    var elements = Array.from(container.querySelectorAll('h2, h3, p, li'));
+    var idx = elements.findIndex(function(el) { return el.contains(btn); });
+    if (idx === -1) return '';
+    // Find the last h2/h3 before this element (subsection start)
+    var subStart = 0;
+    for (var i = idx - 1; i >= 0; i--) {
+      if (elements[i].tagName === 'H2' || elements[i].tagName === 'H3') {
+        subStart = i + 1;
+        break;
+      }
+    }
+    // Scan forward from subsection start for first element with "→" prefix
+    for (var i = subStart; i <= idx; i++) {
+      var el = elements[i];
+      var text = (el.textContent || '').trim();
+      // Match sentences starting with → (arrow prefix)
+      var match = text.match(/→\s*([^.!?]+[.!?]?)/);
+      if (match) {
+        // Return the full arrow sentence including the arrow
+        return '→ ' + match[1].trim();
+      }
+    }
+    return '';
+  }
+
   function buildWhyQuestion(statement, l) {
     var s = (statement || '').trim();
     if (!s) return '';
     if (l === 'es') return s + ' → ¿Por qué?';
     if (l === 'en') return s + ' → Why?';
     return s + ' → Perquè?';
+  }
+
+  function buildFullWhyQuestion(btn, l) {
+    var statement = statementForWhyButton(btn);
+    if (!statement) return '';
+
+    var sectionTitle = sectionTitleFor(btn);
+    var subtitle = subtitleFor(btn);
+    var arrowSentence = firstArrowSentenceFor(btn, l);
+
+    var prefix = '';
+    if (sectionTitle) {
+      prefix += sectionTitle;
+      if (subtitle) {
+        prefix += '. ' + subtitle;
+        if (arrowSentence) {
+          prefix += ', ';
+        } else {
+          prefix += '. ';
+        }
+      } else {
+        prefix += '. ';
+      }
+    } else if (subtitle) {
+      prefix += subtitle;
+      if (arrowSentence) {
+        prefix += ', ';
+      } else {
+        prefix += '. ';
+      }
+    }
+    if (arrowSentence) {
+      // Avoid double period if arrowSentence already ends with punctuation
+      var trimmed = arrowSentence.trim();
+      if (trimmed.match(/[.!?]$/)) {
+        prefix += trimmed + ' ';
+      } else {
+        prefix += trimmed + '. ';
+      }
+    }
+
+    var baseQuestion = buildWhyQuestion(statement, l);
+    return prefix + baseQuestion;
   }
 
   launcher.addEventListener('click', function (e) {
@@ -104,7 +207,7 @@
     if (!btn) return;
     e.preventDefault();
     var l = currentLang();
-    var question = buildWhyQuestion(statementForWhyButton(btn), l);
+    var question = buildFullWhyQuestion(btn, l);
     if (!question) return;
     lang = l;
     launcher.setAttribute('aria-label', LABELS[lang] || LABELS.en);
