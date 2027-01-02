@@ -137,65 +137,65 @@
         {
           "kind": "li",
           "depth": 1,
-          "ca": "Augmentar micronutrients (**vitamines i minerals**): **→ Perquè?**",
-          "es": "Aumentar micronutrientes (**vitaminas y minerales**): **→ ¿Por qué?**",
-          "en": "Increase micronutrients (**vitamins and minerals**): **→ Why?**"
+          "ca": "Augmentar micronutrients (**vitamines i minerals**):",
+          "es": "Aumentar micronutrientes (**vitaminas y minerales**):",
+          "en": "Increase micronutrients (**vitamins and minerals**):"
         },
         {
           "kind": "li",
           "depth": 2,
-          "ca": "Els aliments **animals** tenen més micronutrients “biodisponibles” que els vegetals.",
-          "es": "Los alimentos **animales** tienen más micronutrientes “biodisponibles” que los vegetales.",
-          "en": "**Animal** foods have more “bioavailable” micronutrients than plant foods."
+          "ca": "Els aliments **animals** tenen més micronutrients “biodisponibles” que els vegetals. **→ Perquè?**",
+          "es": "Los alimentos **animales** tienen más micronutrientes “biodisponibles” que los vegetales. **→ ¿Por qué?**",
+          "en": "**Animal** foods have more “bioavailable” micronutrients than plant foods. **→ Why?**"
         },
         {
           "kind": "li",
           "depth": 2,
-          "ca": "Els aliments **ecològics** també en tenen més que els que no ho són. Però és tanta la diferència com per compensar el preu més car? Potser no sempre, tot depèn, però diuen que la vedella “no eco” ja és suficientment bona i alta en micronutrients.",
-          "es": "Los alimentos **ecológicos** también tienen más que los que no lo son. Pero ¿es tanta la diferencia como para compensar el precio más caro? Quizá no siempre, todo depende, pero dicen que la ternera “no eco” ya es suficientemente buena y alta en micronutrientes.",
-          "en": "**Organic** foods also have more than those that are not. But is the difference big enough to make up for the higher price? Maybe not always, it all depends, but they say that “non-organic” beef is already good enough and high in micronutrients."
+          "ca": "Els aliments **ecològics** també en tenen més que els que no ho són. Però és tanta la diferència com per compensar el preu més car? Potser no sempre, tot depèn, però diuen que la vedella “no eco” ja és suficientment bona i alta en micronutrients. **→ Perquè?**",
+          "es": "Los alimentos **ecológicos** también tienen más que los que no lo son. Pero ¿es tanta la diferencia como para compensar el precio más caro? Quizá no siempre, todo depende, pero dicen que la ternera “no eco” ya es suficientemente buena y alta en micronutrientes. **→ ¿Por qué?**",
+          "en": "**Organic** foods also have more than those that are not. But is the difference big enough to make up for the higher price? Maybe not always, it all depends, but they say that “non-organic” beef is already good enough and high in micronutrients. **→ Why?**"
         },
         {
           "kind": "li",
           "depth": 2,
-          "ca": "Millor **ous** amb gema crua, **làctics** fermentats, **carn de pastura** “assecada o cuinada mig crua a baixa temperatura” (la carn **vermella** de vedella i porc té més vitamines que la **blanca** de pollastre), **peixos** salvatges i petits (sardines, anxoves).",
-          "es": "Mejor **huevos** con yema cruda, **lácteos** fermentados, **carne de pasto** “secada o cocinada a medio hacer a baja temperatura” (la carne **roja** de ternera y cerdo tiene más vitaminas que la **blanca** de pollo), **pescados** salvajes y pequeños (sardinas, anchoas).",
-          "en": "Better **eggs** with raw yolk, fermented **dairy**, **grass-fed meat** “dry-aged or cooked medium-rare at low temperature” (**red** meat from beef and pork has more vitamins than **white** chicken meat), wild and small **fish** (sardines, anchovies)."
+          "ca": "Millor **ous** amb gema crua, **làctics** fermentats, **carn de pastura** “assecada o cuinada mig crua a baixa temperatura” (la carn **vermella** de vedella i porc té més vitamines que la **blanca** de pollastre), **peixos** salvatges i petits (sardines, anxoves). **→ Perquè?**",
+          "es": "Mejor **huevos** con yema cruda, **lácteos** fermentados, **carne de pasto** “secada o cocinada a medio hacer a baja temperatura” (la carne **roja** de ternera y cerdo tiene más vitaminas que la **blanca** de pollo), **pescados** salvajes y pequeños (sardinas, anchoas). **→ ¿Por qué?**",
+          "en": "Better **eggs** with raw yolk, fermented **dairy**, **grass-fed meat** “dry-aged or cooked medium-rare at low temperature” (**red** meat from beef and pork has more vitamins than **white** chicken meat), wild and small **fish** (sardines, anchovies). **→ Why?**"
         },
         {
           "kind": "li",
           "depth": 2,
-          "ca": "Opcional: **òrgans** (fetge, cor) un cop al mes.",
-          "es": "Opcional: **órganos** (hígado, corazón) una vez al mes.",
-          "en": "Optional: **organs** (liver, heart) once a month."
+          "ca": "Opcional: **òrgans** (fetge, cor) un cop al mes. **→ Perquè?**",
+          "es": "Opcional: **órganos** (hígado, corazón) una vez al mes. **→ ¿Por qué?**",
+          "en": "Optional: **organs** (liver, heart) once a month. **→ Why?**"
         },
         {
           "kind": "li",
           "depth": 2,
-          "ca": "**Fruites i tubercles** millor que cereals refinats o verdures difícils de digerir.",
-          "es": "**Frutas y tubérculos** mejor que cereales refinados o verduras difíciles de digerir.",
-          "en": "**Fruits and tubers** rather than refined grains or hard-to-digest vegetables."
+          "ca": "**Fruites i tubercles** millor que cereals refinats o verdures difícils de digerir. **→ Perquè?**",
+          "es": "**Frutas y tubérculos** mejor que cereales refinados o verduras difíciles de digerir. **→ ¿Por qué?**",
+          "en": "**Fruits and tubers** rather than refined grains or hard-to-digest vegetables. **→ Why?**"
         },
         {
           "kind": "li",
           "depth": 2,
-          "ca": "L’**aigua** ha de tenir força **minerals** (millor amb gas), la **sal** ha de ser ecològica.",
-          "es": "El **agua** debe tener bastantes **minerales** (mejor con gas), la **sal** debe ser ecológica.",
-          "en": "**Water** should contain plenty of **minerals** (preferably sparkling), and **salt** should be organic."
+          "ca": "L’**aigua** ha de tenir força **minerals** (millor amb gas), la **sal** ha de ser ecològica. **→ Perquè?**",
+          "es": "El **agua** debe tener bastantes **minerales** (mejor con gas), la **sal** debe ser ecológica. **→ ¿Por qué?**",
+          "en": "**Water** should contain plenty of **minerals** (preferably sparkling), and **salt** should be organic. **→ Why?**"
         },
         {
           "kind": "li",
           "depth": 2,
-          "ca": "Res de proteïna en pols o altres ultraprocessats, buits de vitamines.",
-          "es": "Nada de proteína en polvo u otros ultraprocesados, vacíos de vitaminas.",
-          "en": "No protein powder or other ultra-processed foods, devoid of vitamins."
+          "ca": "Res de proteïna en pols o altres ultraprocessats, buits de vitamines. **→ Perquè?**",
+          "es": "Nada de proteína en polvo u otros ultraprocesados, vacíos de vitaminas. **→ ¿Por qué?**",
+          "en": "No protein powder or other ultra-processed foods, devoid of vitamins. **→ Why?**"
         },
         {
           "kind": "li",
           "depth": 2,
-          "ca": "Evitar suplements de vitamines/minerals artificials, poden provocar desequilibris.",
-          "es": "Evitar suplementos de vitaminas/minerales artificiales, pueden provocar desequilibrios.",
-          "en": "Avoid artificial vitamin/mineral supplements, as they can cause imbalances."
+          "ca": "Evitar suplements de vitamines/minerals artificials, poden provocar desequilibris. **→ Perquè?**",
+          "es": "Evitar suplementos de vitaminas/minerales artificiales, pueden provocar desequilibrios. **→ ¿Por qué?**",
+          "en": "Avoid artificial vitamin/mineral supplements, as they can cause imbalances. **→ Why?**"
         },
         {
           "kind": "li",
@@ -323,23 +323,23 @@
         {
           "kind": "li",
           "depth": 1,
-          "ca": "Els CARBOHIDRATS de FRUCTOSA (sabor dolç: fruita, mel, sucre) NO s’han de barrejar en un mateix àpat amb aquests macronutrients (millor separar-los en àpats diferents):",
-          "es": "Los CARBOHIDRATOS de FRUCTOSA (sabor dulce: fruta, miel, azúcar) NO se deben mezclar en una misma comida con estos macronutrientes (mejor separarlos en comidas diferentes):",
-          "en": "FRUCTOSE CARBOHYDRATES (sweet taste: fruit, honey, sugar) must NOT be mixed in the same meal with these macronutrients (better to separate them into different meals):"
+          "ca": "Els CARBOHIDRATS de FRUCTOSA (sabor dolç: fruita, mel, sucre) NO s’han de barrejar en un mateix àpat amb aquests macronutrients (millor separar-los en àpats diferents): **→ Perquè?**",
+          "es": "Los CARBOHIDRATOS de FRUCTOSA (sabor dulce: fruta, miel, azúcar) NO se deben mezclar en una misma comida con estos macronutrientes (mejor separarlos en comidas diferentes): **→ ¿Por qué?**",
+          "en": "FRUCTOSE CARBOHYDRATES (sweet taste: fruit, honey, sugar) must NOT be mixed in the same meal with these macronutrients (better to separate them into different meals): **→ Why?**"
         },
         {
           "kind": "li",
           "depth": 2,
-          "ca": "GRASSA INSATURADA: fruits secs, llavors (olis vegetals), olives (oli), avocats, grassa de qualsevol animal (que és 50% insaturada i 50% saturada), sobretot de porc, pell de pollastre o gema d’ou (que és més insaturada). **→ Perquè?**",
-          "es": "GRASA INSATURADA: frutos secos, semillas (aceites vegetales), aceitunas (aceite), aguacates, grasa de cualquier animal (que es 50% insaturada y 50% saturada), sobre todo de cerdo, piel de pollo o yema de huevo (que es más insaturada). **→ ¿Por qué?**",
-          "en": "UNSATURATED FAT: nuts, seeds (vegetable oils), olives (oil), avocados, fat from any animal (which is 50% unsaturated and 50% saturated), especially from pork, chicken skin, or egg yolk (which is more unsaturated). **→ Why?**"
+          "ca": "GRASSA INSATURADA: fruits secs, llavors (olis vegetals), olives (oli), avocats, grassa de qualsevol animal (que és 50% insaturada i 50% saturada), sobretot de porc, pell de pollastre o gema d’ou (que és més insaturada).",
+          "es": "GRASA INSATURADA: frutos secos, semillas (aceites vegetales), aceitunas (aceite), aguacates, grasa de cualquier animal (que es 50% insaturada y 50% saturada), sobre todo de cerdo, piel de pollo o yema de huevo (que es más insaturada).",
+          "en": "UNSATURATED FAT: nuts, seeds (vegetable oils), olives (oil), avocados, fat from any animal (which is 50% unsaturated and 50% saturated), especially from pork, chicken skin, or egg yolk (which is more unsaturated)."
         },
         {
           "kind": "li",
           "depth": 2,
-          "ca": "Excés de PROTEÏNA ANIMAL com carn, peix i ous. **→ Perquè?**",
-          "es": "Exceso de PROTEÍNA ANIMAL como carne, pescado y huevos. **→ ¿Por qué?**",
-          "en": "Excess ANIMAL PROTEIN such as meat, fish, and eggs. **→ Why?**"
+          "ca": "Excés de PROTEÏNA ANIMAL com carn, peix i ous.",
+          "es": "Exceso de PROTEÍNA ANIMAL como carne, pescado y huevos. ",
+          "en": "Excess ANIMAL PROTEIN such as meat, fish, and eggs."
         },
         {
           "kind": "li",
