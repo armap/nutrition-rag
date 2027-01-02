@@ -121,7 +121,7 @@ describe('Summary Why links -> AI assistant bridge (ui-toggle.js)', () => {
       type: 'nutrition-ask',
       lang: 'ca',
       question:
-        'Avoid or reduce macronutrients in artificially high and harmful proportions. Fat (oils) Omega-6, → Main cause of overweight and health problems. Evitar oli d’oliva que no sigui “verge extra”, té menys omega-6 però està molt oxidat. → Perquè?',
+        'Avoid or reduce macronutrients in artificially high and harmful proportions. Fat (oils) Omega-6. → Main cause of overweight and health problems. Evitar oli d’oliva que no sigui “verge extra”, té menys omega-6 però està molt oxidat. → Perquè?',
     })
   })
 
@@ -136,7 +136,7 @@ describe('Summary Why links -> AI assistant bridge (ui-toggle.js)', () => {
       type: 'nutrition-ask',
       lang: 'es',
       question:
-        'Avoid or reduce macronutrients in artificially high and harmful proportions. Fat (oils) Omega-6, → Main cause of overweight and health problems. Evitar el aceite de oliva que no sea “virgen extra”, tiene menos omega-6 pero está muy oxidado. → ¿Por qué?',
+        'Avoid or reduce macronutrients in artificially high and harmful proportions. Fat (oils) Omega-6. → Main cause of overweight and health problems. Evitar el aceite de oliva que no sea “virgen extra”, tiene menos omega-6 pero está muy oxidado. → ¿Por qué?',
     })
 
     const en = make(
@@ -149,7 +149,7 @@ describe('Summary Why links -> AI assistant bridge (ui-toggle.js)', () => {
       type: 'nutrition-ask',
       lang: 'en',
       question:
-        'Avoid or reduce macronutrients in artificially high and harmful proportions. Fat (oils) Omega-6, → Main cause of overweight and health problems. Completely avoid artificial additives (preservatives, sweeteners, flavorings, etc) in foods. → Why?',
+        'Avoid or reduce macronutrients in artificially high and harmful proportions. Fat (oils) Omega-6. → Main cause of overweight and health problems. Completely avoid artificial additives (preservatives, sweeteners, flavorings, etc) in foods. → Why?',
     })
   })
 
@@ -186,7 +186,7 @@ describe('Summary Why links -> AI assistant bridge (ui-toggle.js)', () => {
     notifyWidgetReady(h)
     expect(askMessages(h)).toHaveLength(1)
     expect(askMessages(h)[0].data.question).toBe(
-      'Avoid or reduce macronutrients in artificially high and harmful proportions. Fat (oils) Omega-6, → Main cause of overweight and health problems. First statement. → Why?'
+      'Avoid or reduce macronutrients in artificially high and harmful proportions. Fat (oils) Omega-6. → Main cause of overweight and health problems. First statement. → Why?'
     )
     // Ready sent again (e.g. StrictMode remount) must not re-send already delivered questions.
     notifyWidgetReady(h)

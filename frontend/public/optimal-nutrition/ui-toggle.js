@@ -155,22 +155,12 @@
     if (sectionTitle) {
       prefix += sectionTitle;
       if (subtitle) {
-        prefix += '. ' + subtitle;
-        if (arrowSentence) {
-          prefix += ', ';
-        } else {
-          prefix += '. ';
-        }
+        prefix += '. ' + subtitle + '. ';
       } else {
         prefix += '. ';
       }
     } else if (subtitle) {
-      prefix += subtitle;
-      if (arrowSentence) {
-        prefix += ', ';
-      } else {
-        prefix += '. ';
-      }
+      prefix += subtitle + '. ';
     }
     if (arrowSentence) {
       // Avoid double period if arrowSentence already ends with punctuation
