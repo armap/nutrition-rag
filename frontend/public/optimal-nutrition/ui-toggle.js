@@ -61,6 +61,7 @@
   }
 
   // Text of the bullet immediately to the left of the Why label, without the Why button or chips.
+  // Keeps the statement's original trailing punctuation (e.g. the period before the arrow).
   function statementForWhyButton(btn) {
     var p = btn.closest ? btn.closest('p') : null;
     if (!p) return '';
@@ -71,15 +72,15 @@
     }
     var text = (clone.textContent || '').replace(/\s+/g, ' ').trim();
     text = text.replace(/\s*→$/, '').trim();
-    return text.replace(/[.:;]+$/, '').trim();
+    return text;
   }
 
   function buildWhyQuestion(statement, l) {
     var s = (statement || '').trim();
     if (!s) return '';
-    if (l === 'es') return '¿Por qué es cierto que «' + s + '»?';
-    if (l === 'en') return 'Why is it true that "' + s + '"?';
-    return 'Per què és cert que «' + s + '»?';
+    if (l === 'es') return s + ' → ¿Por qué?';
+    if (l === 'en') return s + ' → Why?';
+    return s + ' → Perquè?';
   }
 
   launcher.addEventListener('click', function (e) {

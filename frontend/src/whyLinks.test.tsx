@@ -112,7 +112,7 @@ describe('Summary Why links -> AI assistant bridge (ui-toggle.js)', () => {
       type: 'nutrition-ask',
       lang: 'ca',
       question:
-        'Per què és cert que «Evitar oli d’oliva que no sigui “verge extra”, té menys omega-6 però està molt oxidat»?',
+        'Evitar oli d’oliva que no sigui “verge extra”, té menys omega-6 però està molt oxidat. → Perquè?',
     })
   })
 
@@ -127,7 +127,7 @@ describe('Summary Why links -> AI assistant bridge (ui-toggle.js)', () => {
       type: 'nutrition-ask',
       lang: 'es',
       question:
-        '¿Por qué es cierto que «Evitar el aceite de oliva que no sea “virgen extra”, tiene menos omega-6 pero está muy oxidado»?',
+        'Evitar el aceite de oliva que no sea “virgen extra”, tiene menos omega-6 pero está muy oxidado. → ¿Por qué?',
     })
 
     const en = make(
@@ -140,7 +140,7 @@ describe('Summary Why links -> AI assistant bridge (ui-toggle.js)', () => {
       type: 'nutrition-ask',
       lang: 'en',
       question:
-        'Why is it true that "Completely avoid artificial additives (preservatives, sweeteners, flavorings, etc) in foods"?',
+        'Completely avoid artificial additives (preservatives, sweeteners, flavorings, etc) in foods. → Why?',
     })
   })
 
@@ -309,11 +309,11 @@ describe('ChatWidget external ask bridge (nutrition-ask)', () => {
       vi.fn<typeof fetch>(() => Promise.reject(new TypeError('network down'))),
     )
     const { container } = render(<ChatWidget initialLang="ca" />)
-    dispatchAsk('Per què és cert que «X»?', 'ca')
+    dispatchAsk('Statement X. → Perquè?', 'ca')
 
     expect(await screen.findByText("No s'ha pogut obtenir la resposta. Torna-ho a provar.")).toBeInTheDocument()
     expect(container.querySelector('.chat-widget-message.user')).toHaveTextContent(
-      'Per què és cert que «X»?',
+      'Statement X. → Perquè?',
     )
   })
 })
